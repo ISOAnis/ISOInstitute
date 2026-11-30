@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141416">
+<meta name="description" content="Pick the working engineer you want to sit down with. 4 seats per table, first come, first served.">
+<meta property="og:title" content="Claim a seat · ISO">
+<meta property="og:description" content="The first NYC ISOs are open. Pick your coach and hit I got next.">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<title>Claim a seat · ISO</title>
+<link rel="preload" href="/claimaseat/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/claimaseat/fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/claimaseat/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bebas Neue";font-weight:400;font-display:swap;src:url(/claimaseat/fonts/bebas-neue-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:500;font-display:swap;src:url(/claimaseat/fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(/claimaseat/fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(/claimaseat/fonts/manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(/claimaseat/fonts/manrope-latin-800-normal.woff2) format("woff2")}
+/* One dark look on purpose: this page mirrors the ISO app. */
+:root{
+  color-scheme:dark;
+  --bg:#141416; --s1:#1c1c20; --s2:#242429; --s3:#2e2e34;
+  --text:#f2eee8; --muted:#a6a3ab; --dim:#8a8790;
+  --gold:#c8873a; --gold-hi:#e0a35a; --on-gold:#141416;
+  --green:#5cc98a;
+  --builder:#8e24aa; --builder-text:#c77ddb;
+  --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+img{max-width:100%}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font:500 15px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;
+  background:radial-gradient(60% 40% at 50% 0%,rgba(142,36,170,.16),transparent 70%),var(--bg) no-repeat}
+.app{max-width:440px;margin:0 auto}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* top bar, like the app */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:10px;padding:14px 0 12px;background:linear-gradient(var(--bg) 70%,transparent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar img{width:34px;height:auto}
+.loc{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--s2);font-size:13px;font-weight:600;color:var(--text)}
+.loc svg{width:14px;height:14px;color:var(--muted)}
+.bar .spacer{flex:1}
+.count{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* hero */
+.hero{padding:22px 0 8px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin:8px 0 0;font:400 clamp(52px,15vw,68px)/.9 var(--display);letter-spacing:.01em;text-wrap:balance}
+.lede{margin:12px 0 0;color:var(--muted);font-size:15.5px;max-width:38ch}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 6px;padding:0;list-style:none}
+.steps li{background:var(--s1);border-radius:14px;padding:12px 10px;display:grid;gap:4px}
+.steps b{font:400 24px/1 var(--display);color:var(--gold)}
+.steps span{font-size:12.5px;line-height:1.35;color:var(--muted)}
+
+/* table list */
+.section-h{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 12px}
+.section-h h2{margin:0;font:400 30px/1 var(--display);letter-spacing:.02em}
+.section-h span{font-size:12.5px;color:var(--dim)}
+.tables{display:grid;gap:22px}
+
+.iso{background:var(--s1);border-radius:22px;padding:18px 16px 16px;display:grid;gap:14px}
+.iso.full{opacity:.75}
+
+/* coach card, ported from CoachCardFull.tsx */
+.cardwrap{display:grid;justify-items:center;gap:8px}
+.flip{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:min(100%,300px);aspect-ratio:284/356;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.flip[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+.flip.hint .inner{animation:hint 2.4s cubic-bezier(.45,0,.2,1) .7s 1}
+@keyframes hint{0%,100%{transform:rotateY(0)}30%,62%{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:23px;padding:2px;background:linear-gradient(135deg,var(--f1),var(--f2) 33%,var(--f3) 66%,var(--f4))}
+.back{transform:rotateY(180deg)}
+.tier-bronze{--f1:#e3a878;--f2:#8a5634;--f3:#d09062;--f4:#7a4a2c;--tier:#d09062}
+.tier-silver{--f1:#f4f6f8;--f2:#878b91;--f3:#e2e5e8;--f4:#9ca1a7;--tier:#e2e5e8}
+.body{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:linear-gradient(#471d54,#2b1a32 55%,#18181b);text-align:left}
+.topbar{position:absolute;left:0;right:0;top:0;height:5px;background:var(--builder-text)}
+.wm{position:absolute;left:-14%;right:-14%;top:20%;text-align:center;font:400 38cqi/1 var(--display);color:rgba(142,36,170,.16);white-space:nowrap}
+.cut{position:absolute;left:17.6%;top:9.5%;width:63.4%;height:47.8%;object-fit:contain;object-position:50% 100%}
+.cut.fallback{left:50%;top:13%;width:42%;height:auto;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#5b2a6b,#2b1a32);border:2px solid rgba(199,125,219,.5);font:400 15cqi/1 var(--display);color:var(--text)}
+.ovr{position:absolute;left:6.3%;top:4.5%;display:grid;gap:1px}
+.ovr b{font:400 17.6cqi/.88 var(--display);color:#f2f2f2}
+.ovr span{font-size:3.2cqi;font-weight:800;letter-spacing:.28em;color:var(--tier)}
+.mark{position:absolute;right:5.6%;top:5%;width:12.7cqi;height:12.7cqi;border-radius:3.5cqi;border:1px solid rgba(199,125,219,.6);background:rgba(142,36,170,.33);display:grid;place-items:center}
+.mark svg{width:7cqi;height:7cqi;color:var(--builder-text)}
+.info{position:absolute;left:6.3%;right:6.3%;top:49.4%}
+.path{font-size:3.2cqi;font-weight:800;letter-spacing:.3em;color:var(--builder-text)}
+.name{margin-top:.5cqi;font:400 11.3cqi/1 var(--display);text-transform:uppercase;color:#f2f2f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{margin-top:.6cqi;font-size:3.7cqi;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rule{height:1px;background:rgba(142,36,170,.33);margin:3.2cqi 0}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1cqi}
+.box{height:17.6cqi;border-radius:2.8cqi;border:1px solid rgba(142,36,170,.33);background:rgba(255,255,255,.02);display:grid;place-content:center;justify-items:center;gap:.7cqi;padding:0 1cqi;min-width:0}
+.box b{font:400 5.6cqi/1 var(--display);text-transform:uppercase;color:#f2f2f2;white-space:nowrap}
+.box span{font-size:2.4cqi;font-weight:800;letter-spacing:.02em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.tags{display:flex;gap:1.4cqi;margin-top:2.8cqi;overflow:hidden}
+.tags span{flex:none;padding:1cqi 2.1cqi;border-radius:1.4cqi;border:1px solid rgba(142,36,170,.33);font-size:2.8cqi;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa0}
+
+.backbody{padding:6.2cqi 7cqi 5.4cqi;display:flex;flex-direction:column;gap:2.9cqi}
+.bhead{display:flex;align-items:center;gap:3.6cqi}
+.bhead>div:nth-child(2){flex:1;min-width:0}
+.av{width:12.5cqi;height:12.5cqi;border-radius:50%;flex:none;object-fit:cover;border:1.5px solid var(--builder-text);display:grid;place-items:center;background:#3a2045;font:400 5.6cqi/1 var(--display)}
+.bname{font:400 8.6cqi/1 var(--display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpath{margin-top:.8cqi;font-size:3.4cqi;font-weight:800;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.bmark{width:11cqi;height:11cqi;flex:none;border-radius:3cqi;background:rgba(142,36,170,.27);display:grid;place-items:center}
+.bmark svg{width:6cqi;height:6cqi;color:var(--builder-text)}
+.sec{font-size:3.5cqi;font-weight:800;letter-spacing:.26em;color:var(--builder-text)}
+.now b{display:block;font-size:5.4cqi;line-height:1.2;font-weight:800;color:#f2f2f2;margin-top:1.2cqi}
+.now span{display:block;margin-top:.6cqi;font-size:4.3cqi;color:#b4b4b8}
+.hr{height:1px;flex:none;background:rgba(142,36,170,.27)}
+.steps2{list-style:none;margin:1.6cqi 0 0;padding:0;display:grid}
+.steps2 li{position:relative;display:grid;grid-template-columns:3.2cqi minmax(0,1fr);gap:3.6cqi;align-items:start;padding-bottom:1.9cqi}
+.steps2 li:last-child{padding-bottom:0}
+.steps2 i{position:relative;z-index:1;width:3cqi;height:3cqi;margin-top:1.5cqi;border-radius:50%;border:1.5px solid var(--builder-text);background:#221a27}
+.steps2 li:not(:last-child)::before{content:"";position:absolute;left:1.5cqi;top:4.6cqi;bottom:-1.4cqi;width:1px;background:rgba(142,36,170,.45)}
+.steps2 b{display:block;font-size:4.6cqi;font-weight:800;color:#f2f2f2;line-height:1.25}
+.steps2 span{display:block;font-size:3.9cqi;color:var(--dim)}
+.opento{display:flex;flex-wrap:wrap;gap:1.5cqi;margin-top:1.6cqi}
+.opento span{padding:1.2cqi 2.8cqi;border-radius:3cqi;border:1px solid rgba(142,36,170,.6);font-size:3.7cqi;font-weight:700;color:var(--builder-text)}
+.tap{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.tap svg{width:13px;height:13px}
+
+/* the seat sheet under each card, like the app's peek */
+.peek{display:grid;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:var(--s2);border-radius:12px;padding:11px 8px 12px;display:grid;justify-items:center;align-content:center;gap:3px;text-align:center;min-width:0}
+.fact em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.fact b{font-size:14.5px;font-weight:700;line-height:1.2;color:var(--text)}
+.fact span{font-size:12px;line-height:1.25;color:var(--muted)}
+.fact.seats b{color:var(--green)}
+@media (max-width:380px){.fact{padding-inline:4px}.fact b{font-size:13px}.fact span{font-size:11.5px}}
+.fact.full b{color:var(--muted)}
+.cta{display:flex;align-items:center;justify-content:center;height:54px;border-radius:15px;background:var(--gold);color:var(--on-gold);font-size:17px;font-weight:800;text-decoration:none}
+.cta:hover{background:var(--gold-hi)}
+.cta[aria-disabled="true"]{background:var(--s3);color:var(--muted);pointer-events:none}
+.note{font-size:12.5px;color:var(--dim);text-align:center}
+
+/* the deck you shuffle through */
+.deckwrap{background:var(--s1);border-radius:24px;padding:20px 16px 18px;display:grid;gap:16px}
+.deck{position:relative;width:min(100%,300px);aspect-ratio:284/356;margin:0 auto 14px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck .flip{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .45s cubic-bezier(.3,.1,.2,1),opacity .35s ease;will-change:transform}
+.deck .flip.dragging{transition:none}
+.deck .flip[data-d="1"]{transform:translate(16px,10px) rotate(4deg) scale(.95);pointer-events:none}
+.deck .flip[data-d="2"]{transform:translate(30px,18px) rotate(8deg) scale(.9);pointer-events:none}
+.deck .flip[data-d="far"]{transform:translate(30px,18px) rotate(8deg) scale(.88);opacity:0;pointer-events:none}
+.deck .flip[data-d="gone"]{transform:translate(-130%,10px) rotate(-14deg);opacity:0;pointer-events:none}
+.deck .flip[data-d="1"] .face,.deck .flip[data-d="2"] .face{filter:brightness(.72)}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:14px}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:var(--s2);display:grid;place-items:center;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.nav svg{width:18px;height:18px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--s3);cursor:pointer}
+.dots button[aria-current="true"]{width:22px;background:var(--gold)}
+.dots button.soon-dot[aria-current="true"]{background:var(--muted)}
+.locked .body{background:linear-gradient(#26262b,#1c1c20 60%,#161618)}
+.locked .topbar{background:var(--s3)}
+.locked .rule{background:var(--s3)}
+.locked .wm{color:rgba(255,255,255,.04)}
+.lock{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:36%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.18);display:grid;place-items:center;color:var(--dim)}
+.lock svg{width:34%;height:34%}
+.stamp{display:inline-block;margin-bottom:2cqi;padding:1cqi 2.6cqi;border-radius:999px;background:var(--s3);font-size:3cqi;font-weight:800;letter-spacing:.2em;color:var(--muted)}
+.peek{transition:opacity .25s ease}
+.peek.swap{opacity:0}
+
+/* coming soon */
+.soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.soon div{background:var(--s1);border-radius:16px;padding:14px;display:grid;gap:4px;min-width:0}
+.soon b{font:400 22px/1 var(--display);letter-spacing:.02em}
+.soon span{font-size:12.5px;color:var(--muted)}
+.soon em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+
+.rules{margin-top:30px;background:var(--s1);border-radius:18px;padding:16px;display:grid;gap:8px}
+.rules h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.rules p{margin:0;font-size:14px;color:var(--muted)}
+.rules p b{color:var(--text)}
+footer{margin-top:26px;text-align:center;font-size:12.5px;color:var(--dim);display:grid;gap:4px}
+footer a{color:var(--muted)}
+.main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "tables" "rules"}
+.hero{grid-area:hero}.tablescol{grid-area:tables;min-width:0}.rules{grid-area:rules}
+.peek{width:100%;max-width:400px;margin:0 auto}
+@media (min-width:900px){
+  .app{max-width:1080px}
+  .bar{padding:20px 0 16px}
+  .main{grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-areas:"hero tables" "rules tables";grid-template-rows:auto 1fr;column-gap:64px;align-items:start;padding-top:24px}
+  .hero{padding-top:56px}
+  h1{font-size:clamp(84px,8.4vw,112px)}
+  .lede{font-size:17px}
+  .steps{margin-top:30px;gap:10px}
+  .steps li{padding:16px 14px}
+  .steps span{font-size:13.5px}
+  .rules{margin-top:22px}
+  .tablescol .section-h{margin-top:0}
+  .deckwrap{padding:28px 28px 24px}
+  .deck{width:min(100%,340px)}
+  footer{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}.flip.hint .inner{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <img src="/claimaseat/iso-logo.webp" alt="ISO">
+    <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>New York City</span>
+    <span class="spacer"></span>
+    <span class="count" id="openCount"></span>
+  </header>
+
+  <main class="main">
+  <section class="hero">
+    <div class="eyebrow">First NYC ISOs · Beta</div>
+    <h1>Claim a seat.</h1>
+    <p class="lede">Pick the working engineer you want to sit down with. Each table has 4 seats, first come, first served.</p>
+    <ol class="steps">
+      <li><b>1</b><span>Tap a card to see the coach’s story</span></li>
+      <li><b>2</b><span>Hit “I got next” to claim a seat</span></li>
+      <li><b>3</b><span>Get the exact spot 24 hours before</span></li>
+    </ol>
+  </section>
+
+  <div class="tablescol">
+  <div class="section-h"><h2>Open tables</h2><span id="pos" aria-live="polite"></span></div>
+  <section class="deckwrap" aria-roledescription="card deck" aria-label="ISO tables">
+    <div class="deck" id="deck"></div>
+    <div class="tap" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16m0 5v-5h5"/></svg>Tap to flip · swipe for the next coach</div>
+    <div class="ctrls">
+      <button class="nav" id="prev" type="button" aria-label="Previous coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="nav" id="next" type="button" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="peek" id="peek"></div>
+  </section>
+  </div>
+
+  <div class="rules">
+    <h3>Before you claim</h3>
+    <p><b>Small on purpose.</b> One coach and up to 4 players at a public coffee shop. Never one-on-one.</p>
+    <p><b>Show up.</b> Coaches give their time to be here. Can’t make it? Cancel at least 24 hours before so someone else can take your seat.</p>
+    <p><b>One seat per person.</b> For the first round, claim one table. If you claim two, we’ll keep your first one and open the other back up.</p>
+  </div>
+  </main>
+
+  <footer>
+    <span>You’re not lost. You’re in search of.</span>
+    <span><a href="https://isoapp.co" target="_blank" rel="noopener">isoapp.co</a> · <a href="https://www.instagram.com/isoapp.co/" target="_blank" rel="noopener">@isoapp.co</a> · <a href="https://discord.gg/BAWsBevUaw" target="_blank" rel="noopener">First Believers Discord</a></span>
+  </footer>
+</div>
+
+<script>
+// Edit this list to add a table, or set full:true when its Tally form closes.
+var TABLES=[
+  {id:"anis",name:"Anis Benyoucef",short:"Anis B.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Hardware Developer · IBM",photo:"/claimaseat/anis.webp",avatar:"/claimaseat/anis-avatar.jpg",
+   boxes:[["IBM","Hardware"],["Apple","Prev intern"],["ISO","Founder"]],
+   tags:["First-gen","NSBE","Stanford research"],
+   now:["Hardware Developer","IBM · New York"],
+   prev:[["Product Design Engineer intern","Apple"],["Test Engineer intern","Zoox"],["Undergraduate Research Fellow","Stanford"]],
+   open:["Breaking into hardware","Internships","Resume review"],
+   when:"Sat, Dec 5 · 11:00 AM",where:"Downtown Brooklyn",near:"near NYU Tandon",
+   form:"https://tally.so/r/RWPpXd",full:false},
+  {id:"ahmed",name:"Ahmed Ahmed",short:"Ahmed A.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Product Manager · Datadog",photo:"/claimaseat/ahmed.webp",photoTop:"5.5%",avatar:"/claimaseat/ahmed-avatar.jpg",initials:"AA",
+   boxes:[["Datadog","Product mgr"],["Waterloo","CS alum"],["7x intern","Microsoft, Amazon"]],
+   tags:["NSBE","Software","Product"],
+   now:["Associate Product Manager","Datadog · New York"],
+   prev:[["Software Engineer intern","Amazon"],["Product Manager intern","Microsoft"],["Product Manager intern","Datadog"]],
+   open:["Software","Product","Everything in between"],
+   when:"Thu, Dec 10 · 7:00 PM",where:"SoHo",near:"Manhattan",
+   form:"https://tally.so/r/4ar5Wk",full:false}
+];
+var SOON=[["Meta","Software Engineer"],["Stripe","Software Engineer"],["Blue Origin","Manufacturing Engineer"],["American Express","Product Manager"]];
+
+var PATH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+function front(t){
+  var f=el('div','face front tier-'+t.tier),b=el('div','body');f.appendChild(b);
+  b.appendChild(el('div','topbar'));b.appendChild(el('div','wm',t.path.toUpperCase()));
+  if(t.photo){var i=el('img','cut');i.src=t.photo;i.alt='';if(t.photoTop)i.style.top=t.photoTop;b.appendChild(i)}
+  else{b.appendChild(el('div','cut fallback',t.initials))}
+  var o=el('div','ovr');o.appendChild(el('b',null,String(t.ovr)));o.appendChild(el('span',null,t.tier.toUpperCase()));b.appendChild(o);
+  var m=el('div','mark');m.innerHTML=PATH_ICON;b.appendChild(m);
+  var info=el('div','info');
+  info.appendChild(el('div','path',t.path.toUpperCase()));
+  info.appendChild(el('div','name',t.name));
+  info.appendChild(el('div','sub',t.sub));
+  info.appendChild(el('div','rule'));
+  var bx=el('div','boxes');t.boxes.forEach(function(x){var d=el('div','box');d.appendChild(el('b',null,x[0]));d.appendChild(el('span',null,x[1]));bx.appendChild(d)});info.appendChild(bx);
+  var tg=el('div','tags');t.tags.forEach(function(x){tg.appendChild(el('span',null,x))});info.appendChild(tg);
+  b.appendChild(info);return f;
+}
+function back(t){
+  var f=el('div','face back tier-'+t.tier),b=el('div','body backbody');f.appendChild(b);
+  b.appendChild(el('div','topbar'));
+  var h=el('div','bhead');
+  if(t.avatar){var a=el('img','av');a.src=t.avatar;a.alt='';h.appendChild(a)}else{h.appendChild(el('div','av',t.initials))}
+  var nm=el('div');nm.appendChild(el('div','bname',t.name));nm.appendChild(el('div','bpath',t.path+' · New York'));h.appendChild(nm);var bm=el('div','bmark');bm.innerHTML=PATH_ICON;h.appendChild(bm);b.appendChild(h);
+  var now=el('div','now');now.appendChild(el('div','sec','NOW'));now.appendChild(el('b',null,t.now[0]));now.appendChild(el('span',null,t.now[1]));b.appendChild(now);
+  b.appendChild(el('div','hr'));
+  var pv=el('div');pv.appendChild(el('div','sec','PREVIOUSLY'));var ul=el('ul','steps2');
+  t.prev.forEach(function(p){var li=el('li');li.appendChild(el('i'));var d=el('div');d.appendChild(el('b',null,p[0]));d.appendChild(el('span',null,p[1]));li.appendChild(d);ul.appendChild(li)});pv.appendChild(ul);b.appendChild(pv);
+  var op=el('div');op.appendChild(el('div','sec','OPEN TO'));var ow=el('div','opento');t.open.forEach(function(x){ow.appendChild(el('span',null,x))});op.appendChild(ow);b.appendChild(op);
+  return f;
+}
+var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function lockedFront(x){
+  var f=el('div','face front tier-silver locked'),b=el('div','body');f.appendChild(b);
+  b.appendChild(el('div','topbar'));b.appendChild(el('div','wm','SOON'));
+  var l=el('div','lock');l.innerHTML=LOCK;b.appendChild(l);
+  var info=el('div','info');info.appendChild(el('span','stamp','DROPPING SOON'));
+  info.appendChild(el('div','name',x[0]));info.appendChild(el('div','sub',x[1]));
+  info.appendChild(el('div','rule'));
+  info.appendChild(el('div','sub','Table and time drop this week.'));
+  b.appendChild(info);return f;
+}
+var DECK=[],cur=0,cards=[];
+function render(){
+  TABLES.forEach(function(t){DECK.push({kind:'table',t:t})});
+  SOON.forEach(function(x){DECK.push({kind:'soon',x:x})});
+  var deck=document.getElementById('deck'),dots=document.getElementById('dots');
+  DECK.forEach(function(item,i){
+    var btn=el('button','flip');btn.type='button';btn.setAttribute('aria-pressed','false');
+    var inner=el('div','inner');
+    if(item.kind==='table'){
+      inner.appendChild(front(item.t));inner.appendChild(back(item.t));
+      btn.setAttribute('aria-label','Coach card for '+item.t.name+', '+item.t.sub+'. Tap to flip.');
+    }else{
+      inner.appendChild(lockedFront(item.x));
+      btn.setAttribute('aria-label',item.x[0]+', '+item.x[1]+'. Table dropping soon.');
+    }
+    btn.appendChild(inner);cards.push(btn);deck.appendChild(btn);
+    var d=el('button',item.kind==='soon'?'soon-dot':'');d.type='button';
+    d.setAttribute('aria-label',(item.kind==='table'?item.t.name:item.x[0])+', card '+(i+1)+' of '+DECK.length);
+    d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  });
+  // drag to shuffle, tap to flip
+  var sx=0,sy=0,dx=0,down=false,moved=false,top=null;
+  deck.addEventListener('pointerdown',function(e){top=cards[cur];if(!top.contains(e.target))return;down=true;moved=false;sx=e.clientX;sy=e.clientY;dx=0;});
+  deck.addEventListener('pointermove',function(e){if(!down)return;dx=e.clientX-sx;var dy=e.clientY-sy;
+    if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;top.classList.add('dragging');try{deck.setPointerCapture(e.pointerId)}catch(_){}}
+    if(moved)top.style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';});
+  function end(){if(!down)return;down=false;if(!moved)return;top.classList.remove('dragging');top.style.transform='';
+    if(dx<-60)go(cur+1);else if(dx>60)go(cur-1);}
+  deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end);
+  cards.forEach(function(btn,i){btn.addEventListener('click',function(){
+    if(moved){moved=false;return}
+    if(i!==cur||DECK[i].kind!=='table')return;
+    btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true');})});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  deck.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+  var open=TABLES.filter(function(t){return !t.full}).length;
+  document.getElementById('openCount').textContent=open+' open';
+  layout();peek(true);
+  // one-time hint: flip the first card so people know it turns
+  cards[0].classList.add('hint');setTimeout(function(){cards[0].classList.remove('hint')},3400);
+}
+function go(i){
+  if(i<0||i>=DECK.length||i===cur)return;
+  cards[cur].setAttribute('aria-pressed','false');cards[cur].classList.remove('hint');
+  cur=i;layout();peek(false);
+}
+function layout(){
+  cards.forEach(function(c,i){var d=i-cur;
+    c.dataset.d=d<0?'gone':d===0?'0':d===1?'1':d===2?'2':'far';
+    c.style.zIndex=String(100-Math.abs(d));c.tabIndex=d===0?0:-1;
+    c.setAttribute('aria-hidden',d===0?'false':'true');});
+  Array.prototype.forEach.call(document.getElementById('dots').children,function(d,i){d.setAttribute('aria-current',i===cur?'true':'false')});
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===DECK.length-1;
+  document.getElementById('pos').textContent=(cur+1)+' / '+DECK.length;
+}
+function peek(first){
+  var pk=document.getElementById('peek');
+  function fill(){
+    pk.textContent='';var item=DECK[cur],ch=el('div','facts');
+    function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
+    if(item.kind==='table'){var t=item.t,w=t.when.split(' · ');
+      fact('','When',w[0].replace(/ /g,'\u00a0'),w[1]);fact('','Where',t.where,t.near);
+      fact(t.full?'full':'seats','Seats',t.full?'Full':'4 open','first come');pk.appendChild(ch);
+      var a=el('a','cta',t.full?'Table full':'I got next');
+      if(t.full){a.setAttribute('aria-disabled','true')}
+      else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
+      pk.appendChild(a);pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
+    }else{
+      fact('','When','Soon','date TBA');fact('','Where','NYC','spot TBA');fact('full','Seats','4','not open yet');pk.appendChild(ch);
+      var b=el('a','cta','Dropping soon');b.setAttribute('aria-disabled','true');pk.appendChild(b);
+      pk.appendChild(el('div','note','Watch your email and the Discord for the drop.'));
+    }
+  }
+  if(first){fill();return}
+  pk.classList.add('swap');setTimeout(function(){fill();pk.classList.remove('swap')},180);
+}
+render();
+</script>
+
+</body>
+</html>
