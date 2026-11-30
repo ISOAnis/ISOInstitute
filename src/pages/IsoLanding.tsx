@@ -10,6 +10,7 @@ import { initSplashStory } from '../components/landing/splashStory';
 import '../styles/iso-landing.css';
 import '../styles/coach-card.css';
 import { BuildYourCard } from '../components/landing/BuildYourCard';
+import { SplashFooter } from '../components/SplashFooter';
 import { PathwayFocus } from '../components/landing/PathwayFocus';
 
 const WAITLIST_URL = 'https://tally.so/r/Y5Ee75';
@@ -782,6 +783,7 @@ export function IsoLanding() {
   };
 
   return (
+    <>
     <div className="iso-lp" ref={rootRef}>
       <nav className={`lp-nav${quiet ? ' quiet' : ''}`} aria-label="Main">
         <div className="wrap">
@@ -1218,23 +1220,9 @@ export function IsoLanding() {
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <a className="brand" href="#top" aria-label="Back to top" onClick={onTopLink}>
-            <img src={IMG + 'logo.webp'} alt="" width={30} height={30} loading="lazy" />
-            <b>ISO</b>
-          </a>
-          <div className="social">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-                {s.label}
-              </a>
-            ))}
-          </div>
-          <span>Pull as you climb.</span>
-        </div>
-      </footer>
     </div>
+    <SplashFooter />
+    </>
   );
 }
 
