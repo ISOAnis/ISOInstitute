@@ -8,8 +8,13 @@ const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/company/isoapp/',
 };
 
-const SHOW_FAQ_LINK = false;
+const WAITLIST_URL = 'https://tally.so/r/Y5Ee75';
 
+/**
+ * The one footer used on every page (landing, About, The Assist, FAQ, /claimaseat
+ * mirrors it in static HTML). Its links are fixed so it reads the same everywhere;
+ * the props stay optional so existing callers keep compiling.
+ */
 interface SplashFooterProps {
   onNavigateToAbout?: () => void;
   onNavigateToFAQ?: () => void;
@@ -54,50 +59,32 @@ function TikTokIcon() {
   );
 }
 
-export function SplashFooter({
-  onNavigateToAbout,
-  onNavigateToFAQ,
-  onNavigateToAssist,
-  onWaitlistClick,
-}: SplashFooterProps) {
+export function SplashFooter({ onWaitlistClick }: SplashFooterProps) {
   return (
     <footer className="splash-footer">
       <div className="splash-footer-inner">
         <div className="splash-footer-brand">
           <img src="/ISO OFFICIAL.png" alt="ISO" className="splash-footer-logo" />
-          <p className="splash-footer-tagline">A movement, a system, a community.</p>
+          <p className="splash-footer-tagline">Where culture, community, and ambition intersect.</p>
         </div>
 
         <div className="splash-footer-grid">
           <div>
             <h3 className="splash-footer-col-title">Resources</h3>
             <ul className="splash-footer-links">
-              {onNavigateToAssist && (
-                <li>
-                  <FooterLink onClick={onNavigateToAssist}>The Assist</FooterLink>
-                </li>
-              )}
-              {SHOW_FAQ_LINK && onNavigateToFAQ && (
-                <li>
-                  <FooterLink onClick={onNavigateToFAQ}>FAQ</FooterLink>
-                </li>
-              )}
-              {onWaitlistClick && (
-                <li>
+              <li>
+                {onWaitlistClick ? (
                   <FooterLink onClick={onWaitlistClick}>Join Waitlist</FooterLink>
-                </li>
-              )}
+                ) : (
+                  <FooterLink href={WAITLIST_URL}>Join Waitlist</FooterLink>
+                )}
+              </li>
             </ul>
           </div>
 
           <div>
             <h3 className="splash-footer-col-title">Company</h3>
             <ul className="splash-footer-links">
-              {onNavigateToAbout && (
-                <li>
-                  <FooterLink onClick={onNavigateToAbout}>About</FooterLink>
-                </li>
-              )}
               <li>
                 <FooterLink href={SOCIAL_LINKS.instagram}>Contact</FooterLink>
               </li>
@@ -139,7 +126,7 @@ export function SplashFooter({
         </div>
 
         <div className="splash-footer-bottom">
-          <p>&copy; {new Date().getFullYear()} ISO. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} ISO App LLC. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -1494,22 +1494,6 @@ body:has(.iso-lp) {
 .iso-lp .close .lede { margin-left: auto; margin-right: auto; }
 .iso-lp .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .iso-lp .close .ctas { justify-content: center; }
-.iso-lp footer {
-  border-top: 1px solid var(--line);
-  padding-block: 32px calc(32px + env(safe-area-inset-bottom, 0px));
-}
-.iso-lp footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: center;
-  color: var(--dim);
-  font-size: 14px;
-}
-.iso-lp footer .social { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; }
-.iso-lp footer .social a { text-decoration: none; color: var(--muted); }
-.iso-lp footer .social a:hover { color: var(--fg); }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
