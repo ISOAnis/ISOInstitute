@@ -65,7 +65,7 @@ export function SplashFooter({ onWaitlistClick }: SplashFooterProps) {
       <div className="splash-footer-inner">
         <div className="splash-footer-brand">
           <img src="/ISO OFFICIAL.png" alt="ISO" className="splash-footer-logo" />
-          <p className="splash-footer-tagline">Where culture, community, and ambition intersect.</p>
+          <p className="splash-footer-tagline">Where community, culture, and ambition intersect.</p>
         </div>
 
         <div className="splash-footer-grid">

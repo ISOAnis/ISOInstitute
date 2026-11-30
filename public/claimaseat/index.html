@@ -142,7 +142,7 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 /* the deck you shuffle through */
 .deckwrap{background:var(--s1);border-radius:22px;padding:14px 14px 16px;display:grid;gap:12px}
 /* sized so the card, the seat facts and I got next all fit the first screen */
-.deck{position:relative;width:min(100% - 78px,clamp(200px,calc((100vh - 394px) * .7978),300px));width:min(100% - 78px,clamp(200px,calc((100svh - 394px) * .7978),300px));aspect-ratio:284/356;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck{position:relative;width:min(100% - 60px,clamp(200px,calc((100vh - 394px) * .7978),300px));width:min(100% - 60px,clamp(200px,calc((100svh - 394px) * .7978),300px));aspect-ratio:284/356;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .deck .flip{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .45s cubic-bezier(.3,.1,.2,1),opacity .35s ease;will-change:transform}
 .deck .flip.dragging{transition:none}
 .deck .flip[data-d="1"]{transform:translate(16px,10px) rotate(4deg) scale(.95);pointer-events:none}
@@ -150,12 +150,16 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 .deck .flip[data-d="far"]{transform:translate(30px,18px) rotate(8deg) scale(.88);opacity:0;pointer-events:none}
 .deck .flip[data-d="gone"]{transform:translate(-130%,10px) rotate(-14deg);opacity:0;pointer-events:none}
 .deck .flip[data-d="1"] .face,.deck .flip[data-d="2"] .face{filter:brightness(.72)}
-/* the card and its next arrow sit together; the gap clears the fanned cards behind */
-.deckrow{display:flex;align-items:center;justify-content:center;gap:34px}
-.deckrow .deck{flex:none;margin:0}
-.nav{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--s3);background:var(--s2);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:background .15s,transform .15s}
-.nav:hover{background:var(--s3);transform:translateX(2px)}
-.nav svg{width:18px;height:18px}
+/* the card stays centered; two small carets sit at the panel edges */
+.deckrow{position:relative}
+.deckrow .deck{margin:0 auto}
+.caret{position:absolute;top:50%;z-index:120;width:32px;height:56px;margin-top:-28px;padding:0;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s}
+.caret svg{width:22px;height:22px}
+.caret.prev{left:-6px}
+.caret.next{right:-6px}
+.caret:hover{color:var(--text)}
+.caret.next svg{animation:nudge 2.6s ease-in-out 1.2s infinite}
+@keyframes nudge{0%,55%,100%{transform:translateX(0)}65%{transform:translateX(5px)}75%{transform:translateX(0)}85%{transform:translateX(3px)}}
 .locked .body{background:linear-gradient(#26262b,#1c1c20 60%,#161618)}
 .locked .topbar{background:var(--s3)}
 .locked .rule{background:var(--s3)}
@@ -193,7 +197,7 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
   .steps span{font-size:13.5px}
   .rules{margin-top:22px}
   .deckwrap{padding:24px 26px 22px;gap:14px}
-  .deck{width:min(100% - 78px,clamp(240px,calc((100vh - 325px) * .7978),340px));width:min(100% - 78px,clamp(240px,calc((100svh - 325px) * .7978),340px))}
+  .deck{width:min(100% - 60px,clamp(240px,calc((100vh - 325px) * .7978),340px));width:min(100% - 60px,clamp(240px,calc((100svh - 325px) * .7978),340px))}
   .fact{padding:11px 8px 12px}
   .cta{height:54px}
 }
@@ -250,6 +254,7 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 @media (min-width:640px){.splash-footer-grid{grid-template-columns:repeat(3,1fr);gap:24px}.splash-footer-brand{flex-direction:row;justify-content:flex-start;text-align:left;gap:24px}.splash-footer-tagline{max-width:none}}
 @media (max-width:420px){.lp-nav .s-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.drawer,.drawer.on,.scrim{transition:none}}
+@media (prefers-reduced-motion:reduce){.caret.next svg{animation:none}}
 @media (prefers-reduced-motion:reduce){.inner{transition:none}.flip.hint .inner{animation:none}}
 </style>
 </head>
@@ -304,7 +309,8 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
     <div class="dhead"><h2>Open tables · <b id="openCount"></b></h2><span id="pos" aria-live="polite"></span></div>
     <div class="deckrow">
       <div class="deck" id="deck"></div>
-      <button class="nav next" id="next" type="button" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="caret prev" id="prev" type="button" aria-label="Previous coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="caret next" id="next" type="button" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="peek" id="peek"></div>
   </section>
@@ -329,7 +335,7 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
   <div class="splash-footer-inner">
     <div class="splash-footer-brand">
       <img src="/ISO%20OFFICIAL.png" alt="ISO" class="splash-footer-logo">
-      <p class="splash-footer-tagline">Where culture, community, and ambition intersect.</p>
+      <p class="splash-footer-tagline">Where community, culture, and ambition intersect.</p>
     </div>
     <div class="splash-footer-grid">
       <div>
@@ -451,8 +457,9 @@ function render(){
     if(moved){moved=false;return}
     if(i!==cur||DECK[i].kind!=='table')return;
     btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true');})});
-  // the arrow walks through the deck and loops back to the first coach
+  // the carets walk through the deck and loop around at either end
   document.getElementById('next').addEventListener('click',function(){go(cur===DECK.length-1?0:cur+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(cur===0?DECK.length-1:cur-1)});
   deck.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
   var open=TABLES.filter(function(t){return !t.full}).length;
   document.getElementById('openCount').textContent=open+' open';
