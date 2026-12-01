@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ISO App LLC//ISO//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iso-ahmed-20261211T000000Z@isoapp.co
+DTSTAMP:20261201T180000Z
+DTSTART:20261211T000000Z
+DTEND:20261211T010000Z
+SUMMARY:ISO with Ahmed Ahmed
+LOCATION:SoHo\, Manhattan (exact spot texted 24 hours before)
+DESCRIPTION:Small-group coffee chat with Ahmed Ahmed (Product Manager\, Dat
+ adog). 1 coach\, up to 4 players. The exact coffee shop is texted to you i
+ n The Huddle 24 hours before. Bring one question you want answered. Can't 
+ make it? Cancel at least 24 hours before.
+URL:https://isoapp.co/claimaseat
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ISO in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

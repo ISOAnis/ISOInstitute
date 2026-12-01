@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ISO App LLC//ISO//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iso-mohamed-20261220T180000Z@isoapp.co
+DTSTAMP:20261201T180000Z
+DTSTART:20261220T180000Z
+DTEND:20261220T190000Z
+SUMMARY:ISO with Mohamed Wagiealla
+LOCATION:Downtown Brooklyn\, near NYU Tandon (exact spot texted 24 hours be
+ fore)
+DESCRIPTION:Small-group coffee chat with Mohamed Wagiealla (Manufacturing E
+ ngineer\, Blue Origin). 1 coach\, up to 4 players. The exact coffee shop i
+ s texted to you in The Huddle 24 hours before. Bring one question you want
+  answered. Can't make it? Cancel at least 24 hours before.
+URL:https://isoapp.co/claimaseat
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ISO in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
