@@ -260,94 +260,6 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 @media (prefers-reduced-motion:reduce){.drawer,.drawer.on,.scrim{transition:none}}
 @media (prefers-reduced-motion:reduce){.caret.next svg{animation:none}}
 @media (prefers-reduced-motion:reduce){.inner{transition:none}.flip.hint .inner{animation:none}}
-
-/* ===================== map version: the app on the web ===================== */
-html,body{overscroll-behavior-y:none}
-.mapview{position:relative;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:540px;overflow:hidden;background:#111114;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.mapview.grab{cursor:grab}.mapview.grabbing{cursor:grabbing}
-.maplayer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.maplayer img{display:block;width:3200px;height:3217px;max-width:none;pointer-events:none}
-.anim .maplayer,.anim .pin,.anim .halo{transition:transform .75s cubic-bezier(.3,.1,.2,1),width .75s cubic-bezier(.3,.1,.2,1),height .75s cubic-bezier(.3,.1,.2,1)}
-.mapshade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 40%,transparent 55%,rgba(10,10,12,.55))}
-.halo{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(142,36,170,.26),rgba(142,36,170,.12) 70%);border:1px solid rgba(199,125,219,.45);transform-origin:0 0}
-.halo::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgba(199,125,219,.5);animation:ring 2.8s ease-out infinite}
-@keyframes ring{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.05);opacity:0}}
-.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;z-index:2}
-.pin i{display:block;width:16px;height:16px;border-radius:50%;background:#8e24aa;box-shadow:0 0 0 7px rgba(142,36,170,.28),0 0 22px 6px rgba(199,125,219,.35);transition:all .3s}
-.pin:hover i{transform:scale(1.15)}
-.pin.on{z-index:3}
-.pin.on i{width:22px;height:22px;background:#8e24aa;border:4px solid #fff;box-shadow:0 0 0 9px rgba(142,36,170,.35),0 0 30px 10px rgba(199,125,219,.45)}
-.pin .tag{position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:rgba(20,20,22,.85);border:1px solid #2e2e34;font-size:11.5px;font-weight:700;color:var(--text);opacity:0;transition:opacity .2s;pointer-events:none}
-.pin.on .tag,.pin:hover .tag{opacity:1}
-
-/* top card over the map */
-.maptop{position:absolute;z-index:6;top:12px;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:18px;background:rgba(22,22,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #2a2a31}
-.maptop h1{margin:0;font:400 30px/1 var(--display);letter-spacing:.02em}
-.maptop p{margin:2px 0 0;font-size:12px;font-weight:700;color:var(--muted)}
-.maptop p b{color:var(--green);font-weight:800}
-.maptop .grow{flex:1;min-width:0}
-.howbtn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:12px;border:1px solid #34343c;background:transparent;color:var(--text);font:700 12.5px/1 var(--body);cursor:pointer;text-decoration:none}
-
-/* the peek: the app's bottom sheet */
-.peek2{position:absolute;z-index:7;left:0;right:0;bottom:0;background:#1c1c20;border-radius:24px 24px 0 0;border-top:1px solid #2c2c32;padding:8px max(18px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-right,0px));box-shadow:0 -20px 50px rgba(0,0,0,.45);touch-action:pan-y;transition:opacity .2s}
-.handle{width:42px;height:5px;border-radius:9px;background:#3a3a42;margin:0 auto 10px}
-.prow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.plbl{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.24em;color:var(--builder-text)}
-.plbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--builder-text)}
-.pnav{display:flex;align-items:center;gap:2px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.pnav button{width:32px;height:32px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
-.pnav button:hover{color:var(--text)}
-.pnav svg{width:18px;height:18px}
-.pnav .nx svg{animation:nudge 2.6s ease-in-out 1.5s infinite}
-@keyframes nudge{0%,55%,100%{transform:translateX(0)}65%{transform:translateX(4px)}75%{transform:translateX(0)}85%{transform:translateX(2px)}}
-.pwho{display:flex;align-items:center;gap:13px}
-.pav{width:54px;height:54px;flex:none;border-radius:50%;border:2.5px solid #8e24aa;object-fit:cover;background:#3a2045;display:grid;place-items:center;font:400 20px/1 var(--display)}
-.pwho b{display:block;font-size:19px;font-weight:800;line-height:1.2}
-.pwho b small{font-size:14px;font-weight:600;color:var(--muted)}
-.pwho span{display:block;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pwho>div{min-width:0}
-.pchips{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 13px}
-.pchips span{padding:8px 11px;border-radius:10px;background:var(--s2);font-size:13px;font-weight:600;line-height:1}
-.pchips .g{color:var(--green)}
-.pchips .m{color:var(--muted)}
-.pbtns{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
-.ghost{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;border:1.5px solid #3a3a42;background:transparent;color:var(--text);font:800 15.5px/1 var(--body);cursor:pointer}
-.ghost:hover{border-color:#55555f}
-.pbtns .cta{height:50px;font-size:16px;border-radius:14px}
-.swapping .pwho,.swapping .pchips,.swapping .plbl{opacity:0;transition:opacity .15s}
-
-/* the coach card sheet that pulls up */
-.backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s}
-.backdrop.on{opacity:1}
-.sheet{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:94vh;max-height:94svh;overflow-y:auto;overscroll-behavior:contain;background:#18181b;border-radius:26px 26px 0 0;border-top:1px solid #2c2c32;padding:8px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.3,.1,.2,1),visibility 0s .45s;display:grid;gap:12px}
-.sheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,.1,.2,1)}
-.shead{display:flex;align-items:center;justify-content:space-between}
-.shead .plbl{letter-spacing:.2em}
-.xbtn{width:36px;height:36px;border-radius:50%;border:0;background:var(--s2);color:var(--text);display:grid;place-items:center;cursor:pointer}
-.xbtn svg{width:16px;height:16px}
-.cardrow{position:relative}
-.sheet .flip{display:block;margin:0 auto;width:min(100% - 60px,clamp(220px,calc((100vh - 330px) * .7978),330px));width:min(100% - 60px,clamp(220px,calc((100svh - 330px) * .7978),330px))}
-.sheet .caret{top:50%}
-.sheet .flip.swap{opacity:0;transform:translateX(-14px);transition:opacity .15s,transform .15s}
-.below{max-width:1160px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:grid;gap:16px}
-.below h2{margin:0;font:400 34px/1 var(--display);letter-spacing:.02em}
-/* the deck page gave these named grid areas; here they just stack */
-.below .steps,.below .rules{grid-area:auto;margin:0;min-width:0}
-.below .steps li{align-content:start}
-
-@media (min-width:900px){
-  .maptop{left:24px;right:auto;width:420px;top:20px}
-  .maptop h1{font-size:34px}
-  .peek2{left:24px;right:auto;bottom:24px;width:420px;border-radius:22px;border:1px solid #2c2c32;padding:10px 20px 18px}
-  .peek2 .handle{display:none}
-  .backdrop{background:rgba(0,0,0,.35)}
-  .sheet{left:auto;right:24px;top:89px;bottom:24px;width:440px;max-height:none;border-radius:22px;border:1px solid #2c2c32;transform:translateX(calc(100% + 40px));padding:18px 22px 22px;align-content:start}
-  .sheet .handle{display:none}
-  .sheet .flip{width:min(100% - 60px,clamp(240px,calc((100vh - 400px) * .7978),330px))}
-  .below{grid-template-columns:1fr 1fr;align-items:start;column-gap:28px}
-  .below h2{grid-column:1/-1}
-}
-@media (prefers-reduced-motion:reduce){.anim .maplayer,.anim .pin,.anim .halo{transition:none}.halo::after,.pnav .nx svg{animation:none}}
 </style>
 </head>
 <body>
@@ -387,61 +299,42 @@ html,body{overscroll-behavior-y:none}
     <a class="dcta" href="https://tally.so/r/Y5Ee75" target="_blank" rel="noopener noreferrer" tabindex="-1">Join the waitlist</a>
   </div>
 </aside>
-<main>
-<section class="mapview" id="mapview" aria-label="Map of open ISO tables in New York City">
-  <div class="maplayer" id="maplayer"><img src="/claimaseat/nyc-map.webp" alt="" width="3200" height="3217" draggable="false"></div>
-  <div class="mapshade"></div>
-  <div class="halo" id="halo"></div>
-  <div id="pins"></div>
-  <div class="maptop">
-    <div class="grow"><h1>Claim a seat.</h1><p>First NYC ISOs · <b id="openCount"></b> tables open</p></div>
-    <a class="howbtn" href="#how">How it works</a>
-  </div>
-  <div class="peek2" id="peek">
-    <div class="handle"></div>
-    <div class="prow">
-      <span class="plbl" id="pPath">BUILDER</span>
-      <span class="pnav">
-        <button type="button" class="pv" id="prev" aria-label="Previous coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <span id="pos" aria-live="polite"></span>
-        <button type="button" class="nx" id="next" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </span>
-    </div>
-    <div class="pwho" id="pWho"></div>
-    <div class="pchips" id="pChips"></div>
-    <div class="pbtns"><button type="button" class="ghost" id="openCard">Coach card</button><a class="cta" id="pCta">I got next</a></div>
-  </div>
-</section>
+<div class="app">
 
-<section class="below" id="how">
-  <h2>How it works</h2>
+  <main class="main">
+  <section class="hero">
+    <div class="eyebrow">First NYC ISOs · Beta</div>
+    <h1>Claim a seat.</h1>
+    <p class="lede">Pick the working engineer you want to sit down with. Each table has 4 seats, first come, first served.</p>
+  </section>
+
+  <div class="tablescol">
+  <section class="deckwrap" aria-roledescription="card deck" aria-label="ISO tables">
+    <div class="dhead"><h2>Open tables · <b id="openCount"></b></h2><span id="pos" aria-live="polite"></span></div>
+    <div class="deckrow">
+      <div class="deck" id="deck"></div>
+      <button class="caret prev" id="prev" type="button" aria-label="Previous coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="caret next" id="next" type="button" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="peek" id="peek"></div>
+  </section>
+  </div>
+
   <ol class="steps">
-    <li><b>1</b><span>Tap a pin, then open the coach card</span></li>
+    <li><b>1</b><span>Tap a card to see the coach’s story</span></li>
     <li><b>2</b><span>Hit “I got next” to claim a seat</span></li>
     <li><b>3</b><span>Get the exact spot 24 hours before</span></li>
   </ol>
+
   <div class="rules">
     <h3>Before you claim</h3>
     <p><b>Small on purpose.</b> One coach and up to 4 players at a public coffee shop. Never one-on-one.</p>
     <p><b>Show up.</b> Coaches give their time to be here. Can’t make it? Cancel at least 24 hours before so someone else can take your seat.</p>
     <p><b>One seat per person.</b> For the first round, claim one table. If you claim two, we’ll keep your first one and open the other back up.</p>
-    <p><b>Pins are approximate.</b> Each pin marks the neighborhood. The exact coffee shop is texted to the 4 who claim, 24 hours before.</p>
   </div>
-</section>
-</main>
+  </main>
 
-<div class="backdrop" id="backdrop" hidden></div>
-<aside class="sheet" id="sheet" aria-label="Coach card" aria-hidden="true">
-  <div class="handle"></div>
-  <div class="shead"><span class="plbl" id="sPath">BUILDER</span><button type="button" class="xbtn" id="closeCard" aria-label="Close coach card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button></div>
-  <div class="cardrow deckrow">
-    <button class="flip" id="sFlip" type="button" aria-pressed="false"><div class="inner" id="sInner"></div></button>
-    <button class="caret prev" id="sPrev" type="button" aria-label="Previous coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="caret next" id="sNext" type="button" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <div class="peek" id="sPeek"></div>
-</aside>
-
+</div>
 <footer class="splash-footer">
   <div class="splash-footer-inner">
     <div class="splash-footer-brand">
@@ -546,131 +439,91 @@ function back(t){
   var op=el('div');op.appendChild(el('div','sec','OPEN TO'));var ow=el('div','opento');t.open.forEach(function(x){ow.appendChild(el('span',null,x))});op.appendChild(ow);b.appendChild(op);
   return f;
 }
-// ---------- map version ----------
-// Pins mark the neighborhood only; the exact coffee shop is texted 24 hours before.
-var POS={anis:[40.6942,-73.9866],ahmed:[40.7236,-74.0005],dominic:[40.7309,-73.9973],mohamed:[40.6872,-73.9775]};
-var MAP={lon0:-74.075,lon1:-73.865,lat0:40.64,lat1:40.8,w:3200,h:3217};
-function mx(lon){return (lon+180)/360}
-function my(lat){var r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2}
-var MX0=mx(MAP.lon0),MY0=my(MAP.lat1),MS=MAP.w/(mx(MAP.lon1)-MX0);
-function proj(lat,lon){return [(mx(lon)-MX0)*MS,(my(lat)-MY0)*MS]}
-var LIST=TABLES.filter(function(t){return POS[t.id]});
-var cur=0,view={k:.4,tx:0,ty:0},pins=[],seen=false;
-var mv=document.getElementById('mapview'),layer=document.getElementById('maplayer'),halo=document.getElementById('halo');
-// focusing an off-screen pin would scroll the clipped map box; keep it pinned
-mv.addEventListener('scroll',function(){mv.scrollTop=0;mv.scrollLeft=0});
-var HALO_R=proj(40.6942,-73.9866)[1]-proj(40.6982,-73.9866)[1]; // about 450 m
-
-function isDesk(){return window.matchMedia('(min-width:900px)').matches}
-function clampView(){var w=mv.clientWidth,h=mv.clientHeight,k=view.k;
-  view.tx=Math.min(0,Math.max(w-MAP.w*k,view.tx));view.ty=Math.min(0,Math.max(h-MAP.h*k,view.ty))}
-function paint(){
-  layer.style.transform='translate3d('+view.tx+'px,'+view.ty+'px,0) scale('+view.k+')';
-  LIST.forEach(function(t,i){var p=proj(POS[t.id][0],POS[t.id][1]);
-    pins[i].style.transform='translate3d('+(view.tx+p[0]*view.k)+'px,'+(view.ty+p[1]*view.k)+'px,0)'});
-  var a=proj(POS[LIST[cur].id][0],POS[LIST[cur].id][1]),r=HALO_R*view.k*1.0;
-  halo.style.width=halo.style.height=(2*r)+'px';
-  halo.style.transform='translate3d('+(view.tx+a[0]*view.k-r)+'px,'+(view.ty+a[1]*view.k-r)+'px,0)';
+var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function lockedFront(x){
+  var f=el('div','face front tier-silver locked'),b=el('div','body');f.appendChild(b);
+  b.appendChild(el('div','topbar'));b.appendChild(el('div','wm','SOON'));
+  var l=el('div','lock');l.innerHTML=LOCK;b.appendChild(l);
+  var info=el('div','info');info.appendChild(el('span','stamp','DROPPING SOON'));
+  info.appendChild(el('div','name',x[0]));info.appendChild(el('div','sub',x[1]));
+  info.appendChild(el('div','rule'));
+  info.appendChild(el('div','sub','Table and time drop this week.'));
+  b.appendChild(info);return f;
 }
-function focus(anim){
-  var w=mv.clientWidth,h=mv.clientHeight,peek=document.getElementById('peek'),top=document.querySelector('.maptop');
-  var span=isDesk()?0.115:0.06; // degrees of longitude across the screen
-  view.k=Math.max(w/(span*MAP.w/(MAP.lon1-MAP.lon0)),w/MAP.w,h/MAP.h);
-  var fx,fy;
-  if(isDesk()){fx=w*0.6;fy=h*0.45}
-  else{var t=top.offsetTop+top.offsetHeight,b=h-peek.offsetHeight;fx=w/2;fy=t+(b-t)*0.5}
-  var p=proj(POS[LIST[cur].id][0],POS[LIST[cur].id][1]);
-  view.tx=fx-p[0]*view.k;view.ty=fy-p[1]*view.k;clampView();
-  mv.classList.toggle('anim',!!anim);paint();
+var DECK=[],cur=0,cards=[];
+function render(){
+  TABLES.forEach(function(t){DECK.push({kind:'table',t:t})});
+  SOON.forEach(function(x){DECK.push({kind:'soon',x:x})});
+  var deck=document.getElementById('deck');
+  DECK.forEach(function(item,i){
+    var btn=el('button','flip');btn.type='button';btn.setAttribute('aria-pressed','false');
+    var inner=el('div','inner');
+    if(item.kind==='table'){
+      inner.appendChild(front(item.t));inner.appendChild(back(item.t));
+      btn.setAttribute('aria-label','Coach card for '+item.t.name+', '+item.t.sub+'. Tap to flip.');
+    }else{
+      inner.appendChild(lockedFront(item.x));
+      btn.setAttribute('aria-label',item.x[0]+', '+item.x[1]+'. Table dropping soon.');
+    }
+    btn.appendChild(inner);cards.push(btn);deck.appendChild(btn);
+  });
+  // drag to shuffle, tap to flip
+  var sx=0,sy=0,dx=0,down=false,moved=false,top=null;
+  deck.addEventListener('pointerdown',function(e){top=cards[cur];if(!top.contains(e.target))return;down=true;moved=false;sx=e.clientX;sy=e.clientY;dx=0;});
+  deck.addEventListener('pointermove',function(e){if(!down)return;dx=e.clientX-sx;var dy=e.clientY-sy;
+    if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){moved=true;top.classList.add('dragging');try{deck.setPointerCapture(e.pointerId)}catch(_){}}
+    if(moved)top.style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';});
+  function end(){if(!down)return;down=false;if(!moved)return;top.classList.remove('dragging');top.style.transform='';
+    if(dx<-60)go(cur+1);else if(dx>60)go(cur-1);}
+  deck.addEventListener('pointerup',end);deck.addEventListener('pointercancel',end);
+  cards.forEach(function(btn,i){btn.addEventListener('click',function(){
+    if(moved){moved=false;return}
+    if(i!==cur||DECK[i].kind!=='table')return;
+    btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true');})});
+  // the carets walk through the deck and loop around at either end
+  document.getElementById('next').addEventListener('click',function(){go(cur===DECK.length-1?0:cur+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(cur===0?DECK.length-1:cur-1)});
+  deck.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+  var open=TABLES.filter(function(t){return !t.full&&t.form}).length;
+  document.getElementById('openCount').textContent=open+' open';
+  layout();peek(true);
+  // one-time hint: flip the first card so people know it turns
+  cards[0].classList.add('hint');setTimeout(function(){cards[0].classList.remove('hint')},3400);
 }
-function shortWhen(t){var w=t.when.split(' · ');return w[0].replace(/^(\w+), /,'$1 ')+' · '+w[1].replace(':00','')}
-function fillPeek(){
-  var t=LIST[cur];
-  document.getElementById('pPath').textContent=t.path.toUpperCase();
-  document.getElementById('pos').textContent=(cur+1)+' / '+LIST.length;
-  var who=document.getElementById('pWho');who.textContent='';
-  if(t.avatar){var im=el('img','pav');im.src=t.avatar;im.alt='';who.appendChild(im)}else who.appendChild(el('div','pav',t.initials));
-  var d=el('div'),b=el('b',null,t.short+' ');b.appendChild(el('small',null,'· '+t.ovr+' OVR'));d.appendChild(b);d.appendChild(el('span',null,t.sub));who.appendChild(d);
-  var ch=document.getElementById('pChips');ch.textContent='';
-  ch.appendChild(el('span',null,shortWhen(t)));ch.appendChild(el('span',null,t.where));
-  ch.appendChild(el('span',t.full||!t.form?'m':'g',t.full?'Full':t.form?'4 open':'Opening soon'));
-  ctaInto(document.getElementById('pCta'),t);
-  pins.forEach(function(p,i){p.classList.toggle('on',i===cur);p.setAttribute('aria-pressed',i===cur?'true':'false')});
+function go(i){
+  if(i<0||i>=DECK.length||i===cur)return;
+  cards[cur].setAttribute('aria-pressed','false');cards[cur].classList.remove('hint');
+  cur=i;layout();peek(false);
 }
-function ctaInto(a,t){
-  a.textContent=t.full?'Table full':!t.form?'Seats open soon':'I got next';
-  a.removeAttribute('href');a.removeAttribute('aria-disabled');
-  if(t.full||!t.form){a.setAttribute('aria-disabled','true')}
-  else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
+function layout(){
+  cards.forEach(function(c,i){var d=i-cur;
+    c.dataset.d=d<0?'gone':d===0?'0':d===1?'1':d===2?'2':'far';
+    c.style.zIndex=String(100-Math.abs(d));c.tabIndex=d===0?0:-1;
+    c.setAttribute('aria-hidden',d===0?'false':'true');});
+  document.getElementById('pos').textContent=(cur+1)+' / '+DECK.length;
 }
-function fillSheet(){
-  var t=LIST[cur],inner=document.getElementById('sInner'),flip=document.getElementById('sFlip');
-  inner.textContent='';inner.appendChild(front(t));inner.appendChild(back(t));
-  flip.setAttribute('aria-pressed','false');flip.setAttribute('aria-label','Coach card for '+t.name+', '+t.sub+'. Tap to flip.');
-  document.getElementById('sPath').textContent=t.path.toUpperCase()+' · '+(cur+1)+' / '+LIST.length;
-  var pk=document.getElementById('sPeek');pk.textContent='';var ch=el('div','facts');
-  function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
-  var w=t.when.split(' · ');
-  fact('','When',w[0].replace(/ /g,' '),w[1]);fact('','Where',t.where,t.near);
-  fact(t.full||!t.form?'full':'seats','Seats',t.full?'Full':t.form?'4 open':'4','first come');pk.appendChild(ch);
-  var a=el('a','cta');ctaInto(a,t);pk.appendChild(a);
-  pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
+function peek(first){
+  var pk=document.getElementById('peek');
+  function fill(){
+    pk.textContent='';var item=DECK[cur],ch=el('div','facts');
+    function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
+    if(item.kind==='table'){var t=item.t,w=t.when.split(' · ');
+      fact('','When',w[0].replace(/ /g,'\u00a0'),w[1]);fact('','Where',t.where,t.near);
+      fact(t.full||!t.form?'full':'seats','Seats',t.full?'Full':t.form?'4 open':'4','first come');pk.appendChild(ch);
+      var a=el('a','cta',t.full?'Table full':!t.form?'Seats open soon':'I got next');
+      if(t.full||!t.form){a.setAttribute('aria-disabled','true')}
+      else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
+      pk.appendChild(a);pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
+    }else{
+      fact('','When','Soon','date TBA');fact('','Where','NYC','spot TBA');fact('full','Seats','4','not open yet');pk.appendChild(ch);
+      var b=el('a','cta','Dropping soon');b.setAttribute('aria-disabled','true');pk.appendChild(b);
+      pk.appendChild(el('div','note','Watch your email and the Discord for the drop.'));
+    }
+  }
+  if(first){fill();return}
+  pk.classList.add('swap');setTimeout(function(){fill();pk.classList.remove('swap')},180);
 }
-function go(i,opts){
-  var n=LIST.length;i=(i+n)%n;if(i===cur&&!(opts&&opts.force))return;cur=i;
-  var pk=document.getElementById('peek');pk.classList.add('swapping');
-  setTimeout(function(){fillPeek();pk.classList.remove('swapping')},150);
-  if(sheetOpen()){var f=document.getElementById('sFlip');f.classList.add('swap');setTimeout(function(){fillSheet();f.classList.remove('swap')},150)}
-  focus(true);
-}
-// sheet
-var bd=document.getElementById('backdrop'),sh=document.getElementById('sheet'),bdT;
-function sheetOpen(){return sh.classList.contains('on')}
-function openSheet(){
-  fillSheet();clearTimeout(bdT);bd.hidden=false;requestAnimationFrame(function(){bd.classList.add('on')});
-  sh.classList.add('on');sh.setAttribute('aria-hidden','false');setTimeout(function(){document.getElementById('sFlip').focus({preventScroll:true})},80);
-  if(!seen){seen=true;var f=document.getElementById('sFlip');setTimeout(function(){f.classList.add('hint');setTimeout(function(){f.classList.remove('hint')},3400)},450)}
-}
-function closeSheet(){bd.classList.remove('on');bdT=setTimeout(function(){bd.hidden=true},300);sh.classList.remove('on');sh.setAttribute('aria-hidden','true');document.getElementById('openCard').focus({preventScroll:true})}
-document.getElementById('openCard').addEventListener('click',openSheet);
-document.getElementById('closeCard').addEventListener('click',closeSheet);
-bd.addEventListener('click',closeSheet);
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&sheetOpen())closeSheet();
-  if(e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
-document.getElementById('sFlip').addEventListener('click',function(){if(swiped){swiped=false;return}var f=this;f.classList.remove('hint');f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')==='true'?'false':'true')});
-document.getElementById('sNext').addEventListener('click',function(){go(cur+1)});
-document.getElementById('sPrev').addEventListener('click',function(){go(cur-1)});
-document.getElementById('next').addEventListener('click',function(){go(cur+1)});
-document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
-// swipe the peek or the card sideways to change coach; pull the sheet down to close it
-var swiped=false;
-function swipe(node,onLeft,onRight,onDown){var sx,sy,on=false;
-  node.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;on=true;sx=e.clientX;sy=e.clientY});
-  node.addEventListener('pointerup',function(e){if(!on)return;on=false;var dx=e.clientX-sx,dy=e.clientY-sy;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;setTimeout(function(){swiped=false},350);(dx<0?onLeft:onRight)()}
-    else if(onDown&&dy>70&&Math.abs(dy)>Math.abs(dx)*1.5)onDown()});
-  node.addEventListener('pointercancel',function(){on=false})}
-swipe(document.getElementById('peek'),function(){go(cur+1)},function(){go(cur-1)},null);
-swipe(document.querySelector('#sheet .cardrow'),function(){go(cur+1)},function(){go(cur-1)},null);
-swipe(document.querySelector('#sheet .shead'),function(){},function(){},closeSheet);
-// pins
-var pinsEl=document.getElementById('pins');
-LIST.forEach(function(t,i){var b=el('button','pin');b.type='button';b.appendChild(el('i'));b.appendChild(el('span','tag',t.short+' · '+shortWhen(t).split(' · ')[0]));
-  b.setAttribute('aria-label',t.name+', '+t.sub+', '+t.when+', '+t.where);
-  b.addEventListener('click',function(){if(dragged)return;go(i)});pinsEl.appendChild(b);pins.push(b)});
-// drag the map with a mouse on desktop
-var dragged=false;(function(){var on=false,sx,sy,tx,ty;
-  if(window.matchMedia('(pointer:fine)').matches)mv.classList.add('grab');
-  mv.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.peek2,.maptop'))return;on=true;dragged=false;sx=e.clientX;sy=e.clientY;tx=view.tx;ty=view.ty;mv.classList.add('grabbing');mv.classList.remove('anim')});
-  window.addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)dragged=true;view.tx=tx+dx;view.ty=ty+dy;clampView();paint()});
-  window.addEventListener('pointerup',function(){if(!on)return;on=false;mv.classList.remove('grabbing');setTimeout(function(){dragged=false},0)});
-})();
-var open=TABLES.filter(function(t){return !t.full&&t.form}).length;
-document.getElementById('openCount').textContent=open;
-fillPeek();focus(false);
-var rT;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){focus(false)},120)});
+render();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 
