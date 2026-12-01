@@ -83,7 +83,9 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 .ovr b{font:400 17.6cqi/.88 var(--display);color:#f2f2f2}
 .ovr span{font-size:3.2cqi;font-weight:800;letter-spacing:.28em;color:var(--tier)}
 .mark{position:absolute;right:5.6%;top:5%;width:12.7cqi;height:12.7cqi;border-radius:3.5cqi;border:1px solid rgba(199,125,219,.6);background:rgba(142,36,170,.33);display:grid;place-items:center}
-.tapflip{position:absolute;left:50%;top:5.2%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:1.3cqi;padding:1.3cqi 2.8cqi;border-radius:999px;background:rgba(18,10,22,.45);border:1px solid rgba(199,125,219,.4);font-size:2.9cqi;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e9dcef;white-space:nowrap;pointer-events:none}
+.tapflip{position:absolute;left:0;right:0;width:max-content;margin:0 auto;top:5.2%;z-index:3;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .2s;display:flex;align-items:center;gap:1.3cqi;padding:1.3cqi 2.8cqi;border-radius:999px;background:rgba(18,10,22,.45);border:1px solid rgba(199,125,219,.4);font-size:2.9cqi;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e9dcef;white-space:nowrap;pointer-events:none}
+/* Safari can paint a front-face label through the back while a card is turned, so hide it then */
+.flip[aria-pressed="true"] .tapflip,.flip.hint .tapflip{opacity:0}
 .tapflip svg{width:3.2cqi;height:3.2cqi}
 .mark svg{width:7cqi;height:7cqi;color:var(--builder-text)}
 .info{position:absolute;left:6.3%;right:6.3%;top:49.4%}
