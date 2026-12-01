@@ -103,6 +103,7 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 .bhead>div:nth-child(2){flex:1;min-width:0}
 .av{width:12.5cqi;height:12.5cqi;border-radius:50%;flex:none;object-fit:cover;border:1.5px solid var(--builder-text);display:grid;place-items:center;background:#3a2045;font:400 5.6cqi/1 var(--display)}
 .bname{font:400 8.6cqi/1 var(--display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bname.long{font-size:7.4cqi}
 .bpath{margin-top:.8cqi;font-size:3.4cqi;font-weight:800;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 .bmark{width:11cqi;height:11cqi;flex:none;border-radius:3cqi;background:rgba(142,36,170,.27);display:grid;place-items:center}
 .bmark svg{width:6cqi;height:6cqi;color:var(--builder-text)}
@@ -379,13 +380,32 @@ var TABLES=[
    prev:[["Software Engineer intern","Amazon"],["Product Manager intern","Microsoft"],["Product Manager intern","Datadog"]],
    open:["Software","Product","Everything in between"],
    when:"Thu, Dec 10 · 7:00 PM",where:"SoHo",near:"Manhattan",
-   form:"https://tally.so/r/4ar5Wk",full:false}
+   form:"https://tally.so/r/4ar5Wk",full:false},
+  {id:"dominic",name:"Dominic Parker",short:"Dominic P.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Software Engineer · Meta",photo:"/claimaseat/dominic.webp",avatar:"/claimaseat/dominic-avatar.jpg",initials:"DP",
+   boxes:[["Meta","SWE"],["John Deere","Prev SWE"],["NSBE","Region 6 chair"]],
+   tags:["NSBE","MLT","ColorStack"],
+   now:["Software Engineer","Meta · New York"],
+   prev:[["Software Engineer intern","Meta"],["Software Engineer","John Deere"],["Region 6 Collegiate Chair","NSBE"]],
+   open:["Big tech internships","Software engineering","Resume review"],
+   when:"Sat, Dec 19 · 11:00 AM",where:"Lower Manhattan",near:"near Washington Sq",
+   form:"https://tally.so/r/rDA5aR",full:false},
+  {id:"mohamed",name:"Mohamed Wagiealla",short:"Mohamed W.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Manufacturing Engineer",photo:"/claimaseat/mohamed.webp",avatar:"/claimaseat/mohamed-avatar.jpg",initials:"MW",
+   boxes:[["Apple","2x MDE"],["NYU","MS MechE"],["P&W","Prev intern"]],
+   tags:["Manufacturing","Hardware","Mech E"],
+   now:["Manufacturing Engineer","New York"],
+   prev:[["Manufacturing Design Engineer, 2x","Apple · Brittles team"],["Durability intern","Pratt & Whitney"],["MS Mechanical Engineering","NYU"]],
+   open:["Manufacturing","Hardware","Internships"],
+   when:"Sun, Dec 20 · 1:00 PM",where:"Downtown Brooklyn",near:"near NYU Tandon",
+   form:"https://tally.so/r/Z968oe",full:false}
 ];
-var SOON=[["Meta","Software Engineer"],["Stripe","Software Engineer"],["Blue Origin","Manufacturing Engineer"],["American Express","Product Manager"]];
+var SOON=[["Stripe","Software Engineer"],["Blue Origin","Manufacturing Engineer"],["American Express","Product Manager"]];
 
 var PATH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 
+function nameSize(n){return n.length>15?' long':''}
 function front(t){
   var f=el('div','face front tier-'+t.tier),b=el('div','body');f.appendChild(b);
   b.appendChild(el('div','topbar'));b.appendChild(el('div','wm',t.path.toUpperCase()));
@@ -408,7 +428,7 @@ function back(t){
   b.appendChild(el('div','topbar'));
   var h=el('div','bhead');
   if(t.avatar){var a=el('img','av');a.src=t.avatar;a.alt='';h.appendChild(a)}else{h.appendChild(el('div','av',t.initials))}
-  var nm=el('div');nm.appendChild(el('div','bname',t.name));nm.appendChild(el('div','bpath',t.path+' · New York'));h.appendChild(nm);var bm=el('div','bmark');bm.innerHTML=PATH_ICON;h.appendChild(bm);b.appendChild(h);
+  var nm=el('div');nm.appendChild(el('div','bname'+nameSize(t.name),t.name));nm.appendChild(el('div','bpath',t.path+' · New York'));h.appendChild(nm);var bm=el('div','bmark');bm.innerHTML=PATH_ICON;h.appendChild(bm);b.appendChild(h);
   var now=el('div','now');now.appendChild(el('div','sec','NOW'));now.appendChild(el('b',null,t.now[0]));now.appendChild(el('span',null,t.now[1]));b.appendChild(now);
   b.appendChild(el('div','hr'));
   var pv=el('div');pv.appendChild(el('div','sec','PREVIOUSLY'));var ul=el('ul','steps2');
@@ -461,7 +481,7 @@ function render(){
   document.getElementById('next').addEventListener('click',function(){go(cur===DECK.length-1?0:cur+1)});
   document.getElementById('prev').addEventListener('click',function(){go(cur===0?DECK.length-1:cur-1)});
   deck.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
-  var open=TABLES.filter(function(t){return !t.full}).length;
+  var open=TABLES.filter(function(t){return !t.full&&t.form}).length;
   document.getElementById('openCount').textContent=open+' open';
   layout();peek(true);
   // one-time hint: flip the first card so people know it turns
@@ -486,9 +506,9 @@ function peek(first){
     function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
     if(item.kind==='table'){var t=item.t,w=t.when.split(' · ');
       fact('','When',w[0].replace(/ /g,'\u00a0'),w[1]);fact('','Where',t.where,t.near);
-      fact(t.full?'full':'seats','Seats',t.full?'Full':'4 open','first come');pk.appendChild(ch);
-      var a=el('a','cta',t.full?'Table full':'I got next');
-      if(t.full){a.setAttribute('aria-disabled','true')}
+      fact(t.full||!t.form?'full':'seats','Seats',t.full?'Full':t.form?'4 open':'4','first come');pk.appendChild(ch);
+      var a=el('a','cta',t.full?'Table full':!t.form?'Seats open soon':'I got next');
+      if(t.full||!t.form){a.setAttribute('aria-disabled','true')}
       else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
       pk.appendChild(a);pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
     }else{
