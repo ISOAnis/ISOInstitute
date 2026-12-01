@@ -331,8 +331,9 @@ html,body{overscroll-behavior-y:none}
 .sheet .flip.swap{opacity:0;transform:translateX(-14px);transition:opacity .15s,transform .15s}
 .below{max-width:1160px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:grid;gap:16px}
 .below h2{margin:0;font:400 34px/1 var(--display);letter-spacing:.02em}
-.below .steps{margin:0}
-.below .rules{margin:0}
+/* the deck page gave these named grid areas; here they just stack */
+.below .steps,.below .rules{grid-area:auto;margin:0;min-width:0}
+.below .steps li{align-content:start}
 
 @media (min-width:900px){
   .maptop{left:24px;right:auto;width:420px;top:20px}
