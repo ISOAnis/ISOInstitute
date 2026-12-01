@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ISO App LLC//ISO//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iso-dominic-20261219T160000Z@isoapp.co
+DTSTAMP:20261201T180000Z
+DTSTART:20261219T160000Z
+DTEND:20261219T170000Z
+SUMMARY:ISO with Dominic Parker
+LOCATION:Lower Manhattan\, near Washington Square Park (exact spot texted 2
+ 4 hours before)
+DESCRIPTION:Small-group coffee chat with Dominic Parker (Software Engineer\
+ , Meta). 1 coach\, up to 4 players. The exact coffee shop is texted to you
+  in The Huddle 24 hours before. Bring one question you want answered. Can'
+ t make it? Cancel at least 24 hours before.
+URL:https://isoapp.co/claimaseat
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ISO in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

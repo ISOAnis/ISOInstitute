@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ISO App LLC//ISO//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iso-anis-20261205T160000Z@isoapp.co
+DTSTAMP:20261201T180000Z
+DTSTART:20261205T160000Z
+DTEND:20261205T170000Z
+SUMMARY:ISO with Anis Benyoucef
+LOCATION:Downtown Brooklyn\, near NYU Tandon (exact spot texted 24 hours be
+ fore)
+DESCRIPTION:Small-group coffee chat with Anis Benyoucef (Hardware Developer
+ \, IBM). 1 coach\, up to 4 players. The exact coffee shop is texted to you
+  in The Huddle 24 hours before. Bring one question you want answered. Can'
+ t make it? Cancel at least 24 hours before.
+URL:https://isoapp.co/claimaseat
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ISO in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
