@@ -2,8 +2,10 @@
  * POST /api/tally-webhook — Tally calls this when someone completes a form.
  *
  * It adds that person to MailerLite, in a group named after the form
- * (e.g. "ISO · Anis Benyoucef · Sat Dec 5"). A MailerLite automation on that
- * group sends the "Your Seat is Confirmed" email.
+ * (e.g. "ISO · Anis Benyoucef · Sat Dec 5"). For seat forms it also fills the
+ * person's iso_* fields from /claimaseat/coaches.json and (re)adds them to the
+ * "ISO · Seat confirmed" group. One MailerLite automation on that group sends the
+ * "Your Seat is Confirmed" email for every coach, using those fields.
  *
  * The request body is only used as a pointer: the submission itself is read back
  * from Tally's API with our own key, so a forged call can't add anyone. Only seat
@@ -19,11 +21,28 @@ const ID = /^[A-Za-z0-9]{4,16}$/;
 const ok = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 const fail = (status, error) => new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json' } });
 
-async function seatFormIds(env, requestUrl) {
-  const page = await env.ASSETS.fetch(new URL('/claimaseat/', requestUrl));
-  if (!page.ok) return [];
-  const html = await page.text();
-  return [...html.matchAll(/form:"https:\/\/tally\.so\/r\/([A-Za-z0-9]{4,16})"/g)].map((m) => m[1]);
+const CONFIRM_GROUP = 'ISO · Seat confirmed';
+const ISO_FIELDS = ['iso_slug', 'iso_coach', 'iso_coach_first', 'iso_role', 'iso_when', 'iso_where', 'iso_table', 'iso_huddle'];
+
+async function seatTables(env, requestUrl) {
+  const res = await env.ASSETS.fetch(new URL('/claimaseat/coaches.json', requestUrl));
+  if (!res.ok) return {};
+  return ((await res.json()) || {}).tables || {};
+}
+
+// What the confirmation email shows. The email is from Anis, so his own table reads "my table".
+function isoFields(t) {
+  const mine = t.slug === 'anis';
+  return {
+    iso_slug: t.slug,
+    iso_coach: t.name,
+    iso_coach_first: t.first,
+    iso_role: t.role,
+    iso_when: `${t.day} · ${t.time}`,
+    iso_where: `${t.area}, ${t.near}`,
+    iso_table: mine ? 'my table' : `${t.first}'s table`,
+    iso_huddle: mine ? 'me' : t.first,
+  };
 }
 
 async function tally(env, path) {
@@ -57,6 +76,15 @@ async function mailerlite(env, path, init = {}) {
   });
 }
 
+// MailerLite drops values for fields that don't exist, so make sure ours do.
+async function ensureFields(env) {
+  const res = await mailerlite(env, '/fields?limit=100');
+  const have = new Set(res.ok ? ((await res.json()).data || []).map((f) => f.key) : []);
+  for (const name of ISO_FIELDS) {
+    if (!have.has(name)) await mailerlite(env, '/fields', { method: 'POST', body: JSON.stringify({ name, type: 'text' }) });
+  }
+}
+
 async function groupId(env, name) {
   const res = await mailerlite(env, `/groups?limit=1000&filter[name]=${encodeURIComponent(name)}`);
   if (res.ok) {
@@ -82,8 +110,9 @@ export async function onRequestPost({ request, env }) {
   const submissionId = String(data.submissionId || data.responseId || '');
   if (body.eventType !== 'FORM_RESPONSE' || !ID.test(formId) || !ID.test(submissionId)) return ok({ ignored: 'not_a_response' });
 
-  const allowed = new Set([...EVENT_FORMS, ...(await seatFormIds(env, request.url))]);
-  if (!allowed.has(formId)) return ok({ ignored: 'form_not_handled' });
+  const tables = await seatTables(env, request.url);
+  const table = tables[formId];
+  if (!table && !EVENT_FORMS.includes(formId)) return ok({ ignored: 'form_not_handled' });
 
   // Read the real submission back from Tally.
   const sub = await tally(env, `/forms/${formId}/submissions/${submissionId}`);
@@ -96,13 +125,27 @@ export async function onRequestPost({ request, env }) {
   const gid = await groupId(env, groupName);
   if (!gid) return fail(502, 'group_failed'); // Tally retries
 
-  const fields = { name: person.first };
+  let fields = { name: person.first };
   if (person.last) fields.last_name = person.last;
   if (person.phone) fields.phone = person.phone;
+  if (table) {
+    await ensureFields(env);
+    fields = { ...fields, ...isoFields(table) };
+  }
   const res = await mailerlite(env, '/subscribers', {
     method: 'POST',
     body: JSON.stringify({ email: person.email, fields, groups: [gid] }),
   });
   if (!res.ok) return fail(502, 'subscriber_failed');
-  return ok({ added: true, group: groupName });
+  if (!table) return ok({ added: true, group: groupName });
+
+  // Joining "ISO · Seat confirmed" is what sends the email. Take them out first so
+  // a later claim (next round, another table) sends a fresh confirmation too.
+  const subscriberId = ((await res.json()).data || {}).id;
+  const cid = await groupId(env, CONFIRM_GROUP);
+  if (!subscriberId || !cid) return fail(502, 'confirm_group_failed');
+  await mailerlite(env, `/subscribers/${subscriberId}/groups/${cid}`, { method: 'DELETE' });
+  const joined = await mailerlite(env, `/subscribers/${subscriberId}/groups/${cid}`, { method: 'POST' });
+  if (!joined.ok) return fail(502, 'confirm_group_failed');
+  return ok({ added: true, group: groupName, confirmed: table.slug });
 }
