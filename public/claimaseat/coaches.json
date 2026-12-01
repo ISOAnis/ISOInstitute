@@ -1,0 +1,49 @@
+{
+  "_note": "Seat forms on /claimaseat and what the confirmation email says for each. Keyed by Tally form id.",
+  "tables": {
+    "RWPpXd": {
+      "slug": "anis",
+      "name": "Anis Benyoucef",
+      "first": "Anis",
+      "role": "Hardware Developer, IBM",
+      "day": "Saturday, Dec 5",
+      "time": "11:00 AM",
+      "area": "Downtown Brooklyn",
+      "near": "near NYU Tandon",
+      "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=ISO%20with%20Anis%20Benyoucef&dates=20261205T160000Z%2F20261205T170000Z&details=Small-group%20coffee%20chat%20with%20Anis%20Benyoucef%20%28Hardware%20Developer%2C%20IBM%29.%20The%20exact%20coffee%20shop%20is%20texted%20to%20you%20in%20The%20Huddle%2024%20hours%20before.&location=Downtown%20Brooklyn%2C%20near%20NYU%20Tandon%20%28exact%20spot%20texted%2024%20hours%20before%29"
+    },
+    "4ar5Wk": {
+      "slug": "ahmed",
+      "name": "Ahmed Ahmed",
+      "first": "Ahmed",
+      "role": "Product Manager, Datadog",
+      "day": "Thursday, Dec 10",
+      "time": "7:00 PM",
+      "area": "SoHo",
+      "near": "Manhattan",
+      "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=ISO%20with%20Ahmed%20Ahmed&dates=20261211T000000Z%2F20261211T010000Z&details=Small-group%20coffee%20chat%20with%20Ahmed%20Ahmed%20%28Product%20Manager%2C%20Datadog%29.%20The%20exact%20coffee%20shop%20is%20texted%20to%20you%20in%20The%20Huddle%2024%20hours%20before.&location=SoHo%2C%20Manhattan%20%28exact%20spot%20texted%2024%20hours%20before%29"
+    },
+    "rDA5aR": {
+      "slug": "dominic",
+      "name": "Dominic Parker",
+      "first": "Dominic",
+      "role": "Software Engineer, Meta",
+      "day": "Saturday, Dec 19",
+      "time": "11:00 AM",
+      "area": "Lower Manhattan",
+      "near": "near Washington Square Park",
+      "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=ISO%20with%20Dominic%20Parker&dates=20261219T160000Z%2F20261219T170000Z&details=Small-group%20coffee%20chat%20with%20Dominic%20Parker%20%28Software%20Engineer%2C%20Meta%29.%20The%20exact%20coffee%20shop%20is%20texted%20to%20you%20in%20The%20Huddle%2024%20hours%20before.&location=Lower%20Manhattan%2C%20near%20Washington%20Square%20Park%20%28exact%20spot%20texted%2024%20hours%20before%29"
+    },
+    "Z968oe": {
+      "slug": "mohamed",
+      "name": "Mohamed Wagiealla",
+      "first": "Mohamed",
+      "role": "Manufacturing Engineer, Blue Origin",
+      "day": "Sunday, Dec 20",
+      "time": "1:00 PM",
+      "area": "Downtown Brooklyn",
+      "near": "near NYU Tandon",
+      "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=ISO%20with%20Mohamed%20Wagiealla&dates=20261220T180000Z%2F20261220T190000Z&details=Small-group%20coffee%20chat%20with%20Mohamed%20Wagiealla%20%28Manufacturing%20Engineer%2C%20Blue%20Origin%29.%20The%20exact%20coffee%20shop%20is%20texted%20to%20you%20in%20The%20Huddle%2024%20hours%20before.&location=Downtown%20Brooklyn%2C%20near%20NYU%20Tandon%20%28exact%20spot%20texted%2024%20hours%20before%29"
+    }
+  }
+}
