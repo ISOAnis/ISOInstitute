@@ -83,7 +83,9 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 .ovr b{font:400 17.6cqi/.88 var(--display);color:#f2f2f2}
 .ovr span{font-size:3.2cqi;font-weight:800;letter-spacing:.28em;color:var(--tier)}
 .mark{position:absolute;right:5.6%;top:5%;width:12.7cqi;height:12.7cqi;border-radius:3.5cqi;border:1px solid rgba(199,125,219,.6);background:rgba(142,36,170,.33);display:grid;place-items:center}
-.tapflip{position:absolute;left:50%;top:5.2%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:1.3cqi;padding:1.3cqi 2.8cqi;border-radius:999px;background:rgba(18,10,22,.45);border:1px solid rgba(199,125,219,.4);font-size:2.9cqi;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e9dcef;white-space:nowrap;pointer-events:none}
+.tapflip{position:absolute;left:0;right:0;width:max-content;margin:0 auto;top:5.2%;z-index:3;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .2s;display:flex;align-items:center;gap:1.3cqi;padding:1.3cqi 2.8cqi;border-radius:999px;background:rgba(18,10,22,.45);border:1px solid rgba(199,125,219,.4);font-size:2.9cqi;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e9dcef;white-space:nowrap;pointer-events:none}
+/* Safari can paint a front-face label through the back while a card is turned, so hide it then */
+.flip[aria-pressed="true"] .tapflip,.flip.hint .tapflip{opacity:0}
 .tapflip svg{width:3.2cqi;height:3.2cqi}
 .mark svg{width:7cqi;height:7cqi;color:var(--builder-text)}
 .info{position:absolute;left:6.3%;right:6.3%;top:49.4%}
@@ -391,16 +393,16 @@ var TABLES=[
    when:"Sat, Dec 19 · 11:00 AM",where:"Lower Manhattan",near:"near Washington Sq",
    form:"https://tally.so/r/rDA5aR",full:false},
   {id:"mohamed",name:"Mohamed Wagiealla",short:"Mohamed W.",ovr:60,tier:"bronze",path:"Builder",
-   sub:"Manufacturing Engineer",photo:"/claimaseat/mohamed.webp",avatar:"/claimaseat/mohamed-avatar.jpg",initials:"MW",
-   boxes:[["Apple","2x MDE"],["NYU","MS MechE"],["P&W","Prev intern"]],
+   sub:"Manufacturing Engineer · Blue Origin",photo:"/claimaseat/mohamed.webp",avatar:"/claimaseat/mohamed-avatar.jpg",initials:"MW",
+   boxes:[["Blue Origin","Mfg engineer"],["Apple","2x MDE"],["NYU","MS MechE"]],
    tags:["Manufacturing","Hardware","Mech E"],
-   now:["Manufacturing Engineer","New York"],
+   now:["Manufacturing Engineer","Blue Origin"],
    prev:[["Manufacturing Design Engineer, 2x","Apple · Brittles team"],["Durability intern","Pratt & Whitney"],["MS Mechanical Engineering","NYU"]],
    open:["Manufacturing","Hardware","Internships"],
    when:"Sun, Dec 20 · 1:00 PM",where:"Downtown Brooklyn",near:"near NYU Tandon",
    form:"https://tally.so/r/Z968oe",full:false}
 ];
-var SOON=[["Stripe","Software Engineer"],["Blue Origin","Manufacturing Engineer"],["American Express","Product Manager"]];
+var SOON=[["Stripe","Software Engineer"],["American Express","Product Manager"]];
 
 var PATH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
