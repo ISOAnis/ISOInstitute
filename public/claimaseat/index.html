@@ -275,6 +275,8 @@ html,body{overscroll-behavior-y:none}
 .pin i{display:block;width:16px;height:16px;border-radius:50%;background:#8e24aa;box-shadow:0 0 0 7px rgba(142,36,170,.28),0 0 22px 6px rgba(199,125,219,.35);transition:all .3s}
 .pin:hover i{transform:scale(1.15)}
 .pin.on{z-index:3}
+.pin.full i{background:#55555f;box-shadow:0 0 0 7px rgba(120,120,130,.22)}
+.pin.full.on i{background:#55555f}
 .pin.on i{width:22px;height:22px;background:#8e24aa;border:4px solid #fff;box-shadow:0 0 0 9px rgba(142,36,170,.35),0 0 30px 10px rgba(199,125,219,.45)}
 .pin .tag{position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:8px;background:rgba(20,20,22,.85);border:1px solid #2e2e34;font-size:11.5px;font-weight:700;color:var(--text);opacity:0;transition:opacity .2s;pointer-events:none}
 .pin.on .tag,.pin:hover .tag{opacity:1}
@@ -470,7 +472,8 @@ html,body{overscroll-behavior-y:none}
 </footer>
 
 <script>
-// Edit this list to add a table, or set full:true when its Tally form closes.
+// Edit this list to add a table. Seats fill in on their own from /api/seats (Tally);
+// full:true still forces a table closed by hand.
 var TABLES=[
   {id:"anis",name:"Anis Benyoucef",short:"Anis B.",ovr:60,tier:"bronze",path:"Builder",
    sub:"Hardware Developer · IBM",photo:"/claimaseat/anis.webp",avatar:"/claimaseat/anis-avatar.jpg",
@@ -592,14 +595,19 @@ function fillPeek(){
   var d=el('div'),b=el('b',null,t.short+' ');b.appendChild(el('small',null,'· '+t.ovr+' OVR'));d.appendChild(b);d.appendChild(el('span',null,t.sub));who.appendChild(d);
   var ch=document.getElementById('pChips');ch.textContent='';
   ch.appendChild(el('span',null,shortWhen(t)));ch.appendChild(el('span',null,t.where));
-  ch.appendChild(el('span',t.full||!t.form?'m':'g',t.full?'Full':t.form?'4 open':'Opening soon'));
+  ch.appendChild(el('span',isFull(t)||!t.form?'m':'g',peekSeats(t)));
   ctaInto(document.getElementById('pCta'),t);
   pins.forEach(function(p,i){p.classList.toggle('on',i===cur);p.setAttribute('aria-pressed',i===cur?'true':'false')});
 }
+var SEATS=4;
+function formId(t){var m=/tally\.so\/r\/([A-Za-z0-9]+)/.exec(t.form||'');return m?m[1]:null}
+function left(t){return typeof t.taken==='number'?Math.max(0,SEATS-t.taken):SEATS}
+function isFull(t){return !!t.full||(typeof t.taken==='number'&&t.taken>=SEATS)}
+function peekSeats(t){if(isFull(t))return 'Full';if(!t.form)return 'Opening soon';var n=left(t);return n===SEATS?SEATS+' open':n+' left'}
 function ctaInto(a,t){
-  a.textContent=t.full?'Table full':!t.form?'Seats open soon':'I got next';
+  a.textContent=isFull(t)?'Table full':!t.form?'Seats open soon':'I got next';
   a.removeAttribute('href');a.removeAttribute('aria-disabled');
-  if(t.full||!t.form){a.setAttribute('aria-disabled','true')}
+  if(isFull(t)||!t.form){a.setAttribute('aria-disabled','true')}
   else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
 }
 function fillSheet(){
@@ -611,7 +619,7 @@ function fillSheet(){
   function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
   var w=t.when.split(' · ');
   fact('','When',w[0].replace(/ /g,' '),w[1]);fact('','Where',t.where,t.near);
-  fact(t.full||!t.form?'full':'seats','Seats',t.full?'Full':t.form?'4 open':'4','first come');pk.appendChild(ch);
+  fact(isFull(t)||!t.form?'full':'seats','Seats',isFull(t)?'Full':t.form?left(t)+' of '+SEATS+' open':String(SEATS),isFull(t)?'check the other tables':'first come');pk.appendChild(ch);
   var a=el('a','cta');ctaInto(a,t);pk.appendChild(a);
   pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
 }
@@ -666,8 +674,19 @@ var dragged=false;(function(){var on=false,sx,sy,tx,ty;
   window.addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)dragged=true;view.tx=tx+dx;view.ty=ty+dy;clampView();paint()});
   window.addEventListener('pointerup',function(){if(!on)return;on=false;mv.classList.remove('grabbing');setTimeout(function(){dragged=false},0)});
 })();
-var open=TABLES.filter(function(t){return !t.full&&t.form}).length;
-document.getElementById('openCount').textContent=open;
+function countOpen(){document.getElementById('openCount').textContent=TABLES.filter(function(t){return !isFull(t)&&t.form}).length}
+function markPins(){LIST.forEach(function(t,i){pins[i].classList.toggle('full',isFull(t))})}
+countOpen();
+// live seat counts from Tally (through /api/seats); if it can't be reached the page keeps its defaults
+(function(){
+  if(!window.fetch)return;
+  var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},6000);
+  fetch('/api/seats',{signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    clearTimeout(timer);if(!d||!d.taken)return;
+    TABLES.forEach(function(t){var id=formId(t);if(id&&typeof d.taken[id]==='number')t.taken=d.taken[id]});
+    countOpen();markPins();fillPeek();if(sheetOpen())fillSheet();
+  }).catch(function(){clearTimeout(timer)});
+})();
 fillPeek();focus(false);
 var rT;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){focus(false)},120)});
 
