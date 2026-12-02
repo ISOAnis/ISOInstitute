@@ -99,6 +99,27 @@
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .wl textarea { resize: vertical; min-height: 88px; }
+.wl-select {
+  width: 100%;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--wl-panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23a3a3ab' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  border: 1px solid var(--wl-line);
+  border-radius: 12px;
+  padding: 14px 44px 14px 16px;
+  font: 500 16px/1.4 var(--wl-body);
+  color: var(--wl-fg);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.wl-select.empty { color: var(--wl-dim); }
+.wl-select option { color: var(--wl-fg); background: var(--wl-panel); }
+.wl-select:focus { border-color: var(--wl-gold); box-shadow: 0 0 0 3px rgba(200, 135, 58, 0.2); }
+.wl-select.bad { border-color: var(--wl-bad); }
 .wl input::placeholder,
 .wl textarea::placeholder { color: var(--wl-dim); }
 .wl input:focus,
@@ -108,7 +129,7 @@
 .wl-fail { padding: 12px 14px; border-radius: 12px; background: rgba(255, 138, 128, 0.08); }
 .wl-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
 
-.wl-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wl-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .wl-role,
 .wl-chip {
   font-family: var(--wl-body);
