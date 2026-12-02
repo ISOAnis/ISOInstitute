@@ -87,7 +87,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
     email: clean(b.email, 200).toLowerCase(),
     first_name: clean(b.first_name, 60),
     joining_as: pick(b.joining_as, ROLES),
-    city: pick(b.city, CITIES),
+    // "Other" stores the city they typed, so the column always holds a real place
+    city: b.city === 'Other' ? clean(b.city_other, 80) || 'Other' : pick(b.city, CITIES),
     heard_from: pick(b.heard_from, HEARD),
     pathway: pick(b.pathway, PATHWAYS),
     stage: pick(b.stage, STAGES),

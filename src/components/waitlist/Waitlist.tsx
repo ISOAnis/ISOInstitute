@@ -7,13 +7,12 @@ import '../../styles/waitlist.css';
  * prefills it (Build your card's Claim button uses that). Sign-ups go to /api/waitlist.
  */
 
-type Role = 'player' | 'coach' | 'player_coach' | 'partner';
+type Role = 'player' | 'coach' | 'partner';
 
 const ROLES: Array<{ id: Role; title: string; line: string }> = [
   { id: 'player', title: 'Player', line: 'I want to meet people on my path' },
   { id: 'coach', title: 'Coach', line: 'I want to give back' },
-  { id: 'player_coach', title: 'Player & Coach', line: 'I want to pull as I climb' },
-  { id: 'partner', title: 'Partner business', line: 'I want to host ISOs' },
+  { id: 'partner', title: 'Partner spot', line: 'I want to host ISOs' },
 ];
 
 const CITIES = ['NYC', 'Denver', 'Other'];
@@ -33,6 +32,7 @@ type Values = {
   email: string;
   joining_as: Role | '';
   city: string;
+  city_other: string;
   heard_from: string;
   pathway: string;
   stage: string;
@@ -49,6 +49,7 @@ const EMPTY: Values = {
   email: '',
   joining_as: '',
   city: '',
+  city_other: '',
   heard_from: '',
   pathway: '',
   stage: '',
@@ -71,7 +72,7 @@ function parsePrefill(query: string): Partial<Values> {
   const q = new URLSearchParams(query.replace(/^\?/, ''));
   const out: Partial<Values> = {};
   const role = q.get('role');
-  if (role === 'coach' || role === 'player' || role === 'partner' || role === 'player_coach') out.joining_as = role;
+  if (role === 'coach' || role === 'player' || role === 'partner') out.joining_as = role;
   const pw = q.get('pathway');
   if (pw && PATHWAYS.some(([p]) => p === pw)) out.pathway = pw;
   const name = (q.get('name') || '').trim().split(/\s+/)[0];
@@ -121,6 +122,49 @@ function Chips({
       </div>
       {error && <p className="wl-err">{error}</p>}
     </fieldset>
+  );
+}
+
+/** A dropdown for the longer lists, so the step doesn't turn into a wall of cards. */
+function Select({
+  label,
+  options,
+  value,
+  onPick,
+  error,
+  optional,
+}: {
+  label: string;
+  options: Array<string | [string, string]>;
+  value: string;
+  onPick: (v: string) => void;
+  error?: string;
+  optional?: boolean;
+}) {
+  return (
+    <label className="wl-field">
+      <span className="wl-label">
+        {label}
+        {optional && <span className="wl-opt">Optional</span>}
+      </span>
+      <select
+        className={`wl-select${error ? ' bad' : ''}${value ? '' : ' empty'}`}
+        value={value}
+        onChange={(e) => onPick(e.target.value)}
+        aria-invalid={!!error}
+      >
+        <option value="">Choose one</option>
+        {options.map((o) => {
+          const [v, sub] = Array.isArray(o) ? o : [o, ''];
+          return (
+            <option key={v} value={v}>
+              {sub ? `${v}: ${sub}` : v}
+            </option>
+          );
+        })}
+      </select>
+      {error && <span className="wl-err">{error}</span>}
+    </label>
   );
 }
 
@@ -270,7 +314,7 @@ export function WaitlistHost() {
   };
 
   const role = v.joining_as;
-  const asPlayer = role === 'player' || role === 'player_coach';
+  const asPlayer = role === 'player';
   const asCoach = role === 'coach';
   const asPartner = role === 'partner';
 
@@ -288,7 +332,8 @@ export function WaitlistHost() {
     e.preventDefault();
     const err: Record<string, string> = {};
     if (!v.city) err.city = 'Pick your city.';
-    if (asPlayer && !v.pathway) err.pathway = 'Pick one, or “Not sure yet”.';
+    if (v.city === 'Other' && !v.city_other.trim()) err.city_other = 'Which city?';
+    if (asPlayer && !v.pathway) err.pathway = 'Pick one, or “Not sure yet.”';
     if (asCoach && !v.pathway) err.pathway = 'Pick your pathway.';
     if (asCoach && !v.role_company.trim()) err.role_company = 'Add your role and company.';
     if (asPartner && !v.business_name.trim()) err.business_name = 'Add your business name.';
@@ -308,6 +353,7 @@ export function WaitlistHost() {
           ...v,
           email: v.email.trim(),
           first_name: v.first_name.trim(),
+          city_other: v.city === 'Other' ? v.city_other.trim() : '',
           source: window.location.pathname + (window.location.hash.startsWith('#join') ? '' : window.location.hash),
           elapsed: Date.now() - openedAt.current,
         }),
@@ -392,23 +438,35 @@ export function WaitlistHost() {
         <p className="wl-eyebrow">
           {ROLES.find((r) => r.id === role)?.title} · {v.first_name.trim()}
         </p>
-        <h2 id="wl-title">{asPartner ? 'Tell us about your spot.' : asCoach ? 'Tell us about your path.' : 'Where are you headed?'}</h2>
+        <h2 id="wl-title">{asPartner ? 'Tell us about your spot.' : asCoach ? 'Tell us about your path.' : 'A little about you.'}</h2>
         <Chips label="City" options={CITIES} value={v.city} onPick={set('city')} error={errors.city} />
+        {v.city === 'Other' && (
+          <Text
+            label="Which city?"
+            value={v.city_other}
+            onChange={set('city_other')}
+            error={errors.city_other}
+            placeholder="e.g. Chicago"
+            autoComplete="address-level2"
+            maxLength={80}
+            autoFocus
+          />
+        )}
         {asPlayer && (
           <>
-            <Chips
+            <Select
               label="What are you in search of?"
               options={[...PATHWAYS, ['Not sure yet', 'Still exploring']]}
               value={v.pathway}
               onPick={set('pathway')}
               error={errors.pathway}
             />
-            <Chips label="Where are you right now?" options={STAGES} value={v.stage} onPick={set('stage')} optional />
+            <Select label="Where are you right now?" options={STAGES} value={v.stage} onPick={set('stage')} optional />
           </>
         )}
         {asCoach && (
           <>
-            <Chips label="Your pathway" options={PATHWAYS} value={v.pathway} onPick={set('pathway')} error={errors.pathway} />
+            <Select label="Your pathway" options={PATHWAYS} value={v.pathway} onPick={set('pathway')} error={errors.pathway} />
             <Text
               label="Role and company"
               value={v.role_company}
@@ -449,7 +507,7 @@ export function WaitlistHost() {
             />
           </>
         )}
-        <Chips label="How’d you hear about ISO?" options={HEARD} value={v.heard_from} onPick={set('heard_from')} optional />
+        <Select label="How’d you hear about ISO?" options={HEARD} value={v.heard_from} onPick={set('heard_from')} optional />
         <label className="wl-field">
           <span className="wl-label">
             Anything you want us to know?<span className="wl-opt">Optional</span>
@@ -490,7 +548,8 @@ export function WaitlistHost() {
           <p className="wl-lede">Pins are live in NYC right now. Check your inbox, or grab a seat at a table before they fill up.</p>
         ) : (
           <p className="wl-lede">
-            We’ll hit your inbox when seats open near you. Pins are live in NYC right now, and {v.city === 'Denver' ? 'Denver' : 'more cities'} is next.
+            We’ll hit your inbox when seats open near you. Pins are live in NYC right now, and{' '}
+            {v.city === 'Denver' ? 'Denver is next.' : 'more cities are on the way.'}
           </p>
         )}
         <div className="wl-actions wl-actions-done">
