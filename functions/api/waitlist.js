@@ -84,7 +84,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   // Bots fill the hidden field or submit instantly. Those are still saved (so a real person
   // caught by mistake is never lost) but marked "suspect" and not emailed.
-  const suspect = !!clean(b.website, 200) || !(Number(b.elapsed) >= 1500);
+  const ms = Number(b.elapsed);
+  const trap = clean(b.website, 200);
+  const why = trap ? 'trap' : !(ms >= 1000) ? `fast ${Number.isFinite(ms) ? Math.round(ms) : 'na'}ms` : '';
+  const suspect = !!why;
 
   const p = {
     email: clean(b.email, 200).toLowerCase(),
@@ -100,7 +103,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     business_name: clean(b.business_name, 120) || null,
     business_area: clean(b.business_area, 160) || null,
     feedback: clean(b.feedback, 1000) || null,
-    source: (suspect ? 'suspect ' : '') + (clean(b.source, 110) || 'site'),
+    source: (suspect ? `suspect (${why}) ` : '') + (clean(b.source, 90) || 'site'),
   };
   if (!EMAIL.test(p.email)) return json(400, { error: 'email' });
   if (!p.first_name) return json(400, { error: 'first_name' });

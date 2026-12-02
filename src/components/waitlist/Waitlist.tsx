@@ -416,18 +416,16 @@ export function WaitlistHost() {
           </div>
           {errors.joining_as && <p className="wl-err">{errors.joining_as}</p>}
         </fieldset>
-        {/* bot trap: hidden from people, and named so browsers and password managers don't autofill it */}
+        {/* bot trap: a hidden checkbox. Browser autofill never ticks checkboxes, so only a bot
+            that fills in every field trips it. */}
         <input
           className="wl-hp"
-          type="text"
+          type="checkbox"
           tabIndex={-1}
-          autoComplete="off"
-          data-1p-ignore
-          data-lpignore="true"
           aria-hidden="true"
           name="iso_hp_x"
-          value={v.website}
-          onChange={(e) => set('website')(e.target.value)}
+          checked={v.website === 'on'}
+          onChange={(e) => set('website')(e.target.checked ? 'on' : '')}
         />
         <div className="wl-actions">
           <button className="wl-btn" type="submit">
