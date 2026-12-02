@@ -33,7 +33,11 @@
 .iso-lp .cp-card .bc-top { align-items: flex-start; }
 .iso-lp .cp-card .bc-ovr { font-size: 40px; font-variant-numeric: tabular-nums; }
 .iso-lp .cp-card .bc-path-row { margin-top: auto; }
-.iso-lp .cp-card .bc-photo-wrap { height: 40%; }
+/* both cards are 320px wide here, a bit narrower than the old standalone editor, so the photo
+   box and name run slightly smaller to keep the key boxes inside the card */
+.iso-lp .cp-card .bc-photo-wrap,
+.iso-lp .cp-sec .bc-left .bc-photo-wrap { height: 38%; }
+.iso-lp .cp-sec .bc-name { font-size: clamp(32px, 3vw, 38px); }
 .iso-lp .cp-card .bc-name,
 .iso-lp .cp-card .bc-meta,
 .iso-lp .cp-card .bc-box b,
