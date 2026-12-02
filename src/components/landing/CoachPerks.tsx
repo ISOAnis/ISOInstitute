@@ -301,7 +301,7 @@ export function CoachPerks({ perks, intro }: { perks: Perk[]; intro: string }) {
             <li id="build-card" data-i={EDIT_STEP} className={`cp-build${editing ? ' on' : ''}`}>
               <span className="cp-n">Build your card</span>
               <h3>Make it yours.</h3>
-              <p>Players find coaches by their card. Make yours in a minute and see what comes with it.</p>
+              <p>Players find coaches by their card. Make yours in a minute.</p>
               {narrow && <BuildCardEditor />}
               <BuildCardSide />
             </li>

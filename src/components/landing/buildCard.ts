@@ -2,7 +2,7 @@
  * "Build your card" coach section. The card is the editor: every line is tap-to-edit
  * (contenteditable), the pathway changes by swiping the card or tapping the arrows, and the
  * photo box opens the picker (the photo stays in the browser). Also drives the rank previews,
- * the Overall explainer and the flip to the back. Returns a cleanup for the landing page unmount.
+ * and the Overall explainer. Returns a cleanup for the landing page unmount.
  */
 export const PATHWAYS = ['Builder', 'Founder', 'Healer', 'Reformer', 'Warrior', 'Seeker'] as const;
 
@@ -18,8 +18,7 @@ const SWIPE_MIN = 40;
 export function initBuildCard(root: HTMLElement): () => void {
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
   const card = root.querySelector<HTMLElement>('#bcCard');
-  const back = root.querySelector<HTMLElement>('#bcCardBack');
-  if (!card || !back) return () => {};
+  if (!card) return () => {};
 
   const cleanups: Array<() => void> = [];
   const on = <K extends keyof HTMLElementEventMap>(
@@ -110,13 +109,12 @@ export function initBuildCard(root: HTMLElement): () => void {
   });
 
   // ---------- pathway: swipe the card or use the arrows ----------
-  const pathEls = [$('bcWater'), $('bcPathLbl'), $('bcBackPath')];
+  const pathEls = [$('bcWater'), $('bcPathLbl')];
   const glowHost = root.querySelector<HTMLElement>('.bc-left');
   function setPath(next: number, dir: number) {
     pathIndex = (next + PATHWAYS.length) % PATHWAYS.length;
     const path = PATHWAYS[pathIndex];
     card!.dataset.path = path;
-    back!.dataset.path = path;
     for (const el of pathEls) el.textContent = path;
     const accent = getComputedStyle(card!).getPropertyValue('--a').trim();
     if (accent) glowHost?.style.setProperty('--bc-glow', accent);
@@ -194,7 +192,6 @@ export function initBuildCard(root: HTMLElement): () => void {
     add.hidden = true;
     box.classList.add('has');
     clr.hidden = false;
-    setFlipped(false);
   });
   on(clr, 'click', () => {
     if (url) URL.revokeObjectURL(url);
@@ -219,11 +216,8 @@ export function initBuildCard(root: HTMLElement): () => void {
       }
       rankBtns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
       card.dataset.rank = r;
-      back.dataset.rank = r;
       $('bcOvr').textContent = String(RANKS[r].ovr);
       $('bcRank').textContent = RANKS[r].label;
-      $('bcBackOvr').textContent = String(RANKS[r].ovr);
-      $('bcBackRank').textContent = RANKS[r].label;
       $('bcPrev').hidden = r === 'bronze';
       note.textContent = RANKS[r].note;
     });
@@ -250,31 +244,6 @@ export function initBuildCard(root: HTMLElement): () => void {
     }
   });
 
-  // ---------- flip to see what comes with the card; the hidden face is inert ----------
-  const flip = $('bcFlip');
-  const left = root.querySelector<HTMLElement>('.bc-left')!;
-  const flipBtn = $<HTMLButtonElement>('bcFlipBtn');
-  const flipLabel = $('bcFlipLabel');
-  function setFlipped(flipped: boolean) {
-    flip.classList.toggle('is-flipped', flipped);
-    left.classList.toggle('is-flipped', flipped);
-    flipBtn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-    flipLabel.textContent = flipped ? 'Flip back' : 'Flip to see what you get';
-    card!.inert = flipped;
-    card!.setAttribute('aria-hidden', flipped ? 'true' : 'false');
-    back!.inert = !flipped;
-    back!.setAttribute('aria-hidden', flipped ? 'false' : 'true');
-    if (flipped) {
-      showQ(false);
-      if (document.activeElement instanceof HTMLElement && card!.contains(document.activeElement)) {
-        document.activeElement.blur();
-      }
-    }
-  }
-  on(flipBtn, 'click', () => setFlipped(!flip.classList.contains('is-flipped')));
-  on(back, 'click', () => setFlipped(false));
-
-  setFlipped(false);
   render();
 
   return () => {
