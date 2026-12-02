@@ -2,20 +2,25 @@
  * POST /api/tally-webhook — Tally calls this when someone completes a form.
  *
  * It adds that person to MailerLite, in a group named after the form
- * (e.g. "ISO · Anis Benyoucef · Sat Dec 5"). For seat forms it also fills the
+ * (e.g. "ISO · Anis Benyoucef · Sat Dec 5"). Waitlist sign-ups go to "ISO · Waitlist"
+ * instead, and a MailerLite automation on that group sends the welcome email. For seat forms it also fills the
  * person's iso_* fields from /claimaseat/coaches.json and (re)adds them to the
  * "ISO · Seat confirmed" group. One MailerLite automation on that group sends the
  * "Your Seat is Confirmed" email for every coach, using those fields.
  *
  * The request body is only used as a pointer: the submission itself is read back
  * from Tally's API with our own key, so a forged call can't add anyone. Only seat
- * forms on /claimaseat and the event sign-up forms below are handled.
+ * forms on /claimaseat, the waitlist and the event sign-up forms below are handled.
  *
  * Needs two Cloudflare secrets: TALLY_API_KEY and MAILERLITE_API_KEY.
  */
 
 // Event sign-up forms (QR code at talks) that should also land in MailerLite.
 const EVENT_FORMS = ['vXYkjd', '5XZMjd'];
+
+// The site's "Join the waitlist" form. Joining WAITLIST_GROUP sends the welcome email.
+const WAITLIST_FORM = 'Y5Ee75';
+const WAITLIST_GROUP = 'ISO · Waitlist';
 
 const ID = /^[A-Za-z0-9]{4,16}$/;
 const ok = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -56,13 +61,16 @@ function readPerson(sub) {
   for (const r of (sub.submission && sub.submission.responses) || []) answers[r.questionId] = r.answer;
   const byType = (type, test) => {
     const q = qs.find((q) => q.type === type && (!test || test(q.title || '')) && answers[q.id] != null);
-    return q ? String(answers[q.id]).trim() : '';
+    if (!q) return '';
+    const a = answers[q.id];
+    return (Array.isArray(a) ? a.join(', ') : String(a)).trim();
   };
   const email = byType('INPUT_EMAIL').toLowerCase();
   const full = byType('INPUT_TEXT', (t) => /name/i.test(t));
   const phone = byType('INPUT_PHONE_NUMBER');
+  const city = byType('MULTIPLE_CHOICE', (t) => /^city$/i.test(t.trim()));
   const [first, ...rest] = full.split(/\s+/).filter(Boolean);
-  return { email, first: first || '', last: rest.join(' '), phone };
+  return { email, first: first || '', last: rest.join(' '), phone, city };
 }
 
 async function mailerlite(env, path, init = {}) {
@@ -112,7 +120,8 @@ export async function onRequestPost({ request, env }) {
 
   const tables = await seatTables(env, request.url);
   const table = tables[formId];
-  if (!table && !EVENT_FORMS.includes(formId)) return ok({ ignored: 'form_not_handled' });
+  const waitlist = formId === WAITLIST_FORM;
+  if (!table && !waitlist && !EVENT_FORMS.includes(formId)) return ok({ ignored: 'form_not_handled' });
 
   // Read the real submission back from Tally.
   const sub = await tally(env, `/forms/${formId}/submissions/${submissionId}`);
@@ -120,14 +129,15 @@ export async function onRequestPost({ request, env }) {
   const person = readPerson(sub);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(person.email)) return ok({ ignored: 'no_email' });
 
-  const form = await tally(env, `/forms/${formId}`);
-  const groupName = ((form && form.name) || `Tally ${formId}`).slice(0, 255);
+  const form = waitlist ? null : await tally(env, `/forms/${formId}`);
+  const groupName = waitlist ? WAITLIST_GROUP : ((form && form.name) || `Tally ${formId}`).slice(0, 255);
   const gid = await groupId(env, groupName);
   if (!gid) return fail(502, 'group_failed'); // Tally retries
 
   let fields = { name: person.first };
   if (person.last) fields.last_name = person.last;
   if (person.phone) fields.phone = person.phone;
+  if (person.city) fields.city = person.city;
   if (table) {
     await ensureFields(env);
     fields = { ...fields, ...isoFields(table) };
