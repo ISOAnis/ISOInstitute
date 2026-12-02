@@ -416,12 +416,16 @@ export function WaitlistHost() {
           </div>
           {errors.joining_as && <p className="wl-err">{errors.joining_as}</p>}
         </fieldset>
+        {/* bot trap: hidden from people, and named so browsers and password managers don't autofill it */}
         <input
           className="wl-hp"
+          type="text"
           tabIndex={-1}
           autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
           aria-hidden="true"
-          name="website"
+          name="iso_hp_x"
           value={v.website}
           onChange={(e) => set('website')(e.target.value)}
         />

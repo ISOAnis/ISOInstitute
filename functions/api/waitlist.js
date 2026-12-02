@@ -82,8 +82,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json(400, { error: 'bad_json' });
   }
 
-  // Bots fill the hidden field or submit instantly. Pretend it worked so they don't retry.
-  if (clean(b.website, 200) || !(Number(b.elapsed) >= 2000)) return json(200, { ok: true });
+  // Bots fill the hidden field or submit instantly. Those are still saved (so a real person
+  // caught by mistake is never lost) but marked "suspect" and not emailed.
+  const suspect = !!clean(b.website, 200) || !(Number(b.elapsed) >= 1500);
 
   const p = {
     email: clean(b.email, 200).toLowerCase(),
@@ -99,7 +100,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     business_name: clean(b.business_name, 120) || null,
     business_area: clean(b.business_area, 160) || null,
     feedback: clean(b.feedback, 1000) || null,
-    source: clean(b.source, 120) || null,
+    source: (suspect ? 'suspect ' : '') + (clean(b.source, 110) || 'site'),
   };
   if (!EMAIL.test(p.email)) return json(400, { error: 'email' });
   if (!p.first_name) return json(400, { error: 'first_name' });
@@ -124,10 +125,37 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json(500, { error: 'save_failed' });
   }
 
+  if (suspect) return json(200, { ok: true });
+
   // The welcome email shouldn't hold up the response.
   const mail = toMailerLite(env, p).catch(() => {});
   if (typeof waitUntil === 'function') waitUntil(mail);
   else await mail;
 
   return json(200, { ok: true });
+}
+
+/**
+ * GET /api/waitlist — a health check with no personal data: is the database connected and
+ * set up, is the MailerLite key there, and which group sign-ups go to.
+ */
+export async function onRequestGet({ env }) {
+  const out = { database: !!env.DB, table: false, latest_signup: null, mailerlite_key: !!env.MAILERLITE_API_KEY, mailerlite_group: null };
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare('SELECT MAX(created_at) AS latest FROM waitlist').first();
+      out.table = true;
+      out.latest_signup = (row && row.latest) || null;
+    } catch (_) {}
+  }
+  if (env.MAILERLITE_API_KEY) {
+    try {
+      const res = await fetch('https://connect.mailerlite.com/api/groups?limit=1000', {
+        headers: { Authorization: `Bearer ${env.MAILERLITE_API_KEY}`, Accept: 'application/json' },
+      });
+      out.mailerlite_status = res.status;
+      if (res.ok) out.mailerlite_group = (((await res.json()).data || []).find((g) => IS_WAITLIST.test(g.name || '')) || {}).name || null;
+    } catch (_) {}
+  }
+  return json(200, out);
 }
