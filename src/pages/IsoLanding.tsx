@@ -1089,6 +1089,8 @@ export function IsoLanding() {
           </div>
         </section>
 
+        <CoachPerks perks={COACH_PERKS} intro={COACH_PAY} />
+
         {/* ---------- rank up ---------- */}
         <section id="ranks" className="alt">
           <div className="wrap split">
@@ -1179,8 +1181,6 @@ export function IsoLanding() {
             <PathwayFocus />
           </div>
         </section>
-
-        <CoachPerks perks={COACH_PERKS} intro={COACH_PAY} />
 
         {/* ---------- safety ---------- */}
         <section id="safety" className="alt">
