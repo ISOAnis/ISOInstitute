@@ -17,7 +17,7 @@ const ROLES: Array<{ id: Role; title: string; line: string }> = [
 ];
 
 const CITIES = ['NYC', 'Denver', 'Other'];
-const HEARD = ['Instagram', 'LinkedIn', 'TikTok', 'A friend', 'NSBE', 'SHPE', 'An event', 'Other'];
+const HEARD = ['NSBE', 'A friend', 'SHPE', 'Instagram', 'LinkedIn', 'TikTok', 'An event', 'Other'];
 const PATHWAYS: Array<[string, string]> = [
   ['Builder', 'Engineering & tech'],
   ['Founder', 'Entrepreneurship & business'],
