@@ -118,10 +118,24 @@ const SAFETY = [
   { title: 'Record for safety', body: 'Anyone can voice record an ISO. Everyone is told, it stays locked on your phone and only the safety team hears it, if you report.' },
 ];
 
-const FAQS = [
+const COACH_PERKS = [
+  { title: 'Get celebrated', body: 'Podcast and panel invites, ISO events, and a shot at your own feature in The ISO Issue, our quarterly magazine.' },
+  { title: 'Build your name', body: 'Your coach card and Overall grow with every ISO, and your followers get a ping when you drop a pin.' },
+  { title: 'A free player account', body: "Take last-call seats at other coaches' ISOs to network across fields, meet people further along or explore a pivot. Players always get first call." },
+  { title: 'Cohost and get paid', body: 'Top coaches cohost ticketed Invitationals and get paid for it.' },
+  { title: 'Coach-only gear', body: "Exclusive coach apparel players can't get, plus gifts for top coaches." },
+  { title: "Coffee's on us", body: 'Keep showing up for your city and earn coffee vouchers for your favorite spots. Partner-shop perks are on the way.' },
+];
+
+const COACH_PAY = "Coaching on ISO isn't a paid gig. ISO pays you in something that lasts longer: the impact you make on your city, and getting celebrated for it.";
+
+type Faq = { q: string; a: string; list?: { title: string; body: string }[] };
+
+const FAQS: Faq[] = [
   { q: 'Is ISO free?', a: "Yes, there's a free tier for players, so everyone has a way in. It comes with some limits, and coaches host for free. ISO is built for access, so the core experience is meant to stay that way." },
   { q: 'Why not just message people on LinkedIn?', a: "Cold messages to strangers mostly go unanswered, and the person who replies usually lives in another city. On ISO, the coach has already raised their hand to meet, they're on your path, and they're down the street. You show up and ask in person." },
-  { q: 'Why would a successful professional host for free?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Active coaches also get last call: if a seat is still open 6 hours before an ISO, they get a ping and can take it for free. Players always get first call, and coaches who want it can pay like any player.' },
+  { q: 'Why would a successful professional host for free?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Every coach also gets a free player account with last call: if a seat is still open 6 hours before an ISO, they get a ping and can take it. Players always get first call.' },
+  { q: 'What do coaches get?', a: COACH_PAY, list: COACH_PERKS },
   { q: "Wait, isn't an ISO one-on-one?", a: "In basketball, yes. On ISO it's always a small group: one coach and 2–4 players. It's safer, it's lower pressure, and you learn from everyone else's questions too. That's how your growth compounds." },
   { q: 'Is the app out?', a: "Not yet. We're running ISOs by hand in Denver first to get the experience right. Join the waitlist to hear when ISOs open near you." },
   { q: 'Where is ISO available?', a: 'New York and Denver, starting with the Builder pathway (engineering and tech). Join the waitlist and tell us your city and path so we know where to go next.' },
@@ -974,6 +988,22 @@ export function IsoLanding() {
             </div>
             <Walkthrough role="players" active={role === 'players'} />
             <Walkthrough role="coaches" active={role === 'coaches'} />
+            <div className="perks" hidden={role !== 'coaches'}>
+              <div className="perks-head">
+                <div className="eyebrow">What coaches get</div>
+                <h3>Paid in impact. Celebrated for it.</h3>
+                <p className="lede">{COACH_PAY}</p>
+              </div>
+              <div className="perk-grid">
+                {COACH_PERKS.map((p, i) => (
+                  <div key={p.title}>
+                    <span className="n">{String(i + 1).padStart(2, '0')}</span>
+                    <h4>{p.title}</h4>
+                    <p>{p.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1197,6 +1227,17 @@ export function IsoLanding() {
                 <details key={f.q} open={i === 0}>
                   <summary>{f.q}</summary>
                   <p>{f.a}</p>
+                  {f.list && (
+                    <ul className="ticks">
+                      {f.list.map((l) => (
+                        <li key={l.title}>
+                          <div>
+                            {l.title} <span>{l.body}</span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </details>
               ))}
             </div>
