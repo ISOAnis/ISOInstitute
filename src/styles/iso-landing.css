@@ -1390,6 +1390,8 @@ body:has(.iso-lp) {
   .iso-lp .safe > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
+.iso-lp details ul.ticks { margin: -8px 0 24px; max-width: 62ch; }
+
 /* ---------- FAQ ---------- */
 .iso-lp .faq {
   display: grid;
