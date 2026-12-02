@@ -7,8 +7,6 @@
   --wl-muted: #a3a3ab;
   --wl-dim: #6f6f78;
   --wl-gold: #c8873a;
-  --wl-purple: #8e24aa;
-  --wl-purple-l: #c77ddb;
   --wl-bad: #ff8a80;
   --wl-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
   --wl-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,7 +44,7 @@
 .wl-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 0 28px; }
 .wl-steps { display: flex; gap: 6px; }
 .wl-steps i { width: 26px; height: 4px; border-radius: 99px; background: var(--wl-line); transition: background 0.3s; }
-.wl-steps i.on { background: var(--wl-purple-l); }
+.wl-steps i.on { background: var(--wl-gold); }
 .wl-x {
   display: grid;
   place-items: center;
@@ -69,7 +67,7 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--wl-purple-l);
+  color: var(--wl-gold);
 }
 .wl h2 {
   margin: 0;
@@ -104,7 +102,7 @@
 .wl input::placeholder,
 .wl textarea::placeholder { color: var(--wl-dim); }
 .wl input:focus,
-.wl textarea:focus { border-color: var(--wl-purple-l); box-shadow: 0 0 0 3px rgba(199, 125, 219, 0.18); }
+.wl textarea:focus { border-color: var(--wl-gold); box-shadow: 0 0 0 3px rgba(200, 135, 58, 0.2); }
 .wl input.bad { border-color: var(--wl-bad); }
 .wl-err { margin: 0; font-size: 13px; font-weight: 600; color: var(--wl-bad); }
 .wl-fail { padding: 12px 14px; border-radius: 12px; background: rgba(255, 138, 128, 0.08); }
@@ -134,12 +132,12 @@
 .wl-role:active,
 .wl-chip:active { transform: scale(0.98); }
 .wl-role.on,
-.wl-chip.on { border-color: var(--wl-purple-l); background: rgba(142, 36, 170, 0.2); }
+.wl-chip.on { border-color: var(--wl-gold); background: rgba(200, 135, 58, 0.16); }
 .wl-role:focus-visible,
 .wl-chip:focus-visible,
 .wl-btn:focus-visible,
 .wl-back:focus-visible,
-.wl-x:focus-visible { outline: 2px solid var(--wl-purple-l); outline-offset: 2px; }
+.wl-x:focus-visible { outline: 2px solid var(--wl-gold); outline-offset: 2px; }
 
 .wl-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 .wl-btn {
