@@ -10,6 +10,7 @@
  */
 
 const WAITLIST_GROUP = 'ISO · Waitlist';
+const IS_WAITLIST = /^\s*iso\s*[·•\-–—:|]?\s*waitlist\s*$/i;
 
 // Allowed answers. Anything else is dropped, so the table only ever holds these values.
 const ROLES = ['player', 'coach', 'partner', 'player_coach'];
@@ -58,8 +59,9 @@ async function toMailerLite(env, p) {
       },
     });
   let gid = null;
-  const found = await ml(`/groups?limit=1000&filter[name]=${encodeURIComponent(WAITLIST_GROUP)}`);
-  if (found.ok) gid = (((await found.json()).data || []).find((g) => g.name === WAITLIST_GROUP) || {}).id || null;
+  // Any group named like "ISO Waitlist", "ISO · Waitlist" or "ISO - Waitlist" counts, so a group made by hand works too.
+  const found = await ml('/groups?limit=1000');
+  if (found.ok) gid = (((await found.json()).data || []).find((g) => IS_WAITLIST.test(g.name || '')) || {}).id || null;
   if (!gid) {
     const made = await ml('/groups', { method: 'POST', body: JSON.stringify({ name: WAITLIST_GROUP }) });
     if (made.ok) gid = (await made.json()).data.id;

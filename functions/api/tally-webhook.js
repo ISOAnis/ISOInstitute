@@ -21,6 +21,7 @@ const EVENT_FORMS = ['vXYkjd', '5XZMjd'];
 // The site's "Join the waitlist" form. Joining WAITLIST_GROUP sends the welcome email.
 const WAITLIST_FORM = 'Y5Ee75';
 const WAITLIST_GROUP = 'ISO · Waitlist';
+const IS_WAITLIST = /^\s*iso\s*[·•\-–—:|]?\s*waitlist\s*$/i;
 
 const ID = /^[A-Za-z0-9]{4,16}$/;
 const ok = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
@@ -94,9 +95,11 @@ async function ensureFields(env) {
 }
 
 async function groupId(env, name) {
-  const res = await mailerlite(env, `/groups?limit=1000&filter[name]=${encodeURIComponent(name)}`);
+  // The waitlist group may have been made by hand ("ISO Waitlist", "ISO - Waitlist"), so match it loosely.
+  const loose = name === WAITLIST_GROUP;
+  const res = await mailerlite(env, loose ? '/groups?limit=1000' : `/groups?limit=1000&filter[name]=${encodeURIComponent(name)}`);
   if (res.ok) {
-    const found = ((await res.json()).data || []).find((g) => g.name === name);
+    const found = ((await res.json()).data || []).find((g) => (loose ? IS_WAITLIST.test(g.name || '') : g.name === name));
     if (found) return found.id;
   }
   const made = await mailerlite(env, '/groups', { method: 'POST', body: JSON.stringify({ name }) });
