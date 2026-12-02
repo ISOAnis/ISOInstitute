@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Instagram, Linkedin, Youtube } from 'lucide-react';
 import '../styles/iso-nav.css';
 
-const WAITLIST_URL = 'https://tally.so/r/Y5Ee75';
+const WAITLIST_URL = '#join';
 const LOGO_SRC = '/ISO OFFICIAL.png';
 
 const LINKS: { href: string; label: string }[] = [
@@ -112,7 +112,7 @@ export function IsoNav() {
             <b>ISO</b>
           </a>
           <div className="links">
-            <a className="btn" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={WAITLIST_URL}>
               Join the waitlist
             </a>
             <button
@@ -174,7 +174,7 @@ export function IsoNav() {
               ))}
             </ul>
           </div>
-          <a className="dcta" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+          <a className="dcta" href={WAITLIST_URL}>
             Join the waitlist
           </a>
         </div>

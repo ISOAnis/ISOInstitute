@@ -8,7 +8,7 @@ const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/company/isoapp/',
 };
 
-const WAITLIST_URL = 'https://tally.so/r/Y5Ee75';
+const WAITLIST_URL = '#join';
 
 /**
  * The one footer used on every page (landing, About, The Assist, FAQ, /claimaseat
@@ -35,8 +35,7 @@ function FooterLink({
     return (
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
         className="splash-footer-link"
       >
         {children}

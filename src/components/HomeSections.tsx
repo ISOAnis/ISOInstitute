@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObjec
 import { Settings } from 'lucide-react';
 import '../styles/home-sections.css';
 
-const WAITLIST_URL = 'https://tally.so/r/Y5Ee75';
+const WAITLIST_URL = '#join';
 const INSTAGRAM_URL = 'https://www.instagram.com/isoapp.co/';
 const DISCORD_URL = 'https://discord.gg/X3hvk4vZd';
 
@@ -710,7 +710,7 @@ export function HomeSections() {
           <h2>Who got next?</h2>
           <p className="lede">Get first call when coaches start dropping pins near you.</p>
           <div className="ctas">
-            <a className="btn" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={WAITLIST_URL}>
               Join the waitlist
             </a>
             <a className="btn ghost" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">

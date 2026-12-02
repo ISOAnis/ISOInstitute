@@ -8,8 +8,7 @@ import { useState, useEffect } from 'react';
 import IsoLanding from './pages/IsoLanding';
 import { About } from './components/About';
 import { AssistPage } from './components/AssistPage';
-
-const WAITLIST_FORM_URL = 'https://tally.so/r/Y5Ee75';
+import { WaitlistHost, openWaitlist } from './components/waitlist/Waitlist';
 
 type View = 'home' | 'about' | 'assist';
 
@@ -52,32 +51,41 @@ export default function App() {
     document.title = view === 'about' ? 'About · ISO' : view === 'assist' ? 'The Assist · ISO' : 'ISO · In Search Of';
   }, [view]);
 
-  const openWaitlistForm = () => {
-    window.open(WAITLIST_FORM_URL, '_blank', 'noopener,noreferrer');
-  };
+  const openWaitlistForm = () => openWaitlist();
 
   if (view === 'about') {
     return (
-      <About
-        onBack={() => navigate('home')}
-        onWaitlistClick={openWaitlistForm}
-        onNavigateToFAQ={() => navigate('faq')}
-        onNavigateToAssist={() => navigate('assist')}
-      />
+      <>
+        <About
+          onBack={() => navigate('home')}
+          onWaitlistClick={openWaitlistForm}
+          onNavigateToFAQ={() => navigate('faq')}
+          onNavigateToAssist={() => navigate('assist')}
+        />
+        <WaitlistHost />
+      </>
     );
   }
 
   if (view === 'assist') {
     return (
-      <AssistPage
-        onBack={() => navigate('home')}
-        onWaitlistClick={openWaitlistForm}
-        onNavigateToAbout={() => navigate('about')}
-        onNavigateToFAQ={() => navigate('faq')}
-        onNavigateToAssist={() => navigate('assist')}
-      />
+      <>
+        <AssistPage
+          onBack={() => navigate('home')}
+          onWaitlistClick={openWaitlistForm}
+          onNavigateToAbout={() => navigate('about')}
+          onNavigateToFAQ={() => navigate('faq')}
+          onNavigateToAssist={() => navigate('assist')}
+        />
+        <WaitlistHost />
+      </>
     );
   }
 
-  return <IsoLanding />;
+  return (
+    <>
+      <IsoLanding />
+      <WaitlistHost />
+    </>
+  );
 }

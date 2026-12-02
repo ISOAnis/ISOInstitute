@@ -241,7 +241,7 @@ export function BuildCardSide() {
         </li>
       </ol>
       <div className="bc-cta">
-        <a className="btn" id="bcClaim" href="https://tally.so/r/Y5Ee75" target="_blank" rel="noopener">
+        <a className="btn" id="bcClaim" href="#join">
           Claim your card
         </a>
         <p className="bc-note">
