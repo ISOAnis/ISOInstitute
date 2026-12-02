@@ -216,19 +216,19 @@
     min-height: 100vh;
   }
 
-  /* Custom Scrollbar Styling - Clean and Smooth */
+  /* Scrollbar in the ISO palette: gold pill (--gold #c8873a) on the page's near-black */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.3);
+    background: #18181b;
     border-radius: 10px;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgb(249, 115, 22);
+    background: #c8873a;
     border-radius: 10px;
     border: 2px solid transparent;
     background-clip: padding-box;
@@ -236,19 +236,19 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(234, 88, 12);
+    background: #d69a52;
     background-clip: padding-box;
   }
 
   ::-webkit-scrollbar-thumb:active {
-    background: rgb(194, 65, 12);
+    background: #b07430;
     background-clip: padding-box;
   }
 
   /* Firefox scrollbar - only on html/body to avoid conflicts */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgb(249, 115, 22) rgba(15, 23, 42, 0.3);
+  scrollbar-color: #c8873a #18181b;
 }
 
 /* Glow animation for Premium coach border */
