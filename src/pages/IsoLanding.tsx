@@ -57,7 +57,7 @@ const WALKS: Record<
       { src: 's3-P2-MapSheet.webp', alt: 'Coach preview sheet on the map', title: 'Preview the ISO', body: 'Tap a pin for the time, area and open seats.' },
       { src: 's3-P2C-Front.webp', alt: 'Front of a coach card', title: 'Their coach card', body: 'Role, company and key boxes at a glance.' },
       { src: 's3-P2C-Back.webp', alt: 'Back of a coach card with their path', title: 'Flip for their path', body: "Past roles and the topics they're open to." },
-      { src: 's3-P3-ISODetail.webp', alt: 'ISO details with seats and an I got next button', title: 'Say "I got next"', body: 'Claim one of 2–4 seats. Players on that path get first call.' },
+      { src: 's3-P3-ISODetail.webp', alt: 'ISO details with seats and an I got next button', title: 'Say "I got next"', body: 'Claim one of up to 4 seats. Players on that path get first call.' },
       { src: 's3-P-Verify.webp', alt: 'One-time 18+ ID check', title: "Verify you're 18+", body: 'A one-time ID check before your first seat.' },
       { src: 's3-P-Commit.webp', alt: 'Commitment sheet before claiming a seat', title: 'Commit to it', body: "Cancel 12+ hours before if you can't make it. Coaches give their time." },
       { src: 's3-P4-Confirmed.webp', alt: 'Seat confirmed with a check-in code', title: 'Seat confirmed', body: 'The exact spot unlocks 24 hours before, only for confirmed players.' },
@@ -74,7 +74,7 @@ const WALKS: Record<
     note: 'Every step a coach sees, from dropping a pin to ranking up.',
     beats: [
       { t: 0, title: 'Pick your usual spot', body: 'Partner cafés, gyms and coworking spots on the map.' },
-      { t: 1.8, title: 'Set a time and seats', body: "Your schedule, 2–4 seats and the topics you're open to." },
+      { t: 1.8, title: 'Set a time and seats', body: "Your schedule, up to 4 seats and the topics you're open to." },
       { t: 6.5, title: 'Review your pin', body: 'Players only see the area until 24 hours before.' },
       { t: 8.7, title: 'Your ISO is live', body: 'Players on your path and your followers get a ping.' },
       { t: 12.9, title: 'Check players in', body: 'Each player shows a code when they pull up. No code, no seat.' },
@@ -85,7 +85,7 @@ const WALKS: Record<
     ],
     shots: [
       { src: 's3-K13-CoachMap.webp', alt: 'Coach map of partner spots', title: 'Pick a spot', body: "Partner spots near you, with when they're quiet." },
-      { src: 's3-K2-DropSpot.webp', alt: 'Drop a pin screen with time and seats', title: 'Set time and seats', body: 'Day, time, 2–4 seats and your topics on one screen.' },
+      { src: 's3-K2-DropSpot.webp', alt: 'Drop a pin screen with time and seats', title: 'Set time and seats', body: 'Day, time, up to 4 seats and your topics on one screen.' },
       { src: 's3-K6-DropConfirm.webp', alt: 'Review your pin screen', title: 'Review your pin', body: "Check the spot, time and who it's open to." },
       { src: 's3-K6-Live.webp', alt: 'Pin dropped confirmation', title: 'Your ISO is live', body: 'Players on your path and your followers get a ping.' },
       { src: 's3-K1-CoachISOs.webp', alt: 'My ISOs with upcoming ISOs and claimed seats', title: 'Watch seats fill', body: 'See who claimed a seat, run late or open the Huddle.' },
@@ -112,10 +112,10 @@ const REVIEWS = [
 
 const SAFETY = [
   { title: 'Public places only', body: 'Every ISO is at a café, gym or third space. Never a private address.' },
-  { title: 'Always a small group', body: 'One coach and 2–4 players at the table.' },
+  { title: 'Know who’s coming', body: 'Seat counts are live, so you know if it’s a 1:1 or a group before you claim.' },
   { title: 'Spot shared late', body: 'The exact location goes only to confirmed players, 24 hours before.' },
   { title: 'Check in with a code', body: 'Everyone checks in on arrival, and anyone can report a problem.' },
-  { title: 'Record for safety', body: 'Anyone can voice record an ISO. Everyone is told, it stays locked on your phone and only the safety team hears it, if you report.' },
+  { title: 'Record for peace of mind', body: 'Anyone can voice record an ISO for extra peace of mind. Everyone is told, it stays locked on your phone and only the safety team hears it, if you report.' },
 ];
 
 const COACH_PERKS = [
@@ -136,7 +136,7 @@ const FAQS: Faq[] = [
   { q: 'Why not just message people on LinkedIn?', a: "Cold messages to strangers mostly go unanswered, and the person who replies usually lives in another city. On ISO, the coach has already raised their hand to meet, they're on your path, and they're down the street. You show up and ask in person." },
   { q: 'Why would a successful professional host for free?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Every coach also gets a free player account with last call: if a seat is still open 6 hours before an ISO, they get a ping and can take it. Players always get first call.' },
   { q: 'What do coaches get?', a: COACH_PAY, list: COACH_PERKS },
-  { q: "Wait, isn't an ISO one-on-one?", a: "In basketball, yes. On ISO it's always a small group: one coach and 2–4 players. It's safer, it's lower pressure, and you learn from everyone else's questions too. That's how your growth compounds." },
+  { q: "Wait, isn't an ISO one-on-one?", a: "In basketball, yes. On ISO, a coach opens up to 4 seats, so it can be a 1:1 or a small group. Every table runs, even if you're the only one who claims, and it's always at a public spot. When others join, you learn from their questions too. That's how your growth compounds." },
   { q: 'Is the app out?', a: "Not yet. We're running ISOs by hand in Denver first to get the experience right. Join the waitlist to hear when ISOs open near you." },
   { q: 'Where is ISO available?', a: 'New York and Denver, starting with the Builder pathway (engineering and tech). Join the waitlist and tell us your city and path so we know where to go next.' },
   { q: 'Can I become a coach?', a: "If you're doing big things in your field and want to pay it forward, DM us at @isoapp.co. We're looking for founding coaches." },
@@ -1186,7 +1186,7 @@ export function IsoLanding() {
         <section id="safety" className="alt">
           <div className="wrap">
             <div className="eyebrow">Safe by design</div>
-            <h2>Public spots. Never one-on-one.</h2>
+            <h2>Always in public. Record for peace of mind.</h2>
             <div className="safe">
               {SAFETY.map((s) => (
                 <div key={s.title}>

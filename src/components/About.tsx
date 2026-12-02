@@ -415,8 +415,8 @@ export function About({ onNavigate, onWaitlistClick, onNavigateToAbout, onNaviga
               <p className="ab-define-close" data-reveal>
                 In basketball, an ISO isn’t isolation. It’s a matchup against someone who sharpens you in real time.{' '}
                 <strong>We took that definition and applied it to real-world pathways.</strong> Every coach on ISO is
-                that defender. And because nobody grows alone, every ISO is a small group: one coach, two to four
-                players, all getting better in proximity to someone who won’t let them stay the same.
+                that defender. And because nobody grows alone, every coach opens up to four seats: one coach and
+                up to four players, all getting better in proximity to someone who won’t let them stay the same.
               </p>
               <ul className="ab-beliefs">
                 {BELIEFS.map((belief, i) => (
