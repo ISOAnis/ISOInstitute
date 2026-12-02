@@ -1,0 +1,161 @@
+/* What coaches get: pinned coach card on the left, perks scrolling on the right.
+   The card itself uses the Build your card styles (coach-card.css), so the two sections match. */
+.iso-lp .cp-head { max-width: 680px; }
+.iso-lp .cp-head .lede { margin-top: 18px; }
+
+.iso-lp .cp {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+/* ---------- pinned card ---------- */
+.iso-lp .cp-left {
+  position: sticky;
+  top: max(84px, calc(50vh - 290px));
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-block: 8px;
+}
+.iso-lp .cp-cardbox { width: 320px; max-width: 100%; }
+.iso-lp .cp-card { width: 320px; max-width: 100%; }
+.iso-lp .cp-card .bc-top { align-items: flex-start; }
+.iso-lp .cp-card .bc-ovr { font-size: 40px; font-variant-numeric: tabular-nums; }
+.iso-lp .cp-card .bc-path-row { margin-top: auto; }
+.iso-lp .cp-card .bc-photo-wrap { height: 40%; }
+.iso-lp .cp-card .bc-name,
+.iso-lp .cp-card .bc-meta,
+.iso-lp .cp-card .bc-box b,
+.iso-lp .cp-card .bc-box span { transition: opacity 0.3s ease; }
+.iso-lp .cp-card.is-you .bc-name,
+.iso-lp .cp-card.is-you .bc-meta,
+.iso-lp .cp-card.is-you .bc-box b,
+.iso-lp .cp-card.is-you .bc-box span { color: rgba(242, 238, 232, 0.42); }
+.iso-lp .cp-photo { position: absolute; inset: 0; transition: opacity 0.45s ease, transform 0.45s ease; }
+.iso-lp .cp-add { opacity: 0; transition: opacity 0.4s ease; }
+.iso-lp .cp-card.is-you .cp-photo { opacity: 0; transform: translateY(10px) scale(0.96); }
+.iso-lp .cp-card.is-you .cp-add { opacity: 1; }
+.iso-lp .cp-card .bc-photo { transition: border-color 0.4s ease, background-color 0.4s ease; }
+
+/* the "+19" that floats off the Overall when it climbs */
+.iso-lp .cp-delta {
+  position: absolute;
+  left: 58px;
+  top: 4px;
+  font: 400 26px/1 var(--display);
+  color: var(--purple-l);
+  text-shadow: 0 0 18px rgba(199, 125, 219, 0.7);
+  pointer-events: none;
+  animation: cpDelta 1.6s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+@keyframes cpDelta {
+  0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+  18% { opacity: 1; transform: translateY(0) scale(1.08); }
+  70% { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+/* Overall meter under the card */
+.iso-lp .cp-meter { width: 320px; max-width: 100%; }
+.iso-lp .cp-meter-top { display: flex; justify-content: space-between; align-items: baseline; }
+.iso-lp .cp-meter-top span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.iso-lp .cp-meter-top b { font: 400 28px/1 var(--display); color: var(--fg); font-variant-numeric: tabular-nums; }
+.iso-lp .cp-meter-top em {
+  font: 800 11px var(--body);
+  font-style: normal;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple-l);
+  margin-left: 6px;
+  vertical-align: 4px;
+}
+.iso-lp .cp-bar { position: relative; height: 8px; margin-top: 10px; border-radius: 99px; background: var(--panel); overflow: hidden; }
+.iso-lp .cp-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8e24aa, var(--purple-l));
+  box-shadow: 0 0 14px rgba(199, 125, 219, 0.5);
+}
+.iso-lp .cp-bar s { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bg); text-decoration: none; }
+.iso-lp .cp-bar-ticks { position: relative; height: 16px; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--dim); }
+.iso-lp .cp-bar-ticks span { position: absolute; top: 0; }
+.iso-lp .cp-bar-ticks span:not(:first-child) { transform: translateX(-50%); }
+
+/* ---------- perks ---------- */
+.iso-lp .cp-steps { list-style: none; margin: 0; padding: 0; }
+.iso-lp .cp-steps > li {
+  min-height: 64vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+  opacity: 0.22;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.iso-lp .cp-steps > li.on { opacity: 1; transform: none; }
+.iso-lp .cp-steps > li:first-child { min-height: 52vh; justify-content: flex-start; padding-top: 12vh; }
+.iso-lp .cp-steps > li.cp-end { min-height: 76vh; }
+.iso-lp .cp-n { font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple-l); }
+.iso-lp .cp-steps h3 { font-size: clamp(44px, 5.2vw, 64px); line-height: 0.92; }
+.iso-lp .cp-steps p { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 46ch; }
+.iso-lp .cp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(199, 125, 219, 0.35);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple-l);
+}
+.iso-lp .cp-tag.up { color: var(--fg); background: rgba(142, 36, 170, 0.35); border-color: rgba(199, 125, 219, 0.6); }
+.iso-lp .cp-tag.up svg { color: var(--purple-l); }
+.iso-lp .cp-end .btn { margin-top: 10px; }
+
+/* ---------- phones: card pins to the top as a small card + meter, perks scroll beneath ---------- */
+@media (max-width: 860px) {
+  .iso-lp .cp { grid-template-columns: minmax(0, 1fr); }
+  .iso-lp .cp-left {
+    top: 60px;
+    z-index: 5;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r));
+    padding: 12px var(--gut-r) 14px var(--gut-l);
+    background: linear-gradient(var(--bg) 82%, rgba(18, 18, 20, 0));
+  }
+  .iso-lp .cp-cardbox { width: 128px; height: 175px; flex: none; }
+  .iso-lp .cp-card { width: 320px; max-width: none; transform: scale(0.4); transform-origin: 0 0; }
+  .iso-lp .cp-meter { flex: 1; min-width: 0; }
+  .iso-lp .cp-steps > li { min-height: 58vh; }
+  .iso-lp .cp-steps > li:first-child { min-height: 46vh; padding-top: 4vh; }
+  .iso-lp .cp-steps > li.cp-end { min-height: 64vh; }
+  .iso-lp .cp-steps h3 { font-size: 46px; }
+  .iso-lp .cp-steps p { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-lp .cp-steps > li,
+  .iso-lp .cp-photo,
+  .iso-lp .cp-add { transition: none; }
+  .iso-lp .cp-delta { display: none; }
+}

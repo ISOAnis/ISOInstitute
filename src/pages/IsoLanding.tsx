@@ -10,6 +10,7 @@ import { initSplashStory } from '../components/landing/splashStory';
 import '../styles/iso-landing.css';
 import '../styles/coach-card.css';
 import { BuildYourCard } from '../components/landing/BuildYourCard';
+import { CoachPerks } from '../components/landing/CoachPerks';
 import { SplashFooter } from '../components/SplashFooter';
 import { PathwayFocus } from '../components/landing/PathwayFocus';
 
@@ -455,11 +456,11 @@ function ReelPlayer() {
 // Walkthrough: a looping phone video with beats that follow along
 // ---------------------------------------------------------------------------
 
-function onBuildCardLink(e: MouseEvent<HTMLAnchorElement>) {
+function onCoachPerksLink(e: MouseEvent<HTMLAnchorElement>) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
   e.preventDefault();
-  history.replaceState(null, '', '#build-card');
-  document.getElementById('build-card')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#coach-perks');
+  document.getElementById('coach-perks')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 
 function Walkthrough({ role, active }: { role: Role; active: boolean }) {
@@ -582,8 +583,8 @@ function Walkthrough({ role, active }: { role: Role; active: boolean }) {
               <Chevron />
             </button>
             {role === 'coaches' && (
-              <a className="expand bc-link" href="#build-card" onClick={onBuildCardLink}>
-                <span>Build your card</span>
+              <a className="expand bc-link" href="#coach-perks" onClick={onCoachPerksLink}>
+                <span>What coaches get</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
                   <path
                     d="M3 7h8M8 4l3 3-3 3"
@@ -988,22 +989,6 @@ export function IsoLanding() {
             </div>
             <Walkthrough role="players" active={role === 'players'} />
             <Walkthrough role="coaches" active={role === 'coaches'} />
-            <div className="perks" hidden={role !== 'coaches'}>
-              <div className="perks-head">
-                <div className="eyebrow">What coaches get</div>
-                <h3>Paid in impact. Celebrated for it.</h3>
-                <p className="lede">{COACH_PAY}</p>
-              </div>
-              <div className="perk-grid">
-                {COACH_PERKS.map((p, i) => (
-                  <div key={p.title}>
-                    <span className="n">{String(i + 1).padStart(2, '0')}</span>
-                    <h4>{p.title}</h4>
-                    <p>{p.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1196,6 +1181,7 @@ export function IsoLanding() {
           </div>
         </section>
 
+        <CoachPerks perks={COACH_PERKS} intro={COACH_PAY} />
         <BuildYourCard />
 
         {/* ---------- safety ---------- */}
