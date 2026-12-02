@@ -13,7 +13,7 @@ import { CoachPerks } from '../components/landing/CoachPerks';
 import { SplashFooter } from '../components/SplashFooter';
 import { PathwayFocus } from '../components/landing/PathwayFocus';
 
-const WAITLIST_URL = 'https://tally.so/r/Y5Ee75';
+const WAITLIST_URL = '#join';
 const DISCORD_URL = 'https://discord.gg/X3hvk4vZd';
 const INSTAGRAM_URL = 'https://www.instagram.com/isoapp.co/';
 const IMG = '/iso/img/';
@@ -696,7 +696,7 @@ function SeatDiagram() {
       </svg>
       <div className="dg-cta">
         <p>If you see an open seat, call next.</p>
-        <a className="btn" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+        <a className="btn" href={WAITLIST_URL}>
           Call next
         </a>
       </div>
@@ -806,7 +806,7 @@ export function IsoLanding() {
             <b>ISO</b>
           </a>
           <div className="links">
-            <a className="btn" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={WAITLIST_URL}>
               Join the waitlist
             </a>
             <button
@@ -869,7 +869,7 @@ export function IsoLanding() {
               ))}
             </ul>
           </div>
-          <a className="dcta" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>
+          <a className="dcta" href={WAITLIST_URL} tabIndex={menuOpen ? 0 : -1}>
             Join the waitlist
           </a>
         </div>
@@ -936,7 +936,7 @@ export function IsoLanding() {
             </h1>
             <p className="sp-sub">Connecting engineering students with working engineers for small-group coffee chats in your city.</p>
             <div className="sp-ctas">
-              <a className="btn" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={WAITLIST_URL}>
                 Join the waitlist
               </a>
               <a className="btn ghost" href="#how" onClick={onHowLink}>
@@ -1234,7 +1234,7 @@ export function IsoLanding() {
             <h2>Who got next?</h2>
             <p className="lede">Get first call when coaches start dropping pins near you.</p>
             <div className="ctas">
-              <a className="btn" href={WAITLIST_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={WAITLIST_URL}>
                 Join the waitlist
               </a>
               <a className="btn ghost" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">

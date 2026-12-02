@@ -30,7 +30,6 @@ import {
 // CONSTANTS
 // =============================================================================
 
-const WAITLIST_FORM_URL = 'https://tally.so/r/Y5Ee75';
 
 export function EventSplashPage({
   onNavigateToAbout,
@@ -54,7 +53,7 @@ export function EventSplashPage({
   };
 
   const openWaitlistForm = () => {
-    window.open(WAITLIST_FORM_URL, '_blank', 'noopener,noreferrer');
+    window.location.hash = '#join';
   };
 
   return (
