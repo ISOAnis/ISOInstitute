@@ -9,7 +9,6 @@ import { Instagram, Linkedin, Youtube } from 'lucide-react';
 import { initSplashStory } from '../components/landing/splashStory';
 import '../styles/iso-landing.css';
 import '../styles/coach-card.css';
-import { BuildYourCard } from '../components/landing/BuildYourCard';
 import { CoachPerks } from '../components/landing/CoachPerks';
 import { SplashFooter } from '../components/SplashFooter';
 import { PathwayFocus } from '../components/landing/PathwayFocus';
@@ -1182,7 +1181,6 @@ export function IsoLanding() {
         </section>
 
         <CoachPerks perks={COACH_PERKS} intro={COACH_PAY} />
-        <BuildYourCard />
 
         {/* ---------- safety ---------- */}
         <section id="safety" className="alt">

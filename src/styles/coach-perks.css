@@ -11,16 +11,23 @@
 }
 
 /* ---------- pinned card ---------- */
+.iso-lp .cp-sec [hidden] { display: none !important; }
 .iso-lp .cp-left {
   position: sticky;
-  top: max(84px, calc(50vh - 290px));
+  top: max(84px, calc(50vh - 330px));
   align-self: start;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
+  display: grid;
+  justify-items: center;
   padding-block: 8px;
 }
+/* the showcase card and the editor share one spot; the editor fades in on the last frame */
+.iso-lp .cp-show,
+.iso-lp .cp-edit { grid-area: 1 / 1; transition: opacity 0.5s ease, visibility 0.5s; }
+.iso-lp .cp-show { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.iso-lp .cp-edit { opacity: 0; visibility: hidden; width: 320px; max-width: 100%; }
+.iso-lp .cp-edit .bc-left { grid-area: auto; width: 100%; }
+.iso-lp .is-editing .cp-show { opacity: 0; visibility: hidden; }
+.iso-lp .is-editing .cp-edit { opacity: 1; visibility: visible; }
 .iso-lp .cp-cardbox { width: 320px; max-width: 100%; }
 .iso-lp .cp-card { width: 320px; max-width: 100%; }
 .iso-lp .cp-card .bc-top { align-items: flex-start; }
@@ -89,8 +96,7 @@
 }
 .iso-lp .cp-bar s { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bg); text-decoration: none; }
 .iso-lp .cp-bar-ticks { position: relative; height: 16px; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--dim); }
-.iso-lp .cp-bar-ticks span { position: absolute; top: 0; }
-.iso-lp .cp-bar-ticks span:not(:first-child) { transform: translateX(-50%); }
+.iso-lp .cp-bar-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 
 /* ---------- perks ---------- */
 .iso-lp .cp-steps { list-style: none; margin: 0; padding: 0; }
@@ -108,10 +114,9 @@
 }
 .iso-lp .cp-steps > li.on { opacity: 1; transform: none; }
 .iso-lp .cp-steps > li:first-child { min-height: 52vh; justify-content: flex-start; padding-top: 12vh; }
-.iso-lp .cp-steps > li.cp-end { min-height: 76vh; }
 .iso-lp .cp-n { font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple-l); }
-.iso-lp .cp-steps h3 { font-size: clamp(44px, 5.2vw, 64px); line-height: 0.92; }
-.iso-lp .cp-steps p { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 46ch; }
+.iso-lp .cp-steps > li > h3 { font-size: clamp(44px, 5.2vw, 64px); line-height: 0.92; }
+.iso-lp .cp-steps > li > p { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 46ch; }
 .iso-lp .cp-tag {
   display: inline-flex;
   align-items: center;
@@ -128,7 +133,20 @@
 }
 .iso-lp .cp-tag.up { color: var(--fg); background: rgba(142, 36, 170, 0.35); border-color: rgba(199, 125, 219, 0.6); }
 .iso-lp .cp-tag.up svg { color: var(--purple-l); }
-.iso-lp .cp-end .btn { margin-top: 10px; }
+.iso-lp .cp-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--purple-l);
+  text-decoration: none;
+}
+.iso-lp .cp-down svg { animation: cpNudge 1.6s ease-in-out infinite; }
+@keyframes cpNudge { 50% { transform: translateY(3px); } }
+.iso-lp .cp-steps > li.cp-build { min-height: 96vh; gap: 16px; }
+.iso-lp .cp-build .bc-side { margin-top: 14px; align-self: stretch; }
 
 /* ---------- phones: card pins to the top as a small card + meter, perks scroll beneath ---------- */
 @media (max-width: 860px) {
@@ -136,21 +154,24 @@
   .iso-lp .cp-left {
     top: 60px;
     z-index: 5;
-    flex-direction: row;
-    align-items: center;
-    gap: 18px;
+    justify-items: stretch;
     margin-inline: calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r));
     padding: 12px var(--gut-r) 14px var(--gut-l);
     background: linear-gradient(var(--bg) 82%, rgba(18, 18, 20, 0));
   }
+  .iso-lp .cp-show { flex-direction: row; align-items: center; gap: 18px; }
   .iso-lp .cp-cardbox { width: 128px; height: 175px; flex: none; }
   .iso-lp .cp-card { width: 320px; max-width: none; transform: scale(0.4); transform-origin: 0 0; }
-  .iso-lp .cp-meter { flex: 1; min-width: 0; }
+  .iso-lp .cp-meter { flex: 1 1 0; width: auto; min-width: 0; }
+  .iso-lp .cp-bar-ticks { font-size: 10px; }
   .iso-lp .cp-steps > li { min-height: 58vh; }
   .iso-lp .cp-steps > li:first-child { min-height: 46vh; padding-top: 4vh; }
-  .iso-lp .cp-steps > li.cp-end { min-height: 64vh; }
-  .iso-lp .cp-steps h3 { font-size: 46px; }
-  .iso-lp .cp-steps p { font-size: 16px; }
+  .iso-lp .cp-steps > li.cp-you { min-height: 56vh; }
+  .iso-lp .cp-steps > li.cp-build { min-height: 0; padding-block: 8vh 0; max-width: none; }
+  .iso-lp .cp-build .bc-left { align-self: center; margin-top: 18px; }
+  .iso-lp .is-editing .cp-left { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+  .iso-lp .cp-steps > li > h3 { font-size: 46px; }
+  .iso-lp .cp-steps > li > p { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,4 +179,7 @@
   .iso-lp .cp-photo,
   .iso-lp .cp-add { transition: none; }
   .iso-lp .cp-delta { display: none; }
+  .iso-lp .cp-show,
+  .iso-lp .cp-edit { transition: none; }
+  .iso-lp .cp-down svg { animation: none; }
 }
