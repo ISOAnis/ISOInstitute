@@ -922,12 +922,29 @@ export function IsoLanding() {
               chain breaks after the first one.
             </p>
           </div>
-          <div className="sp-copy top" data-sp="2">
-            <p className="sp-eyebrow">ISO</p>
-            <h2>Skip the chain.</h2>
-            <p className="sp-sub">
-              Go from A straight to G. Sit down with the person you actually need to meet, no warm intro required.
-            </p>
+          <div className="sp-copy top" data-sp="q">
+            <p className="sp-eyebrow">Your turn</p>
+            <h2>Where are you on the chain?</h2>
+            <p className="sp-sub">Tap where you’d put yourself, or keep scrolling.</p>
+          </div>
+          {/* both endings share one spot so the block keeps the same height whichever one shows */}
+          <div className="sp-copy top sp-ends" data-sp="2" data-end="far">
+            <div className="sp-end" data-v="far">
+              <p className="sp-eyebrow">ISO</p>
+              <h2>Skip the chain.</h2>
+              <p className="sp-sub">
+                Go from <span className="sp-from">A</span> straight to G. Sit down with the person you actually need to
+                meet, no warm intro required.
+              </p>
+            </div>
+            <div className="sp-end" data-v="close">
+              <p className="sp-eyebrow">Plot twist</p>
+              <h2>Maybe you’re the missing link in someone’s story.</h2>
+              <p className="sp-sub">
+                Someone at A is searching for exactly who you are. ISO lets them skip the chain and pull up a seat at
+                your table.
+              </p>
+            </div>
           </div>
           <div className="sp-copy mid" data-sp="3">
             <p className="sp-eyebrow">Launching in NYC and Denver</p>
@@ -954,8 +971,9 @@ export function IsoLanding() {
           </div>
           <p className="sp-sr">
             You. A talented engineering student without access, competing against those with access and connections. No network to lean on. Your DMs go unanswered. You&rsquo;re in search of guidance you didn&rsquo;t know you needed. Your problem isn&rsquo;t ability, it&rsquo;s proximity.
-            Six degrees of separation: seven people, A to G, in a chain of introductions. ISO skips the chain and goes
-            straight from A to G. The person you need splits in two and lands on New York and Denver on the globe, then the two come back together and land on your location in the ISO app map.
+            Six degrees of separation: seven people, A to G, in a chain of introductions. Where are you on the chain?
+            You can pick a spot. ISO skips the chain and goes straight from you to G, or, if you&rsquo;re already
+            close, you might be the missing link someone else needs. The person you need splits in two and lands on New York and Denver on the globe, then the two come back together and land on your location in the ISO app map.
           </p>
         </div>
       </header>

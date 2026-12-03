@@ -538,6 +538,98 @@ body:has(.iso-lp) {
   color: #d6d2d9;
   max-width: 34ch;
 }
+/* the two endings of the chain beat stack in one cell; only the chosen one shows */
+.iso-lp .sp-ends {
+  display: grid;
+}
+.iso-lp .sp-end {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  transition: opacity 0.35s ease;
+}
+.iso-lp .sp-ends .sp-end[data-v] {
+  visibility: hidden;
+  opacity: 0;
+}
+.iso-lp .sp-ends[data-end='far'] .sp-end[data-v='far'],
+.iso-lp .sp-ends[data-end='close'] .sp-end[data-v='close'] {
+  visibility: visible;
+  opacity: 1;
+}
+.iso-lp .sp-from {
+  color: var(--gold);
+  font-weight: 800;
+}
+/* tappable people on the chain ("Where are you on the chain?") */
+.iso-lp .sp-nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.iso-lp .sp-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.iso-lp .sp-nodes.live .sp-node {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.iso-lp .sp-node::before,
+.iso-lp .sp-node::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 135, 58, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.iso-lp .sp-node::after {
+  border-color: rgba(200, 135, 58, 0.35);
+  animation: spNodePulse 2.2s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes spNodePulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.iso-lp .sp-node:hover::before,
+.iso-lp .sp-node:focus-visible::before {
+  transform: scale(1.18);
+  border-color: var(--gold);
+  background: rgba(200, 135, 58, 0.18);
+}
+.iso-lp .sp-node:focus-visible {
+  outline: none;
+}
+.iso-lp .sp-node[aria-pressed='true']::before {
+  border-color: var(--gold);
+  background: rgba(200, 135, 58, 0.28);
+  transform: scale(1.18);
+}
+.iso-lp .sp-node[aria-pressed='true']::after {
+  animation: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iso-lp .sp-node::after { animation: none; opacity: 0; }
+}
 .iso-lp .sp-ctas {
   display: flex;
   flex-wrap: wrap;
