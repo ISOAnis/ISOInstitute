@@ -121,20 +121,20 @@ const SAFETY = [
 const COACH_PERKS = [
   { title: 'Get celebrated', body: 'Podcast and panel invites, ISO events, and a shot at your own feature in The ISO Issue, our quarterly magazine.' },
   { title: 'Build your name', body: 'Your coach card and Overall grow with every ISO, and your followers get a ping when you drop a pin.' },
-  { title: 'A free player account', body: "Take last-call seats at other coaches' ISOs to network across fields, meet people further along or explore a pivot. Players always get first call." },
+  { title: 'A player account', body: "Take last-call seats at other coaches' ISOs to network across fields, meet people further along or explore a pivot. Players always get first call." },
   { title: 'Cohost and get paid', body: 'Top coaches cohost ticketed Invitationals and get paid for it.' },
   { title: 'Coach-only gear', body: "Exclusive coach apparel players can't get, plus gifts for top coaches." },
   { title: "Coffee's on us", body: 'Keep showing up for your city and earn coffee vouchers for your favorite spots. Partner-shop perks are on the way.' },
 ];
 
-const COACH_PAY = "Coaching on ISO isn't a paid gig. ISO pays you in something that lasts longer: the impact you make on your city, and getting celebrated for it.";
+const COACH_PAY = "Coaching on ISO is about the impact you make on your city, and getting celebrated for it.";
 
 type Faq = { q: string; a: string; list?: { title: string; body: string }[] };
 
 const FAQS: Faq[] = [
-  { q: 'Is ISO free?', a: "Yes, there's a free tier for players, so everyone has a way in. It comes with some limits, and coaches host for free. ISO is built for access, so the core experience is meant to stay that way." },
+  { q: 'Is ISO free?', a: "Right now, yes: early tables are free. ISO is in early testing, so features and pricing may change as we learn what works. Whatever we land on, ISO is built for access." },
   { q: 'Why not just message people on LinkedIn?', a: "Cold messages to strangers mostly go unanswered, and the person who replies usually lives in another city. On ISO, the coach has already raised their hand to meet, they're on your path, and they're down the street. You show up and ask in person." },
-  { q: 'Why would a successful professional host for free?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Every coach also gets a free player account with last call: if a seat is still open 6 hours before an ISO, they get a ping and can take it. Players always get first call.' },
+  { q: 'Why coach on ISO?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Every coach also gets a player account with last call: if a seat is still open 6 hours before an ISO, they get a ping and can take it. Players always get first call.' },
   { q: 'What do coaches get?', a: COACH_PAY, list: COACH_PERKS },
   { q: "Wait, isn't an ISO one-on-one?", a: "In basketball, yes. On ISO, a coach opens up to 4 seats, so it can be a 1:1 or a small group. Every table runs, even if you're the only one who claims, and it's always at a public spot. When others join, you learn from their questions too. That's how your growth compounds." },
   { q: 'Is the app out?', a: "Not yet. We're running ISOs by hand in Denver first to get the experience right. Join the waitlist to hear when ISOs open near you." },
@@ -1142,7 +1142,7 @@ export function IsoLanding() {
                 <li>
                   <div>
                     Active coaches get last call{' '}
-                    <span>on any seat still open 6 hours before an ISO, free. Players always get first call</span>
+                    <span>on any seat still open 6 hours before an ISO. Players always get first call</span>
                   </div>
                 </li>
               </ul>
