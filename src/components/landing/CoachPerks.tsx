@@ -162,7 +162,7 @@ export function CoachPerks({ perks, intro }: { perks: Perk[]; intro: string }) {
       <div className="wrap">
         <div className="cp-head">
           <div className="eyebrow">What coaches get</div>
-          <h2>Paid in impact. Celebrated for it.</h2>
+          <h2>Make an impact. Get celebrated for it.</h2>
           <p className="lede">{intro}</p>
         </div>
 
