@@ -234,7 +234,10 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     const x1 = W * (m ? 0.92 : 0.7);
     const step = (x1 - x0) / 6;
     const amp = step * 0.3;
-    const base = m ? bandTop + bh * 0.55 : H * 0.67;
+    // On wide screens the chain sits under the copy: keep its top letters clear of the lowest
+    // line of the six-degrees / question / ending copy, without pushing labels off the bottom.
+    const copyBottom = Math.max(...blocks.filter((b) => b.el.classList.contains('top')).map((b) => bottomOf(b.el)));
+    const base = m ? bandTop + bh * 0.55 : Math.min(Math.max(H * 0.67, copyBottom + amp + 48), H - amp - 56);
     const pts = Array.from({ length: 7 }, (_, i) => ({ x: x0 + step * i, y: base + (i % 2 ? -amp : amp) }));
     // the opening dot sits below the opening lines, clear of the scroll hint
     const sceneBottom = bottomOf(scene);
@@ -440,7 +443,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
         } else if (i === you) {
           ctx.fillStyle = `rgba(${INK},.85)`;
           ctx.fillText('You', q.x, q.y + 36);
-        } else if (!L.m) {
+        } else if (!L.m && i !== 0) {
           const nameFade = 1 - seg(p, 0.252, 0.27);
           if (nameFade > 0) {
             ctx.globalAlpha = a * nameFade;

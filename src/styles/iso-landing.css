@@ -558,6 +558,9 @@ body:has(.iso-lp) {
   visibility: visible;
   opacity: 1;
 }
+.iso-lp .sp-end[data-v='close'] h2 {
+  font-size: clamp(40px, 4.2vw, 76px);
+}
 .iso-lp .sp-from {
   color: var(--gold);
   font-weight: 800;
