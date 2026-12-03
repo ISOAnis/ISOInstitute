@@ -105,40 +105,6 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
   stage.appendChild(nodesWrap);
   let nodesLive = false;
 
-  /** Scrolls the story to progress p (0..1 of the post-intro run), eased, unless the visitor takes over. */
-  let autoRaf = 0;
-  const stopAuto = () => {
-    cancelAnimationFrame(autoRaf);
-    autoRaf = 0;
-  };
-  const scrollToP = (pTarget: number, ms: number) => {
-    stopAuto();
-    const run = track.offsetHeight - stage.clientHeight;
-    const top = track.getBoundingClientRect().top + window.scrollY;
-    const y0 = window.scrollY;
-    const y1 = top + run * (0.16 + pTarget * 0.84);
-    if (y1 <= y0) return;
-    const de = document.documentElement;
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = clamp((now - t0) / ms);
-      const prev = de.style.scrollBehavior;
-      de.style.scrollBehavior = 'auto';
-      window.scrollTo(0, lerp(y0, y1, eio(t)));
-      de.style.scrollBehavior = prev;
-      autoRaf = t < 1 ? requestAnimationFrame(step) : 0;
-    };
-    autoRaf = requestAnimationFrame(step);
-  };
-  let jumpTimer = 0;
-  const cancelJump = () => {
-    clearTimeout(jumpTimer);
-    stopAuto();
-  };
-  for (const ev of ['wheel', 'touchstart', 'keydown'] as const) {
-    window.addEventListener(ev, cancelJump, { passive: true });
-  }
-
   const choose = (i: number) => {
     fromYou = you;
     you = i;
@@ -147,9 +113,6 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     ends.dataset.end = isClose() ? 'close' : 'far';
     fromEl.textContent = 'ABCDEFG'[i];
     lastP = -1;
-    // play the jump: carry the story through the bridge to the next beat
-    clearTimeout(jumpTimer);
-    if (!reduce) jumpTimer = window.setTimeout(() => scrollToP(0.43, 2400), 700);
   };
 
   const cleanups: Array<() => void> = [];
@@ -162,11 +125,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     e.stopPropagation();
     choose(i);
   }));
-  cleanups.push(() => {
-    nodesWrap.remove();
-    cancelJump();
-    for (const ev of ['wheel', 'touchstart', 'keydown'] as const) window.removeEventListener(ev, cancelJump);
-  });
+  cleanups.push(() => nodesWrap.remove());
 
   // ---------- coach card flip ----------
   let autoFlipped = false;
@@ -470,20 +429,24 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
         ctx.fillStyle = hot ? `rgba(${ORANGE},1)` : `rgba(${INK},.55)`;
         ctx.font = `400 ${L.m ? 22 : 26}px ${DISPLAY_FONT}`;
         ctx.fillText('ABCDEFG'[i], q.x, q.y - 24);
-        // once someone picks a spot, that spot is "You" and A becomes the student who starts the story
-        const label = i === you ? 'You' : i === 0 ? 'A student' : LABELS[i];
-        if (!L.m || hot) {
-          ctx.fillStyle = `rgba(${INK},${hot ? 0.85 : 0.5})`;
-          ctx.font = `600 ${L.m ? 12 : 14}px ${BODY_FONT}`;
-          if (L.m && i === 6) {
-            ctx.textAlign = 'right';
-            ctx.fillText('Who you need', q.x + 10, q.y + 36);
-            ctx.textAlign = 'center';
-          } else if (L.m && i === 0 && you !== 0) {
-            ctx.textAlign = 'left';
-            ctx.fillText(label, q.x - 10, q.y + 36);
-            ctx.textAlign = 'center';
-          } else ctx.fillText(label, q.x, q.y + 36);
+        // The in-between names tell the six-degrees story, then fade out when the question comes up,
+        // leaving only "You" (which moves with the pick) and the person you need.
+        ctx.font = `600 ${L.m ? 12 : 14}px ${BODY_FONT}`;
+        if (i === 6) {
+          ctx.fillStyle = `rgba(${INK},.85)`;
+          ctx.textAlign = L.m ? 'right' : 'center';
+          ctx.fillText(L.m ? 'Who you need' : LABELS[6], L.m ? q.x + 10 : q.x, q.y + 36);
+          ctx.textAlign = 'center';
+        } else if (i === you) {
+          ctx.fillStyle = `rgba(${INK},.85)`;
+          ctx.fillText('You', q.x, q.y + 36);
+        } else if (!L.m) {
+          const nameFade = 1 - seg(p, 0.215, 0.24);
+          if (nameFade > 0) {
+            ctx.globalAlpha = a * nameFade;
+            ctx.fillStyle = `rgba(${INK},.5)`;
+            ctx.fillText(LABELS[i], q.x, q.y + 36);
+          }
         }
         ctx.globalAlpha = 1;
       }

@@ -925,7 +925,7 @@ export function IsoLanding() {
           <div className="sp-copy top" data-sp="q">
             <p className="sp-eyebrow">Your turn</p>
             <h2>Where are you on the chain?</h2>
-            <p className="sp-sub">Tap where you’d put yourself, or keep scrolling.</p>
+            <p className="sp-sub">Tap where you are, then keep scrolling.</p>
           </div>
           {/* both endings share one spot so the block keeps the same height whichever one shows */}
           <div className="sp-copy top sp-ends" data-sp="2" data-end="far">
