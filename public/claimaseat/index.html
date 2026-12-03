@@ -621,7 +621,7 @@ function fillSheet(){
   fact('','When',w[0].replace(/ /g,' '),w[1]);fact('','Where',t.where,t.near);
   fact(isFull(t)||!t.form?'full':'seats','Seats',isFull(t)?'Full':t.form?left(t)+' of '+SEATS+' open':String(SEATS),isFull(t)?'check the other tables':'first come');pk.appendChild(ch);
   var a=el('a','cta');ctaInto(a,t);pk.appendChild(a);
-  pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
+  pk.appendChild(el('div','note','Exact coffee shop is texted to everyone who claims, 24 hours before.'));
 }
 function go(i,opts){
   var n=LIST.length;i=(i+n)%n;if(i===cur&&!(opts&&opts.force))return;cur=i;

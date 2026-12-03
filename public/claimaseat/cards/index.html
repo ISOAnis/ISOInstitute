@@ -450,6 +450,12 @@ function lockedFront(x){
   info.appendChild(el('div','sub','Table and time drop this week.'));
   b.appendChild(info);return f;
 }
+var SEATS=4;
+function formId(t){var m=/tally\.so\/r\/([A-Za-z0-9]+)/.exec(t.form||'');return m?m[1]:null}
+function isFull(t){return !!t.full||(typeof t.taken==='number'&&t.taken>=SEATS)}
+function left(t){return typeof t.taken==='number'?Math.max(0,SEATS-t.taken):SEATS}
+function seatText(t){if(isFull(t))return 'Full';if(!t.form)return String(SEATS);var n=left(t);return n===SEATS?SEATS+' open':n+' left'}
+function countOpen(){document.getElementById('openCount').textContent=TABLES.filter(function(t){return !isFull(t)&&t.form}).length+' open'}
 var DECK=[],cur=0,cards=[];
 function render(){
   TABLES.forEach(function(t){DECK.push({kind:'table',t:t})});
@@ -484,8 +490,7 @@ function render(){
   document.getElementById('next').addEventListener('click',function(){go(cur===DECK.length-1?0:cur+1)});
   document.getElementById('prev').addEventListener('click',function(){go(cur===0?DECK.length-1:cur-1)});
   deck.parentNode.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
-  var open=TABLES.filter(function(t){return !t.full&&t.form}).length;
-  document.getElementById('openCount').textContent=open+' open';
+  countOpen();
   layout();peek(true);
   // one-time hint: flip the first card so people know it turns
   cards[0].classList.add('hint');setTimeout(function(){cards[0].classList.remove('hint')},3400);
@@ -509,11 +514,12 @@ function peek(first){
     function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
     if(item.kind==='table'){var t=item.t,w=t.when.split(' · ');
       fact('','When',w[0].replace(/ /g,'\u00a0'),w[1]);fact('','Where',t.where,t.near);
-      fact(t.full||!t.form?'full':'seats','Seats',t.full?'Full':t.form?'4 open':'4','first come');pk.appendChild(ch);
-      var a=el('a','cta',t.full?'Table full':!t.form?'Seats open soon':'I got next');
-      if(t.full||!t.form){a.setAttribute('aria-disabled','true')}
+      var full=isFull(t);
+      fact(full||!t.form?'full':'seats','Seats',seatText(t),full?'table is set':'first come');pk.appendChild(ch);
+      var a=el('a','cta',full?'Table full':!t.form?'Seats open soon':'I got next');
+      if(full||!t.form){a.setAttribute('aria-disabled','true')}
       else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
-      pk.appendChild(a);pk.appendChild(el('div','note','Exact coffee shop is texted to the 4 who claim, 24 hours before.'));
+      pk.appendChild(a);pk.appendChild(el('div','note','Exact coffee shop is texted to everyone who claims, 24 hours before.'));
     }else{
       fact('','When','Soon','date TBA');fact('','Where','NYC','spot TBA');fact('full','Seats','4','not open yet');pk.appendChild(ch);
       var b=el('a','cta','Dropping soon');b.setAttribute('aria-disabled','true');pk.appendChild(b);
@@ -524,6 +530,16 @@ function peek(first){
   pk.classList.add('swap');setTimeout(function(){fill();pk.classList.remove('swap')},180);
 }
 render();
+// live seat counts from Tally (through /api/seats), same as the map page; if it can't be reached the cards keep their defaults
+(function(){
+  if(!window.fetch)return;
+  var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},6000);
+  fetch('/api/seats',{signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    clearTimeout(timer);if(!d||!d.taken)return;
+    TABLES.forEach(function(t){var id=formId(t);if(id&&typeof d.taken[id]==='number')t.taken=d.taken[id]});
+    countOpen();peek(true);
+  }).catch(function(){clearTimeout(timer)});
+})();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 
