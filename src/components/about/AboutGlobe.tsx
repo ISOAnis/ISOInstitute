@@ -26,7 +26,7 @@ const PEOPLE: Person[] = [
   { name: 'Elena', job: 'Architect', city: 'Madrid', path: 'Builder', ll: [-3.7, 40.4] },
   { name: 'Lucas', job: 'Aerospace Engineer', city: 'Toulouse', path: 'Builder', ll: [1.4, 43.6] },
   { name: 'Jonas', job: 'Climate Engineer', city: 'Berlin', path: 'Builder', ll: [13.4, 52.5] },
-  { name: 'Fatima', job: 'Pharmacist', city: 'Casablanca', path: 'Healer', ll: [-7.6, 33.6] },
+  { name: 'Yasmine', job: 'Pharmacist', city: 'Algiers', path: 'Healer', ll: [3.06, 36.75] },
   { name: 'Amara', job: 'Civil Engineer', city: 'Lagos', path: 'Builder', ll: [3.4, 6.5] },
   { name: 'Kwame', job: 'Electrical Engineer', city: 'Accra', path: 'Builder', ll: [-0.2, 5.6] },
   { name: 'Yusuf', job: 'Energy Engineer', city: 'Istanbul', path: 'Builder', ll: [29.0, 41.0] },
