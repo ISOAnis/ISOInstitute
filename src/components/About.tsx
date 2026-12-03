@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Moon, Dumbbell, Globe, Activity, Rocket, Settings, ArrowRight, type LucideIcon } from 'lucide-react';
 import { IsoNav } from './IsoNav';
 import { SplashFooter } from './SplashFooter';
+import { AboutGlobe } from './about/AboutGlobe';
 import '../styles/about-v2.css';
 
 type Page =
@@ -279,21 +280,6 @@ function AudienceTabs() {
   );
 }
 
-/** Thin half-court lines that draw themselves in behind the hero. */
-function CourtLines() {
-  return (
-    <svg className="ab-court" viewBox="0 0 600 560" fill="none" aria-hidden="true">
-      <path className="ab-court-line" d="M20 540 H580" />
-      <path className="ab-court-line" d="M200 540 V300 H400 V540" />
-      <path className="ab-court-line" d="M200 300 A100 100 0 0 1 400 300" />
-      <path className="ab-court-line ab-court-dash" d="M200 300 A100 100 0 0 0 400 300" />
-      <path className="ab-court-line" d="M60 540 V430 A240 240 0 0 1 540 430 V540" />
-      <path className="ab-court-line" d="M270 520 H330" />
-      <circle className="ab-court-line" cx="300" cy="505" r="15" />
-    </svg>
-  );
-}
-
 export function About({ onNavigate, onWaitlistClick, onNavigateToAbout, onNavigateToFAQ }: AboutProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
   useReveal(rootRef);
@@ -314,7 +300,7 @@ export function About({ onNavigate, onWaitlistClick, onNavigateToAbout, onNaviga
         {/* Hero */}
         <section className="ab-hero">
           <div className="ab-hero-glow" aria-hidden="true" />
-          <CourtLines />
+          <AboutGlobe />
           <div className="ab-wrap ab-hero-inner">
             <div className="ab-hero-tag">
               <img src="/ISO OFFICIAL.png" alt="ISO" className="ab-hero-logo" />

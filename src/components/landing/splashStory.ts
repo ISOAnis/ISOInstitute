@@ -1,7 +1,9 @@
 /**
- * Scroll story for the landing splash: "You." → the six-degrees chain → ISO skips
- * the chain → the dot splits to New York and Denver on the globe → the two come back
- * together as the globe fades → the dot lands on the app map → coach card.
+ * Scroll story for the landing splash: "You." → the six-degrees chain → "Where are you on
+ * the chain?" (optional tap) → ISO skips the chain from your spot to G, or, if you're
+ * already close, it brings someone from A to you ("the missing link") → the dot splits to
+ * New York and Denver on the globe → the two come back together as the globe fades →
+ * the dot lands on the app map → coach card.
  *
  * Everything is driven by scroll progress through `.sp-track` (1000vh tall) and drawn
  * on two canvases around the phone. The animation loop only runs while the track is
@@ -59,7 +61,8 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
   }));
   const blocks = (
     [
-      ['1', 0.07, 0.11, 0.29, 0.31],
+      ['1', 0.07, 0.11, 0.252, 0.266],
+      ['q', 0.266, 0.28, 0.312, 0.324],
       ['2', 0.32, 0.35, 0.44, 0.47],
       ['3', 0.55, 0.61, 2, 2],
     ] as const
@@ -72,11 +75,57 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
   const fctx = front.getContext('2d')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- "Where are you on the chain?" ----------
+  // `you` is the chain index the visitor picked (0 = A, the default story). Close to G (E, F)
+  // flips the story: someone at A skips the chain to reach *you*.
+  let you = 0;
+  let fromYou = 0;
+  let chosenAt = -1e9;
+  const isClose = () => you >= 4;
+  const src = () => (isClose() ? 0 : you);
+  const dst = () => (isClose() ? you : 6);
+  const ends = $<HTMLElement>('.sp-ends');
+  const fromEl = $<HTMLElement>('.sp-from');
+  const nodesWrap = document.createElement('div');
+  nodesWrap.className = 'sp-nodes';
+  nodesWrap.setAttribute('role', 'group');
+  nodesWrap.setAttribute('aria-label', 'Where are you on the chain?');
+  const nodeBtns = Array.from({ length: 6 }, (_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sp-node';
+    b.style.setProperty('--i', String(i));
+    b.tabIndex = -1;
+    b.setAttribute('aria-pressed', 'false');
+    const away = 6 - i;
+    b.setAttribute('aria-label', `${'ABCDEF'[i]}: I'm ${away} introduction${away > 1 ? 's' : ''} away from the person I need`);
+    nodesWrap.appendChild(b);
+    return b;
+  });
+  stage.appendChild(nodesWrap);
+  let nodesLive = false;
+
+  const choose = (i: number) => {
+    fromYou = you;
+    you = i;
+    chosenAt = reduce ? -1e9 : performance.now();
+    nodeBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    ends.dataset.end = isClose() ? 'close' : 'far';
+    fromEl.textContent = 'ABCDEFG'[i];
+    lastP = -1;
+  };
+
   const cleanups: Array<() => void> = [];
   const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
     el.addEventListener(type, fn as EventListener);
     cleanups.push(() => el.removeEventListener(type, fn as EventListener));
   };
+
+  nodeBtns.forEach((b, i) => on(b, 'click', (e) => {
+    e.stopPropagation();
+    choose(i);
+  }));
+  cleanups.push(() => nodesWrap.remove());
 
   // ---------- coach card flip ----------
   let autoFlipped = false;
@@ -185,7 +234,10 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     const x1 = W * (m ? 0.92 : 0.7);
     const step = (x1 - x0) / 6;
     const amp = step * 0.3;
-    const base = m ? bandTop + bh * 0.55 : H * 0.67;
+    // On wide screens the chain sits under the copy: keep its top letters clear of the lowest
+    // line of the six-degrees / question / ending copy, without pushing labels off the bottom.
+    const copyBottom = Math.max(...blocks.filter((b) => b.el.classList.contains('top')).map((b) => bottomOf(b.el)));
+    const base = m ? bandTop + bh * 0.55 : Math.min(Math.max(H * 0.67, copyBottom + amp + 48), H - amp - 56);
     const pts = Array.from({ length: 7 }, (_, i) => ({ x: x0 + step * i, y: base + (i % 2 ? -amp : amp) }));
     // the opening dot sits below the opening lines, clear of the scroll hint
     const sceneBottom = bottomOf(scene);
@@ -196,6 +248,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     };
     phone.style.width = pw + 'px';
     phone.style.height = ph + 'px';
+    nodeBtns.forEach((b, i) => (b.style.transform = `translate3d(${pts[i].x}px,${pts[i].y}px,0)`));
     lastP = -1;
   }
 
@@ -210,12 +263,16 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     return { x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y };
   };
   const arcCtrl = () => {
-    const A = L.pts[0];
-    const F = L.pts[6];
-    return { x: (A.x + F.x) / 2, y: Math.min(A.y, F.y) - (L.m ? L.bh * 0.32 : L.H * 0.24) };
+    const A = L.pts[src()];
+    const F = L.pts[dst()];
+    // shorter hops get a lower arc
+    const k = Math.abs(dst() - src()) / 6;
+    // the "missing link" copy runs longer, so that arc stays a little lower
+    const h = (L.m ? L.bh * 0.32 : L.H * 0.24) * (0.45 + 0.55 * k) * (isClose() && !L.m ? 0.78 : 1);
+    return { x: (A.x + F.x) / 2, y: Math.min(A.y, F.y) - h };
   };
   const globeCenter = (p: number) => {
-    const F = L.pts[6];
+    const F = L.pts[dst()];
     const t = eio(seg(p, 0.44, 0.56));
     return { x: lerp(F.x, L.gx, t), y: lerp(F.y, L.gy, t) };
   };
@@ -355,9 +412,10 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
         if (t <= 0) continue;
         const q = P[i];
         let a = t * fade;
-        if (i > 0 && i < 6) a *= 1 - 0.8 * dim;
+        const key = i === src() || i === dst() || i === you;
+        if (i > 0 && i < 6 && !key) a *= 1 - 0.8 * dim;
         ctx.globalAlpha = a;
-        if (i > 0) {
+        if (i > 0 && i !== you) {
           ctx.fillStyle = `rgba(${INK},${i === 6 ? 0.95 : 0.6})`;
           ctx.beginPath();
           ctx.arc(q.x, q.y, i === 6 ? 6 : 4.5, 0, Math.PI * 2);
@@ -370,17 +428,28 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
           ctx.arc(q.x, q.y, 13, 0, Math.PI * 2);
           ctx.stroke();
         }
-        ctx.fillStyle = i === 0 || i === 6 ? `rgba(${ORANGE},1)` : `rgba(${INK},.55)`;
+        const hot = i === src() || i === dst() || i === you;
+        ctx.fillStyle = hot ? `rgba(${ORANGE},1)` : `rgba(${INK},.55)`;
         ctx.font = `400 ${L.m ? 22 : 26}px ${DISPLAY_FONT}`;
         ctx.fillText('ABCDEFG'[i], q.x, q.y - 24);
-        if (!L.m || i === 0 || i === 6) {
-          ctx.fillStyle = `rgba(${INK},${i === 0 || i === 6 ? 0.85 : 0.5})`;
-          ctx.font = `600 ${L.m ? 12 : 14}px ${BODY_FONT}`;
-          if (L.m && i === 6) {
-            ctx.textAlign = 'right';
-            ctx.fillText('Who you need', q.x + 10, q.y + 36);
-            ctx.textAlign = 'center';
-          } else ctx.fillText(LABELS[i], q.x, q.y + 36);
+        // The in-between names tell the six-degrees story, then fade out when the question comes up,
+        // leaving only "You" (which moves with the pick) and the person you need.
+        ctx.font = `600 ${L.m ? 12 : 14}px ${BODY_FONT}`;
+        if (i === 6) {
+          ctx.fillStyle = `rgba(${INK},.85)`;
+          ctx.textAlign = L.m ? 'right' : 'center';
+          ctx.fillText(L.m ? 'Who you need' : LABELS[6], L.m ? q.x + 10 : q.x, q.y + 36);
+          ctx.textAlign = 'center';
+        } else if (i === you) {
+          ctx.fillStyle = `rgba(${INK},.85)`;
+          ctx.fillText('You', q.x, q.y + 36);
+        } else if (!L.m && i !== 0) {
+          const nameFade = 1 - seg(p, 0.252, 0.27);
+          if (nameFade > 0) {
+            ctx.globalAlpha = a * nameFade;
+            ctx.fillStyle = `rgba(${INK},.5)`;
+            ctx.fillText(LABELS[i], q.x, q.y + 36);
+          }
         }
         ctx.globalAlpha = 1;
       }
@@ -388,9 +457,18 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
   }
 
   // ---------- front layer: the dot ----------
-  function dotState(p: number) {
+  /** Where "you" sits on the chain right now (glides when a new spot is picked). */
+  function youPos(time: number): Pt {
+    const t = eo(clamp((time - chosenAt) / 600));
+    const a = L.pts[fromYou];
+    const b = L.pts[you];
+    return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
+  }
+
+  function dotState(p: number, time: number) {
     const A = L.pts[0];
-    const F = L.pts[6];
+    const F = L.pts[dst()];
+    const Y = youPos(time);
     let pos: Pt;
     let r = 1;
     const s0 = eio(seg(RAW, 0.006, 0.03));
@@ -399,8 +477,8 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     else if (p < 0.1) {
       const t = eio(seg(p, 0.06, 0.1));
       pos = { x: lerp(S.x, A.x, t), y: lerp(S.y, A.y, t) };
-    } else if (p < 0.33) pos = A;
-    else if (p < 0.42) pos = quad(A, arcCtrl(), F, eio(seg(p, 0.33, 0.42)));
+    } else if (p < 0.33) pos = you === 0 ? A : Y;
+    else if (p < 0.42) pos = isClose() ? Y : quad(Y, arcCtrl(), F, eio(seg(p, 0.33, 0.42)));
     else if (p < 0.74) pos = globeCenter(p);
     else {
       const base = meetPoint(p);
@@ -423,8 +501,8 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     const tr = seg(p, 0.33, 0.42);
     const trFade = 1 - seg(p, 0.44, 0.52);
     if (tr > 0 && trFade > 0) {
-      const A = L.pts[0];
-      const F = L.pts[6];
+      const A = L.pts[src()];
+      const F = L.pts[dst()];
       const c = arcCtrl();
       const end = eio(tr);
       ctx.save();
@@ -441,10 +519,25 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
         else ctx.moveTo(q.x, q.y);
       }
       ctx.stroke();
+      // close to G: a student leaves A and lands on you
+      if (isClose() && tr < 1) {
+        const q = quad(A, c, F, end);
+        const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 22);
+        g.addColorStop(0, `rgba(${INK},.6)`);
+        g.addColorStop(1, `rgba(${INK},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(${INK},.95)`;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
-    const d = dotState(p);
+    const d = dotState(p, time);
     // "The person you need" splits in two: one orb lands on Denver, one on New York,
     // then they come back together as the globe fades and the phone rises.
     const split = eio(seg(p, 0.56, 0.64));
@@ -528,6 +621,15 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     }
     hint.style.opacity = String(1 - seg(RAW, 0, 0.012));
 
+    // the chain is tappable while "Where are you on the chain?" is up
+    const qv = Math.min(seg(p, 0.266, 0.28), 1 - seg(p, 0.312, 0.324));
+    const qLive = qv > 0.6;
+    if (qLive !== nodesLive) {
+      nodesLive = qLive;
+      nodesWrap.classList.toggle('live', qLive);
+      nodeBtns.forEach((b) => (b.tabIndex = qLive ? 0 : -1));
+    }
+
     const nextQuiet = p < 0.88;
     if (nextQuiet !== quiet) {
       quiet = nextQuiet;
@@ -585,6 +687,19 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     card.style.transform = `translate3d(${cl + (1 - cardIn) * 40}px,${ct}px,0) rotate(${lerp(12, 5, cardIn)}deg)`;
   }
 
+  // ---------- the hold ----------
+  // Once the chain is complete, "Six degrees of separation" sits still for a stretch of
+  // scrolling before the story moves on. The track is taller by the same share (CSS), so
+  // every other beat keeps its length.
+  const HOLD_AT = 0.25;
+  const HOLD = 0.06;
+  function storyP(u: number) {
+    const a = HOLD_AT * (1 - HOLD);
+    if (u < a) return u / (1 - HOLD);
+    if (u < a + HOLD) return HOLD_AT;
+    return (u - HOLD) / (1 - HOLD);
+  }
+
   // ---------- loop: only while the story is on screen ----------
   let raf = 0;
   let running = false;
@@ -593,7 +708,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     fitStage();
     layout();
     RAW = progress();
-    const p = seg(RAW, 0.16, 1);
+    const p = storyP(seg(RAW, 0.16, 1));
     if (RAW !== lastP) {
       drawBack(p);
       drawDom(p);
