@@ -127,17 +127,18 @@ export function AboutGlobe() {
       const s = size;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, s, s);
-      const R = s * 0.44;
+      // the globe leaves room inside the canvas for its glow, so the glow never gets clipped square
+      const R = s * 0.38;
       const cx = s / 2;
       const cy = s / 2;
       proj.translate([cx, cy]).scale(R).rotate([lam, phi]);
 
-      const halo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
+      const halo = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.3);
       halo.addColorStop(0, `rgba(${ORANGE},.16)`);
       halo.addColorStop(1, `rgba(${ORANGE},0)`);
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
+      ctx.arc(cx, cy, R * 1.3, 0, Math.PI * 2);
       ctx.fill();
 
       const sea = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.05, cx, cy, R);
@@ -266,7 +267,7 @@ export function AboutGlobe() {
           wrap.classList.add('dragging');
         }
         if (moved) {
-          const k = 180 / (size * 0.44 * Math.PI);
+          const k = 180 / (size * 0.38 * Math.PI);
           lam += dx * k;
           phi = Math.max(-45, Math.min(45, phi - dy * k));
           const t = performance.now();
