@@ -121,6 +121,41 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     cleanups.push(() => el.removeEventListener(type, fn as EventListener));
   };
 
+  // a refresh restarts the story: back to the top with "You" on A
+  const resetChoice = () => {
+    fromYou = 0;
+    you = 0;
+    chosenAt = -1e9;
+    nodeBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    ends.dataset.end = 'far';
+    fromEl.textContent = 'A';
+    lastP = -1;
+  };
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (nav && nav.type === 'reload' && !location.hash) {
+    // let the browser put the page back where it was, then restart only if that's inside the intro;
+    // someone who refreshes further down the page keeps their place
+    const restart = () =>
+      requestAnimationFrame(() => {
+        if (disposed) return;
+        const r = track.getBoundingClientRect();
+        if (window.scrollY > 0 && r.bottom > window.innerHeight) {
+          const de = document.documentElement;
+          const prev = de.style.scrollBehavior;
+          de.style.scrollBehavior = 'auto';
+          window.scrollTo(0, 0);
+          de.style.scrollBehavior = prev;
+        }
+      });
+    if (document.readyState === 'complete') setTimeout(restart, 0);
+    else window.addEventListener('load', () => setTimeout(restart, 0), { once: true });
+  }
+  const onShow = (e: PageTransitionEvent) => {
+    if (e.persisted) resetChoice();
+  };
+  window.addEventListener('pageshow', onShow);
+  cleanups.push(() => window.removeEventListener('pageshow', onShow));
+
   nodeBtns.forEach((b, i) => on(b, 'click', (e) => {
     e.stopPropagation();
     choose(i);
