@@ -61,8 +61,8 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
   }));
   const blocks = (
     [
-      ['1', 0.07, 0.11, 0.22, 0.235],
-      ['q', 0.235, 0.25, 0.305, 0.318],
+      ['1', 0.07, 0.11, 0.252, 0.266],
+      ['q', 0.266, 0.28, 0.312, 0.324],
       ['2', 0.32, 0.35, 0.44, 0.47],
       ['3', 0.55, 0.61, 2, 2],
     ] as const
@@ -441,7 +441,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
           ctx.fillStyle = `rgba(${INK},.85)`;
           ctx.fillText('You', q.x, q.y + 36);
         } else if (!L.m) {
-          const nameFade = 1 - seg(p, 0.215, 0.24);
+          const nameFade = 1 - seg(p, 0.252, 0.27);
           if (nameFade > 0) {
             ctx.globalAlpha = a * nameFade;
             ctx.fillStyle = `rgba(${INK},.5)`;
@@ -619,7 +619,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     hint.style.opacity = String(1 - seg(RAW, 0, 0.012));
 
     // the chain is tappable while "Where are you on the chain?" is up
-    const qv = Math.min(seg(p, 0.235, 0.25), 1 - seg(p, 0.305, 0.318));
+    const qv = Math.min(seg(p, 0.266, 0.28), 1 - seg(p, 0.312, 0.324));
     const qLive = qv > 0.6;
     if (qLive !== nodesLive) {
       nodesLive = qLive;
@@ -684,6 +684,19 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     card.style.transform = `translate3d(${cl + (1 - cardIn) * 40}px,${ct}px,0) rotate(${lerp(12, 5, cardIn)}deg)`;
   }
 
+  // ---------- the hold ----------
+  // Once the chain is complete, "Six degrees of separation" sits still for a stretch of
+  // scrolling before the story moves on. The track is taller by the same share (CSS), so
+  // every other beat keeps its length.
+  const HOLD_AT = 0.25;
+  const HOLD = 0.06;
+  function storyP(u: number) {
+    const a = HOLD_AT * (1 - HOLD);
+    if (u < a) return u / (1 - HOLD);
+    if (u < a + HOLD) return HOLD_AT;
+    return (u - HOLD) / (1 - HOLD);
+  }
+
   // ---------- loop: only while the story is on screen ----------
   let raf = 0;
   let running = false;
@@ -692,7 +705,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     fitStage();
     layout();
     RAW = progress();
-    const p = seg(RAW, 0.16, 1);
+    const p = storyP(seg(RAW, 0.16, 1));
     if (RAW !== lastP) {
       drawBack(p);
       drawDom(p);

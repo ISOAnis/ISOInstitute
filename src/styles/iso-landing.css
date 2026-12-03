@@ -369,7 +369,7 @@ body:has(.iso-lp) {
 /* ---------- splash: scroll story ---------- */
 .iso-lp .sp-track {
   position: relative;
-  height: 1000vh;
+  height: 1064vh; /* 1000vh of story plus the short hold on the finished chain (HOLD in splashStory.ts) */
   margin-top: -64px; /* the nav floats over the story */
 }
 .iso-lp .sp-stage {
