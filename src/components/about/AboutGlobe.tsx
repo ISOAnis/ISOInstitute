@@ -12,7 +12,7 @@ type Person = { name: string; job: string; city: string; path: string; ll: [numb
 
 const PEOPLE: Person[] = [
   { name: 'Malik', job: 'Software Engineer', city: 'New York', path: 'Builder', ll: [-74.0, 40.7] },
-  { name: 'Zara', job: 'Startup Founder', city: 'Denver', path: 'Founder', ll: [-105.0, 39.7] },
+  { name: 'Zara', job: 'Startup Founder', city: 'Chicago', path: 'Founder', ll: [-87.6, 41.9] },
   { name: 'Ravi', job: 'Chip Designer', city: 'Austin', path: 'Builder', ll: [-97.7, 30.3] },
   { name: 'Noah', job: 'Game Developer', city: 'Seattle', path: 'Builder', ll: [-122.3, 47.6] },
   { name: 'Aisha', job: 'Policy Analyst', city: 'Washington, DC', path: 'Reformer', ll: [-77.0, 38.9] },

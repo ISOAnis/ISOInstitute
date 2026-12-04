@@ -15,7 +15,7 @@ const ROLES: Array<{ id: Role; title: string; line: string }> = [
   { id: 'partner', title: 'Partner spot', line: 'I want to host ISOs' },
 ];
 
-const CITIES = ['NYC', 'Denver', 'Other'];
+const CITIES = ['NYC', 'Other'];
 const HEARD = ['NSBE', 'A friend', 'SHPE', 'Instagram', 'LinkedIn', 'TikTok', 'An event', 'Other'];
 const PATHWAYS: Array<[string, string]> = [
   ['Builder', 'Engineering & tech'],
@@ -550,8 +550,7 @@ export function WaitlistHost() {
           <p className="wl-lede">Pins are live in NYC right now. Check your inbox, or grab a seat at a table before they fill up.</p>
         ) : (
           <p className="wl-lede">
-            We’ll hit your inbox when seats open near you. Pins are live in NYC right now, and{' '}
-            {v.city === 'Denver' ? 'Denver is next.' : 'more cities are on the way.'}
+            We’ll hit your inbox when seats open near you. Pins are live in NYC right now, and more cities are on the way.
           </p>
         )}
         <div className="wl-actions wl-actions-done">

@@ -127,7 +127,7 @@ export function BuildCardEditor() {
               {', '}
               <span className="bc-edit" data-field="co" data-ph="Company" data-max="24" data-label="Company" />
               {' · '}
-              <span className="bc-edit" data-field="city" data-ph="Denver, CO" data-max="20" data-label="City" />
+              <span className="bc-edit" data-field="city" data-ph="Brooklyn, NY" data-max="20" data-label="City" />
             </p>
             <div className="bc-boxes">
               {[

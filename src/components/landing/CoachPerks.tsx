@@ -32,7 +32,7 @@ const STATES: Array<{ ovr: number; tag: string; rises?: boolean }> = [
 
 const RENAT = {
   name: 'Renat Mohamed',
-  meta: 'Structural Design Engineer · Denver, CO',
+  meta: 'Structural Design Engineer · JVA, Inc',
   boxes: [
     ['JVA, Inc', 'Structural'],
     ['Texas Tech', 'Civil eng'],
