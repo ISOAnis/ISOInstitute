@@ -123,8 +123,8 @@ const COACH_PERKS = [
   { title: 'Build your name', body: 'Your coach card and Overall grow with every ISO, and your followers get a ping when you drop a pin.' },
   { title: 'Paid for every seat', body: "Every player who claims a seat at your table pays a set price, and you keep most of it. ISO keeps a small cut to run the platform. Open more seats, help more people, earn more. And if only one player claims a seat, ISO skips its cut so you keep 100% of what they paid." },
   { title: 'Cohost and get paid', body: 'Top coaches cohost ticketed Invitationals and get paid for it.' },
-  { title: 'Coach-only gear', body: "Exclusive coach apparel players can't get, plus gifts for top coaches." },
-  { title: "Coffee's on us", body: 'Keep showing up for your city and earn coffee vouchers for your favorite spots. Partner-shop perks are on the way.' },
+  { title: 'Coach-only gear', body: "Exclusive coach apparel players can't get." },
+  { title: 'Coffees on us', body: 'Keep showing up for your city and earn coffee vouchers for your favorite spots. Partner-shop perks are on the way.' },
 ];
 
 const COACH_PAY = "Coaching on ISO is about the impact you make on your city, and getting celebrated for it. You also get paid: when players claim seats at your table, most of what they pay goes to you, and the more you host, the bigger your share gets.";

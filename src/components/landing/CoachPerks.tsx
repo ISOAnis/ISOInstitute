@@ -26,7 +26,7 @@ const STATES: Array<{ ovr: number; tag: string; rises?: boolean }> = [
   { ovr: 72, tag: 'Every ISO you host raises your Overall', rises: true },
   { ovr: 72, tag: 'Every coach, from day one' },
   { ovr: 84, tag: 'Unlocks at Gold', rises: true },
-  { ovr: 84, tag: 'Gifts go to top coaches' },
+  { ovr: 84, tag: 'Only coaches can rep it' },
   { ovr: 88, tag: 'Grows with your streak', rises: true },
 ];
 
