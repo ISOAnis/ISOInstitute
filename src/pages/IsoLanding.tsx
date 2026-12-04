@@ -147,7 +147,7 @@ const FAQS: Faq[] = [
 const MENU = [
   { href: '#how', label: 'How it works' },
   { href: '#first-iso', label: 'The first ISO' },
-  { href: '#pathways', label: 'Pathways' },
+  { href: '#coach-perks', label: 'For coaches' },
   { href: '#assist', label: 'The Assist' },
   { href: '#about', label: 'About' },
   { href: '#faq', label: 'FAQ' },
@@ -808,6 +808,9 @@ export function IsoLanding() {
             <b>ISO</b>
           </a>
           <div className="links">
+            <a className="btn ghost seat" href="/claimaseat">
+              Claim a seat
+            </a>
             <a className="btn" href={WAITLIST_URL}>
               Join the waitlist
             </a>
@@ -871,6 +874,9 @@ export function IsoLanding() {
               ))}
             </ul>
           </div>
+          <a className="dcta ghost" href="/claimaseat" tabIndex={menuOpen ? 0 : -1}>
+            Claim a seat
+          </a>
           <a className="dcta" href={WAITLIST_URL} tabIndex={menuOpen ? 0 : -1}>
             Join the waitlist
           </a>
@@ -960,6 +966,9 @@ export function IsoLanding() {
             <div className="sp-ctas">
               <a className="btn" href={WAITLIST_URL}>
                 Join the waitlist
+              </a>
+              <a className="btn ghost" href="/claimaseat">
+                Claim a seat
               </a>
               <a className="btn ghost" href="#how" onClick={onHowLink}>
                 See how it works
