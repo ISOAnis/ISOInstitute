@@ -1,9 +1,8 @@
 /**
  * Scroll story for the landing splash: "You." → the six-degrees chain → "Where are you on
  * the chain?" (optional tap) → ISO skips the chain from your spot to G, or, if you're
- * already close, it brings someone from A to you ("the missing link") → the dot splits to
- * New York and Denver on the globe → the two come back together as the globe fades →
- * the dot lands on the app map → coach card.
+ * already close, it brings someone from A to you ("the missing link") → the globe spins to
+ * New York and zooms in → the dot lands on the app map → coach card.
  *
  * Everything is driven by scroll progress through `.sp-track` (1000vh tall) and drawn
  * on two canvases around the phone. The animation loop only runs while the track is
@@ -21,14 +20,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const ORANGE = '200,135,58';
 const INK = '242,238,232';
-const DENVER: [number, number] = [-104.99, 39.74];
 const NYC: [number, number] = [-74.01, 40.71];
-/** The globe settles on the point between the two cities. */
-const MID: [number, number] = [-89.5, 41.5];
-const CITIES = [
-  { name: 'Denver', ll: DENVER, coords: '39.74° N · 104.99° W', side: -1 },
-  { name: 'New York', ll: NYC, coords: '40.71° N · 74.01° W', side: 1 },
-] as const;
 /** The "you" ring on the map screenshot, as a fraction of the phone image. */
 const PIN = { x: 0.524, y: 0.465 };
 const LABELS = ['You', 'A friend', 'Their coworker', 'Her cousin', 'His old boss', 'A LinkedIn mutual', 'The person you need'];
@@ -209,7 +201,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
       land = feature(world, world.objects.land);
       borders = mesh(world, world.objects.countries, (a: unknown, b: unknown) => a !== b);
       states = mesh(us, us.objects.states, (a: unknown, b: unknown) => a !== b);
-      homeStates = (feature(us, us.objects.states) as any).features.filter((f: any) => f.id === '08' || f.id === '36');
+      homeStates = (feature(us, us.objects.states) as any).features.filter((f: any) => f.id === '36');
       lastP = -1;
     })
     .catch((err) => console.warn('ISO splash: map data failed to load', err));
@@ -261,7 +253,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     const gx = m ? W * 0.5 : W * 0.7;
     const gy = m ? bandTop + bh / 2 : H * 0.52;
     const R = m ? Math.min(W * 0.4, bh * 0.4) : Math.min(W * 0.25, H * 0.38);
-    const Z = m ? 1.7 : 2;
+    const Z = ((m ? 1.55 : 1.15) * W) / R;
     const ph = m ? Math.min(bh, 480) : Math.min(H * 0.8, 700);
     const pw = (ph * 540) / 1168;
     // Seven people, six equal links, one even zigzag
@@ -316,15 +308,17 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     const c = globeCenter(p);
     const g = seg(p, 0.44, 0.58);
     const z = eio(seg(p, 0.6, 0.72));
-    const s = Math.max(1, L.R * eo(g) * lerp(1, L.Z, z));
+    // keeps zooming into New York as the phone rises
+    const e = eio(seg(p, 0.74, 0.9));
+    const s = Math.max(1, L.R * eo(g) * lerp(1, L.Z, z) * lerp(1, 3.2, e));
     const spin = eio(seg(p, 0.44, 0.62));
     proj
       .translate([c.x, c.y])
       .scale(s)
-      .rotate([lerp(-MID[0] + 150, -MID[0], spin), lerp(-8, -MID[1], spin)]);
+      .rotate([lerp(-NYC[0] + 150, -NYC[0], spin), lerp(-8, -NYC[1], spin)]);
     return { c, s, g };
   };
-  /** Where the orbs meet again, just above the globe's center, before dropping onto the phone. */
+  /** Where the dot lifts to, just above New York, before dropping onto the phone. */
   const meetPoint = (p: number) => ({ x: L.gx, y: L.gy - (L.m ? 40 : 70) * eio(seg(p, 0.74, 0.8)) });
   const phonePos = (p: number) => {
     const rise = eio(seg(p, 0.74, 0.86));
@@ -340,8 +334,8 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     ctx.clearRect(0, 0, W, H);
 
     const { c, s, g } = setProj(p);
-    // the globe fades out as the phone rises, instead of zooming in
-    const a = eo(g) * (1 - eio(seg(p, 0.74, 0.86)));
+    // the globe dims as it zooms in behind the rising phone
+    const a = eo(g) * lerp(1, 0.3, eio(seg(p, 0.74, 0.9)));
     if (g > 0 && a > 0 && land) {
       ctx.globalAlpha = a;
       if (s < Math.max(W, H) * 1.5) {
@@ -573,35 +567,18 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
     }
 
     const d = dotState(p, time);
-    // "The person you need" splits in two: one orb lands on Denver, one on New York,
-    // then they come back together as the globe fades and the phone rises.
-    const split = eio(seg(p, 0.56, 0.64));
-    const merge = eio(seg(p, 0.72, 0.8));
-    let orbs: Pt[] = [d.pos];
-    if (split > 0 && merge < 1) {
-      setProj(p);
-      const meet = meetPoint(p);
-      orbs = CITIES.map((city) => {
-        const q = proj(city.ll as [number, number]) || [d.pos.x, d.pos.y];
-        const at = { x: lerp(d.pos.x, q[0], split), y: lerp(d.pos.y, q[1], split) };
-        return { x: lerp(at.x, meet.x, merge), y: lerp(at.y, meet.y, merge) };
-      });
-      const tag = seg(p, 0.6, 0.65) * (1 - seg(p, 0.7, 0.74));
-      if (tag > 0) {
-        ctx.globalAlpha = tag;
-        CITIES.forEach((city, i) => {
-          const o = orbs[i];
-          const dx = city.side * (L.m ? 16 : 20);
-          ctx.textAlign = city.side < 0 ? 'right' : 'left';
-          ctx.fillStyle = `rgba(${INK},.95)`;
-          ctx.font = `700 ${L.m ? 13 : 15}px ${BODY_FONT}`;
-          ctx.fillText(city.name, o.x + dx, o.y - 4);
-          ctx.fillStyle = `rgba(${INK},.55)`;
-          ctx.font = `500 ${L.m ? 10 : 12}px ${BODY_FONT}`;
-          ctx.fillText(city.coords, o.x + dx, o.y + 13);
-        });
-        ctx.globalAlpha = 1;
-      }
+    const orbs: Pt[] = [d.pos];
+    const tag = seg(p, 0.58, 0.63) * (1 - seg(p, 0.72, 0.76));
+    if (tag > 0) {
+      ctx.globalAlpha = tag;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = `rgba(${INK},.95)`;
+      ctx.font = `700 ${L.m ? 13 : 15}px ${BODY_FONT}`;
+      ctx.fillText('New York', d.pos.x + 20, d.pos.y - 4);
+      ctx.fillStyle = `rgba(${INK},.55)`;
+      ctx.font = `500 ${L.m ? 11 : 12}px ${BODY_FONT}`;
+      ctx.fillText('40.71° N · 74.01° W', d.pos.x + 20, d.pos.y + 14);
+      ctx.globalAlpha = 1;
     }
 
     // ripple on landing
@@ -620,7 +597,7 @@ export function initSplashStory(root: HTMLElement, onQuietChange: (quiet: boolea
 
     if (d.alpha > 0) for (const o of orbs) {
       const pulse = reduce ? 1 : 1 + 0.18 * Math.sin(time / 420);
-      const gl = (L.m ? 30 : 40) * d.r * pulse * (orbs.length > 1 ? 0.8 : 1);
+      const gl = (L.m ? 30 : 40) * d.r * pulse;
       ctx.globalAlpha = d.alpha;
       const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, gl);
       g.addColorStop(0, `rgba(${ORANGE},.75)`);

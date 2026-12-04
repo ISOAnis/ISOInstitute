@@ -26,13 +26,13 @@ const STATES: Array<{ ovr: number; tag: string; rises?: boolean }> = [
   { ovr: 72, tag: 'Every ISO you host raises your Overall', rises: true },
   { ovr: 72, tag: 'Every coach, from day one' },
   { ovr: 84, tag: 'Unlocks at Gold', rises: true },
-  { ovr: 84, tag: 'Gifts go to top coaches' },
+  { ovr: 84, tag: 'Only coaches can rep it' },
   { ovr: 88, tag: 'Grows with your streak', rises: true },
 ];
 
 const RENAT = {
   name: 'Renat Mohamed',
-  meta: 'Structural Design Engineer · Denver, CO',
+  meta: 'Structural Design Engineer · JVA, Inc',
   boxes: [
     ['JVA, Inc', 'Structural'],
     ['Texas Tech', 'Civil eng'],

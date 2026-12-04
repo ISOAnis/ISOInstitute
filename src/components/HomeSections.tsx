@@ -40,7 +40,7 @@ const FLOWS: Record<ViewKey, Flow> = {
       { img: 's3-P2C-Back.webp', alt: 'Back of a coach card with their path', title: 'Flip for their path', body: "Past roles and the topics they're open to." },
       { img: 's3-P3-ISODetail.webp', alt: 'ISO details with seats and an I got next button', title: 'Say "I got next"', body: 'Claim one of 2–4 seats. Players on that path get first call.' },
       { img: 's3-P-Verify.webp', alt: 'One-time 18+ ID check', title: "Verify you're 18+", body: 'A one-time ID check before your first seat.' },
-      { img: 's3-P-Commit.webp', alt: 'Commitment sheet before claiming a seat', title: 'Commit to it', body: "Cancel 12+ hours before if you can't make it. Coaches give their time." },
+      { img: 's3-P-Commit.webp', alt: 'Commitment sheet before claiming a seat', title: 'Commit to it', body: "Cancel at least 24 hours before if you can't make it. Coaches set aside their time for you." },
       { img: 's3-P4-Confirmed.webp', alt: 'Seat confirmed with a check-in code', title: 'Seat confirmed', body: 'The exact spot unlocks 24 hours before, only for confirmed players.' },
       { img: 's3-P5-CheckIn.webp', alt: 'Check-in screen showing a four-digit code', title: 'Show your code', body: 'Give the coach your four digits when you pull up.' },
       { img: 's3-P5G-GuidedQuestions.webp', alt: 'Guided questions during an ISO', title: 'Ask what you came to ask', body: 'Guided questions so everyone at the table gets their answer.' },

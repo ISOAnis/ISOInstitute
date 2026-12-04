@@ -53,13 +53,13 @@ const WALKS: Record<
       { t: 38.5, title: 'Level up', body: 'Every ISO counts toward your next rank.' },
     ],
     shots: [
-      { src: 's3-P1-Map.webp', alt: 'Map with coach pins around Denver', title: 'Find a coach', body: 'The map shows coaches on your path near you.' },
+      { src: 's3-P1-Map.webp', alt: 'Map with coach pins around New York', title: 'Find a coach', body: 'The map shows coaches on your path near you.' },
       { src: 's3-P2-MapSheet.webp', alt: 'Coach preview sheet on the map', title: 'Preview the ISO', body: 'Tap a pin for the time, area and open seats.' },
       { src: 's3-P2C-Front.webp', alt: 'Front of a coach card', title: 'Their coach card', body: 'Role, company and key boxes at a glance.' },
       { src: 's3-P2C-Back.webp', alt: 'Back of a coach card with their path', title: 'Flip for their path', body: "Past roles and the topics they're open to." },
       { src: 's3-P3-ISODetail.webp', alt: 'ISO details with seats and an I got next button', title: 'Say "I got next"', body: 'Claim one of up to 4 seats. Players on that path get first call.' },
       { src: 's3-P-Verify.webp', alt: 'One-time 18+ ID check', title: "Verify you're 18+", body: 'A one-time ID check before your first seat.' },
-      { src: 's3-P-Commit.webp', alt: 'Commitment sheet before claiming a seat', title: 'Commit to it', body: "Cancel 12+ hours before if you can't make it. Coaches give their time." },
+      { src: 's3-P-Commit.webp', alt: 'Commitment sheet before claiming a seat', title: 'Commit to it', body: "Cancel at least 24 hours before if you can't make it. Coaches set aside their time for you." },
       { src: 's3-P4-Confirmed.webp', alt: 'Seat confirmed with a check-in code', title: 'Seat confirmed', body: 'The exact spot unlocks 24 hours before, only for confirmed players.' },
       { src: 's3-P5-CheckIn.webp', alt: 'Check-in screen showing a four-digit code', title: 'Show your code', body: 'Give the coach your four digits when you pull up.' },
       { src: 's3-P5G-GuidedQuestions.webp', alt: 'Guided questions during an ISO', title: 'Ask what you came to ask', body: 'Guided questions so everyone at the table gets their answer.' },
@@ -121,24 +121,26 @@ const SAFETY = [
 const COACH_PERKS = [
   { title: 'Get celebrated', body: 'Podcast and panel invites, ISO events, and a shot at your own feature in The ISO Issue, our quarterly magazine.' },
   { title: 'Build your name', body: 'Your coach card and Overall grow with every ISO, and your followers get a ping when you drop a pin.' },
-  { title: 'A player account', body: "Take last-call seats at other coaches' ISOs to network across fields, meet people further along or explore a pivot. Players always get first call." },
+  { title: 'Paid for every seat', body: "Every player who claims a seat at your table pays a set price, and you keep most of it. ISO keeps a small cut to run the platform. Open more seats, help more people, earn more. And if only one player claims a seat, ISO skips its cut so you keep 100% of what they paid." },
   { title: 'Cohost and get paid', body: 'Top coaches cohost ticketed Invitationals and get paid for it.' },
-  { title: 'Coach-only gear', body: "Exclusive coach apparel players can't get, plus gifts for top coaches." },
-  { title: "Coffee's on us", body: 'Keep showing up for your city and earn coffee vouchers for your favorite spots. Partner-shop perks are on the way.' },
+  { title: 'Coach-only gear', body: "Exclusive coach apparel players can't get." },
+  { title: 'Coffees on us', body: 'Keep showing up for your city and earn coffee vouchers for your favorite spots.' },
 ];
 
-const COACH_PAY = "Coaching on ISO is about the impact you make on your city, and getting celebrated for it.";
+const COACH_PAY = "Coaching on ISO is about the impact you make on your city, and getting celebrated for it. You also get paid: when players claim seats at your table, most of what they pay goes to you, and the more you host, the bigger your share gets.";
 
 type Faq = { q: string; a: string; list?: { title: string; body: string }[] };
 
 const FAQS: Faq[] = [
-  { q: 'Is ISO free?', a: "Right now, yes: early tables are free. ISO is in early testing, so features and pricing may change as we learn what works. Whatever we land on, ISO is built for access." },
+  { q: 'Does ISO cost money?', a: "Not yet. Early tables are free while we test. When paid seats start, every table seat will have the same price. It won't change based on the coach's rank, and it won't change after you book, even if other players cancel or the table doesn't fill. Most of what you pay goes straight to your coach. ISO is in early testing, so details may change as we learn what works, but ISO is built for access, and that won't change." },
+  { q: 'What if I need to cancel?', a: "Cancel at least 24 hours before your ISO so someone else can take your seat. Once paid seats start, cancelling 24+ hours ahead gets you a full refund. Cancel later than that, or don't show up, and your payment goes to the coach, because they set aside their time for you. If someone else claims your seat before the ISO starts, you get your money back anyway. Seats stay open to claim until 3 hours before start." },
   { q: 'Why not just message people on LinkedIn?', a: "Cold messages to strangers mostly go unanswered, and the person who replies usually lives in another city. On ISO, the coach has already raised their hand to meet, they're on your path, and they're down the street. You show up and ask in person." },
-  { q: 'Why coach on ISO?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Every coach also gets a player account with last call: if a seat is still open 6 hours before an ISO, they get a ping and can take it. Players always get first call.' },
+  { q: 'Why coach on ISO?', a: 'Most people who made it remember someone who helped them. ISO makes giving back easy: coaches pick a spot they already go to, on their own schedule, and build a coach card and reputation in their city along the way. Coaches also get paid for every seat they fill.' },
+  { q: "Can coaches join other coaches' tables?", a: "Yes. Coaches can claim a seat at another coach's ISO just like any player, at the same price, to network across fields, learn from someone further along or explore a pivot. The host gets a heads-up that a coach is joining their table. To keep seats open for students, there's one coach per table." },
   { q: 'What do coaches get?', a: COACH_PAY, list: COACH_PERKS },
   { q: "Wait, isn't an ISO one-on-one?", a: "In basketball, yes. On ISO, a coach opens up to 4 seats, so it can be a 1:1 or a small group. Every table runs, even if you're the only one who claims, and it's always at a public spot. When others join, you learn from their questions too. That's how your growth compounds." },
-  { q: 'Is the app out?', a: "Not yet. We're running ISOs by hand in Denver first to get the experience right. Join the waitlist to hear when ISOs open near you." },
-  { q: 'Where is ISO available?', a: 'New York and Denver, starting with the Builder pathway (engineering and tech). Join the waitlist and tell us your city and path so we know where to go next.' },
+  { q: 'Is the app out?', a: "Not yet. We're running ISOs by hand in New York first to get the experience right. Join the waitlist to hear when ISOs open near you." },
+  { q: 'Where is ISO available?', a: 'New York, starting with the Builder pathway (engineering and tech). Join the waitlist and tell us your city and path so we know where to go next.' },
   { q: 'Can I become a coach?', a: "If you're doing big things in your field and want to pay it forward, DM us at @isoapp.co. We're looking for founding coaches." },
 ];
 
@@ -880,14 +882,14 @@ export function IsoLanding() {
         <div className="sp-stage">
           <canvas className="sp-back" aria-hidden="true" />
           <div className="sp-phone">
-            <img src={IMG + 's3-P1-Map.webp'} alt="The ISO app map in Denver, showing coach pins around your location" />
+            <img src={IMG + 's3-P1-Map.webp'} alt="The ISO app map in New York, showing coach pins around your location" />
           </div>
           <div className="sp-card" role="button" tabIndex={-1} aria-label="Flip Renat's coach card to see her path">
             <div className="sp-flip">
               <img
                 className="f"
                 src={IMG + 'card-renat.webp'}
-                alt="Coach card for Renat Mohamed, a Builder and structural design engineer in Denver"
+                alt="Coach card for Renat Mohamed, a Builder and structural design engineer"
               />
               <img
                 className="b"
@@ -950,7 +952,7 @@ export function IsoLanding() {
             </div>
           </div>
           <div className="sp-copy mid" data-sp="3">
-            <p className="sp-eyebrow">Launching in NYC and Denver</p>
+            <p className="sp-eyebrow">Launching in NYC</p>
             <h1>
               Your city&rsquo;s best. ISO puts them <em>on the map.</em>
             </h1>
@@ -976,7 +978,7 @@ export function IsoLanding() {
             You. A talented engineering student without access, competing against those with access and connections. No network to lean on. Your DMs go unanswered. You&rsquo;re in search of guidance you didn&rsquo;t know you needed. Your problem isn&rsquo;t ability, it&rsquo;s proximity.
             Six degrees of separation: seven people, A to G, in a chain of introductions. Where are you on the chain?
             You can pick a spot. ISO skips the chain and goes straight from you to G, or, if you&rsquo;re already
-            close, you might be the missing link someone else needs. The person you need splits in two and lands on New York and Denver on the globe, then the two come back together and land on your location in the ISO app map.
+            close, you might be the missing link someone else needs. The globe spins to New York and zooms in, and the person you need lands on your location in the ISO app map.
           </p>
         </div>
       </header>
@@ -1141,8 +1143,8 @@ export function IsoLanding() {
                 </li>
                 <li>
                   <div>
-                    Active coaches get last call{' '}
-                    <span>on any seat still open 6 hours before an ISO. Players always get first call</span>
+                    Higher ranks keep a bigger share{' '}
+                    <span>of every seat they fill, from Bronze up to Platinum</span>
                   </div>
                 </li>
               </ul>
@@ -1188,7 +1190,7 @@ export function IsoLanding() {
                   </div>
                 </li>
               </ul>
-              <span className="soon">First Invitational: January 2027 in Denver</span>
+              <span className="soon">First Invitational coming soon</span>
             </div>
           </div>
         </section>
@@ -1198,7 +1200,7 @@ export function IsoLanding() {
           <div className="wrap">
             <div className="eyebrow">Starting with Builders</div>
             <h2>Find your path. Meet who&rsquo;s already on it.</h2>
-            <p className="lede">ISO starts with one pathway, engineering and tech, in New York and Denver. More pathways open as each city fills up.</p>
+            <p className="lede">ISO starts with one pathway, engineering and tech, in New York. More pathways open as each city fills up.</p>
             <PathwayFocus />
           </div>
         </section>
