@@ -6,6 +6,7 @@ const WAITLIST_URL = '#join';
 const LOGO_SRC = '/ISO OFFICIAL.png';
 
 const LINKS: { href: string; label: string }[] = [
+  { href: '/claimaseat', label: 'Claim a seat' },
   { href: '/#how', label: 'How it works' },
   { href: '/#first-iso', label: 'The first ISO' },
   { href: '/#pathways', label: 'Pathways' },
@@ -153,7 +154,10 @@ export function IsoNav() {
         <ol>
           {LINKS.map((link, i) => (
             <li key={link.label}>
-              <a href={link.href} onClick={(event) => onInternalLink(event, link.href)}>
+              <a
+                href={link.href}
+                onClick={link.href.startsWith('/#') || link.href === '/' ? (event) => onInternalLink(event, link.href) : undefined}
+              >
                 <span className="jn">{String(i + 1).padStart(2, '0')}</span>
                 <span className="lb">{link.label}</span>
                 <span className="ar">&rarr;</span>
