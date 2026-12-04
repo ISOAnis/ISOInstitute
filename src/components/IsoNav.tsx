@@ -6,10 +6,9 @@ const WAITLIST_URL = '#join';
 const LOGO_SRC = '/ISO OFFICIAL.png';
 
 const LINKS: { href: string; label: string }[] = [
-  { href: '/claimaseat', label: 'Claim a seat' },
   { href: '/#how', label: 'How it works' },
   { href: '/#first-iso', label: 'The first ISO' },
-  { href: '/#pathways', label: 'Pathways' },
+  { href: '/#coach-perks', label: 'For coaches' },
   { href: '/#assist', label: 'The Assist' },
   { href: '/#about', label: 'About' },
   { href: '/#faq', label: 'FAQ' },
@@ -113,6 +112,9 @@ export function IsoNav() {
             <b>ISO</b>
           </a>
           <div className="links">
+            <a className="btn ghost seat" href="/claimaseat">
+              Claim a seat
+            </a>
             <a className="btn" href={WAITLIST_URL}>
               Join the waitlist
             </a>
@@ -178,6 +180,9 @@ export function IsoNav() {
               ))}
             </ul>
           </div>
+          <a className="dcta ghost" href="/claimaseat">
+            Claim a seat
+          </a>
           <a className="dcta" href={WAITLIST_URL}>
             Join the waitlist
           </a>

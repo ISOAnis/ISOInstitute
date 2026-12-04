@@ -1620,3 +1620,16 @@ body:has(.iso-lp) {
   .iso-lp .dg * { animation: none !important; transition: none !important; }
   .iso-lp .dg-cta { opacity: 1; transform: none; }
 }
+
+/* Claim a seat beside Join the waitlist */
+.iso-lp .dcta.ghost {
+  background: transparent;
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  padding: 12.5px;
+}
+@media (max-width: 560px) {
+  .iso-lp .lp-nav .btn.seat {
+    display: none;
+  }
+}
