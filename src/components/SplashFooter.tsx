@@ -35,7 +35,7 @@ function FooterLink({
     return (
       <a
         href={href}
-        {...(href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+        {...(href.startsWith('#') || href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
         className="splash-footer-link"
       >
         {children}
@@ -77,6 +77,9 @@ export function SplashFooter({ onWaitlistClick }: SplashFooterProps) {
                 ) : (
                   <FooterLink href={WAITLIST_URL}>Join Waitlist</FooterLink>
                 )}
+              </li>
+              <li>
+                <FooterLink href="/claimaseat">Claim a seat</FooterLink>
               </li>
             </ul>
           </div>
