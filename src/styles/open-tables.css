@@ -89,3 +89,7 @@
 }
 .iso-lp .how-steps b { display: block; font-size: 17px; }
 .iso-lp .how-steps span { color: var(--muted); font-size: 15px; }
+
+/* How it works now flows straight into the tables, so trim the space between them */
+.iso-lp #how { padding-bottom: clamp(24px, 4vw, 48px); }
+.iso-lp .ot { padding-top: clamp(24px, 4vw, 48px); }
