@@ -1,0 +1,66 @@
+/* Coach card viewer on the home page: same card as /claimaseat (copied from public/claimaseat/index.html) */
+.iso-lp .ocm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(10,8,12,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);--text:#f2eee8;--muted:#a6a3ab;--dim:#8a8790;--builder-text:#c77ddb;color:var(--text)}
+.iso-lp .ocm .flip{color:#f2f2f2;font-family:var(--body);width:min(86vw,340px,calc((100dvh - 140px)*284/356))}
+.iso-lp .ocm-h{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.iso-lp .ocm-x{appearance:none;background:none;border:1.5px solid rgba(199,125,219,.5);color:#e3c4ee;border-radius:99px;padding:10px 22px;font:800 14px/1 var(--body);cursor:pointer;min-height:42px}
+.iso-lp .ot-btns{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.iso-lp .ot-btns .btn{width:100%}
+@media (max-width:420px){.iso-lp .ot-btns{grid-template-columns:minmax(0,1fr)}}
+.iso-lp .ocm .cardwrap{display:grid;justify-items:center;gap:8px}
+.iso-lp .ocm .flip{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:min(100%,300px);aspect-ratio:284/356;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.iso-lp .ocm .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.iso-lp .ocm .flip[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+.iso-lp .ocm .flip.hint .inner{animation:hint 2.4s cubic-bezier(.45,0,.2,1) .7s 1}
+@keyframes hint{0%,100%{transform:rotateY(0)}30%,62%{transform:rotateY(180deg)}}
+.iso-lp .ocm .face{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:23px;padding:2px;background:linear-gradient(135deg,var(--f1),var(--f2) 33%,var(--f3) 66%,var(--f4))}
+.iso-lp .ocm .back{transform:rotateY(180deg)}
+.iso-lp .ocm .tier-bronze{--f1:#e3a878;--f2:#8a5634;--f3:#d09062;--f4:#7a4a2c;--tier:#d09062}
+.iso-lp .ocm .tier-silver{--f1:#f4f6f8;--f2:#878b91;--f3:#e2e5e8;--f4:#9ca1a7;--tier:#e2e5e8}
+.iso-lp .ocm .body{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:linear-gradient(#471d54,#2b1a32 55%,#18181b);text-align:left}
+.iso-lp .ocm .topbar{position:absolute;left:0;right:0;top:0;height:5px;background:var(--builder-text)}
+.iso-lp .ocm .wm{position:absolute;left:-14%;right:-14%;top:20%;text-align:center;font:400 38cqi/1 var(--display);color:rgba(142,36,170,.16);white-space:nowrap}
+.iso-lp .ocm .cut{position:absolute;left:17.6%;top:9.5%;width:63.4%;height:47.8%;object-fit:contain;object-position:50% 100%}
+.iso-lp .ocm .cut.fallback{left:50%;top:13%;width:42%;height:auto;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#5b2a6b,#2b1a32);border:2px solid rgba(199,125,219,.5);font:400 15cqi/1 var(--display);color:var(--text)}
+.iso-lp .ocm .ovr{position:absolute;left:6.3%;top:4.5%;display:grid;gap:1px}
+.iso-lp .ocm .ovr b{font:400 17.6cqi/.88 var(--display);color:#f2f2f2}
+.iso-lp .ocm .ovr span{font-size:3.2cqi;font-weight:800;letter-spacing:.28em;color:var(--tier)}
+.iso-lp .ocm .mark{position:absolute;right:5.6%;top:5%;width:12.7cqi;height:12.7cqi;border-radius:3.5cqi;border:1px solid rgba(199,125,219,.6);background:rgba(142,36,170,.33);display:grid;place-items:center}
+.iso-lp .ocm .tapflip{position:absolute;left:0;right:0;width:max-content;margin:0 auto;top:5.2%;z-index:3;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .2s;display:flex;align-items:center;gap:1.3cqi;padding:1.3cqi 2.8cqi;border-radius:999px;background:rgba(18,10,22,.45);border:1px solid rgba(199,125,219,.4);font-size:2.9cqi;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e9dcef;white-space:nowrap;pointer-events:none}
+/* Safari can paint a front-face label through the back while a card is turned, so hide it then */
+.iso-lp .ocm .flip[aria-pressed="true"] .tapflip,.iso-lp .ocm .flip.hint .tapflip{opacity:0}
+.iso-lp .ocm .tapflip svg{width:3.2cqi;height:3.2cqi}
+.iso-lp .ocm .mark svg{width:7cqi;height:7cqi;color:var(--builder-text)}
+.iso-lp .ocm .info{position:absolute;left:6.3%;right:6.3%;top:49.4%}
+.iso-lp .ocm .cpath{font-size:3.2cqi;font-weight:800;letter-spacing:.3em;color:var(--builder-text)}
+.iso-lp .ocm .name{margin-top:.5cqi;font:400 11.3cqi/1 var(--display);text-transform:uppercase;color:#f2f2f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iso-lp .ocm .sub{margin-top:.6cqi;font-size:3.7cqi;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iso-lp .ocm .rule{height:1px;background:rgba(142,36,170,.33);margin:3.2cqi 0}
+.iso-lp .ocm .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1cqi}
+.iso-lp .ocm .box{height:17.6cqi;border-radius:2.8cqi;border:1px solid rgba(142,36,170,.33);background:rgba(255,255,255,.02);display:grid;place-content:center;justify-items:center;gap:.7cqi;padding:0 1cqi;min-width:0}
+.iso-lp .ocm .box b{font:400 5.6cqi/1 var(--display);text-transform:uppercase;color:#f2f2f2;white-space:nowrap}
+.iso-lp .ocm .box span{font-size:2.4cqi;font-weight:800;letter-spacing:.02em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.iso-lp .ocm .tags{display:flex;gap:1.4cqi;margin-top:2.8cqi;overflow:hidden}
+.iso-lp .ocm .tags span{flex:none;padding:1cqi 2.1cqi;border-radius:1.4cqi;border:1px solid rgba(142,36,170,.33);font-size:2.8cqi;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa0}
+
+.iso-lp .ocm .backbody{padding:6.2cqi 7cqi 5.4cqi;display:flex;flex-direction:column;gap:2.9cqi}
+.iso-lp .ocm .bhead{display:flex;align-items:center;gap:3.6cqi}
+.iso-lp .ocm .bhead>div:nth-child(2){flex:1;min-width:0}
+.iso-lp .ocm .av{width:12.5cqi;height:12.5cqi;border-radius:50%;flex:none;object-fit:cover;border:1.5px solid var(--builder-text);display:grid;place-items:center;background:#3a2045;font:400 5.6cqi/1 var(--display)}
+.iso-lp .ocm .bname{font:400 8.6cqi/1 var(--display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iso-lp .ocm .bname.long{font-size:7.4cqi}
+.iso-lp .ocm .bpath{margin-top:.8cqi;font-size:3.4cqi;font-weight:800;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.iso-lp .ocm .bmark{width:11cqi;height:11cqi;flex:none;border-radius:3cqi;background:rgba(142,36,170,.27);display:grid;place-items:center}
+.iso-lp .ocm .bmark svg{width:6cqi;height:6cqi;color:var(--builder-text)}
+.iso-lp .ocm .sec{font-size:3.5cqi;font-weight:800;letter-spacing:.26em;color:var(--builder-text)}
+.iso-lp .ocm .now b{display:block;font-size:5.4cqi;line-height:1.2;font-weight:800;color:#f2f2f2;margin-top:1.2cqi}
+.iso-lp .ocm .now span{display:block;margin-top:.6cqi;font-size:4.3cqi;color:#b4b4b8}
+.iso-lp .ocm .hr{height:1px;flex:none;background:rgba(142,36,170,.27)}
+.iso-lp .ocm .steps2{list-style:none;margin:1.6cqi 0 0;padding:0;display:grid}
+.iso-lp .ocm .steps2 li{position:relative;display:grid;grid-template-columns:3.2cqi minmax(0,1fr);gap:3.6cqi;align-items:start;padding-bottom:1.9cqi}
+.iso-lp .ocm .steps2 li:last-child{padding-bottom:0}
+.iso-lp .ocm .steps2 i{position:relative;z-index:1;width:3cqi;height:3cqi;margin-top:1.5cqi;border-radius:50%;border:1.5px solid var(--builder-text);background:#221a27}
+.iso-lp .ocm .steps2 li:not(:last-child)::before{content:"";position:absolute;left:1.5cqi;top:4.6cqi;bottom:-1.4cqi;width:1px;background:rgba(142,36,170,.45)}
+.iso-lp .ocm .steps2 b{display:block;font-size:4.6cqi;font-weight:800;color:#f2f2f2;line-height:1.25}
+.iso-lp .ocm .steps2 span{display:block;font-size:3.9cqi;color:var(--dim)}
+.iso-lp .ocm .opento{display:flex;flex-wrap:wrap;gap:1.5cqi;margin-top:1.6cqi}
+.iso-lp .ocm .opento span{padding:1.2cqi 2.8cqi;border-radius:3cqi;border:1px solid rgba(142,36,170,.6);font-size:3.7cqi;font-weight:700;color:var(--builder-text)}
