@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CoachCardViewer, type CardData } from './CoachCardViewer';
 import '../../styles/open-tables.css';
 
@@ -72,6 +72,36 @@ export function OpenTables() {
   const [sel, setSel] = useState(tables[0]?.id ?? '');
   const [viewing, setViewing] = useState<string | null>(null);
   const closeCard = useCallback(() => setViewing(null), []);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 899px)').matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 899px)');
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+
+  // phone: the cards are a swipe row; the card in view picks the pin
+  const onSwipe = () => {
+    const el = listRef.current;
+    if (!phone || !el) return;
+    const cards = Array.from(el.querySelectorAll<HTMLElement>('.ot-card'));
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    cards.forEach((c, i) => {
+      if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)) best = i;
+    });
+    const id = tables[best]?.id;
+    if (id && id !== sel) setSel(id);
+  };
+  const pick = (id: string) => {
+    setSel(id);
+    const el = listRef.current;
+    const i = tables.findIndex((t) => t.id === id);
+    const card = el?.querySelectorAll<HTMLElement>('.ot-card')[i];
+    if (phone && el && card) el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
+  };
 
   // live seat counts, same source as /claimaseat; keeps the defaults if it fails
   useEffect(() => {
@@ -100,6 +130,7 @@ export function OpenTables() {
 
         <div className="ot-grid">
           <div className="ot-map" role="group" aria-label="Map of open tables">
+            <div className="ot-canvas">
             <img src="/claimaseat/nyc-home.webp" alt="" width={800} height={1003} loading="lazy" decoding="async" />
             {tables.map((t) => (
               <button
@@ -109,15 +140,16 @@ export function OpenTables() {
                 style={{ left: `${t.x}%`, top: `${t.y}%` }}
                 aria-pressed={t.id === cur.id}
                 aria-label={`${t.name}, ${t.area}`}
-                onClick={() => setSel(t.id)}
+                onClick={() => pick(t.id)}
               >
                 <img src={t.avatar} alt="" width={44} height={44} loading="lazy" />
                 <span>{t.first}</span>
               </button>
             ))}
+            </div>
           </div>
 
-          <div className="ot-list">
+          <div className="ot-list" ref={listRef} onScroll={onSwipe}>
             {tables.map((t) => {
               const on = t.id === cur.id;
               const full = left(t) === 0;
@@ -131,7 +163,7 @@ export function OpenTables() {
                     </span>
                     <span className={'ot-seats' + (full ? ' full' : '')}>{seatLabel(t)}</span>
                   </button>
-                  {on && (
+                  {(on || phone) && (
                     <div className="ot-body">
                       <div className="ot-facts">
                         <span><em>When</em>{t.when}</span>
@@ -154,8 +186,13 @@ export function OpenTables() {
                 </div>
               );
             })}
-            <a className="ot-all" href="/claimaseat">See coach cards and all tables →</a>
           </div>
+          {phone && tables.length > 1 && (
+            <div className="ot-dots" aria-hidden="true">
+              {tables.map((t) => <i key={t.id} className={t.id === cur.id ? 'on' : ''} />)}
+            </div>
+          )}
+          <a className="ot-all" href="/claimaseat">See coach cards and all tables →</a>
         </div>
         {viewing && <CoachCardViewer card={tables.find((x) => x.id === viewing)!.card} onClose={closeCard} />}
         <p className="ot-note">The exact coffee shop is texted to you 24 hours before. Up to {SEATS} seats per table.</p>
