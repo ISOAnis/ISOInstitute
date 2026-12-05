@@ -38,6 +38,79 @@ body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,s
 .chip{margin-left:auto;padding:6px 12px;border-radius:99px;background:rgba(200,135,58,.18);border:1px solid rgba(224,163,90,.55);color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
 main{flex:1;padding:16px max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-right,0px))}
 .picks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -2px 12px}
+.choose{display:grid;gap:10px}
+.opt{appearance:none;width:100%;text-align:left;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;color:var(--ink)}
+.opt[aria-pressed=true]{border-color:var(--pur2)}
+.opt .av{width:52px;height:52px;font-size:24px;box-shadow:none;border-width:2px}
+.opt b{display:block;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.02em}
+.opt span span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.chg{grid-column:1/-1;justify-self:start;appearance:none;background:none;border:1.5px solid rgba(199,125,219,.5);color:#e3c4ee;border-radius:99px;padding:8px 14px;font:800 13px/1 Manrope,sans-serif;cursor:pointer;min-height:36px}
+.cm .cardwrap{display:grid;justify-items:center;gap:8px}
+.cm .flip{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:min(100%,300px);aspect-ratio:284/356;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.cm .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.cm .flip[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+.cm .flip.hint .inner{animation:hint 2.4s cubic-bezier(.45,0,.2,1) .7s 1}
+@keyframes hint{0%,100%{transform:rotateY(0)}30%,62%{transform:rotateY(180deg)}}
+.cm .face{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:23px;padding:2px;background:linear-gradient(135deg,var(--f1),var(--f2) 33%,var(--f3) 66%,var(--f4))}
+.cm .back{transform:rotateY(180deg)}
+.cm .tier-bronze{--f1:#e3a878;--f2:#8a5634;--f3:#d09062;--f4:#7a4a2c;--tier:#d09062}
+.cm .tier-silver{--f1:#f4f6f8;--f2:#878b91;--f3:#e2e5e8;--f4:#9ca1a7;--tier:#e2e5e8}
+.cm .body{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:linear-gradient(#471d54,#2b1a32 55%,#18181b);text-align:left}
+.cm .topbar{position:absolute;left:0;right:0;top:0;height:5px;background:var(--builder-text)}
+.cm .wm{position:absolute;left:-14%;right:-14%;top:20%;text-align:center;font:400 38cqi/1 var(--display);color:rgba(142,36,170,.16);white-space:nowrap}
+.cm .cut{position:absolute;left:17.6%;top:9.5%;width:63.4%;height:47.8%;object-fit:contain;object-position:50% 100%}
+.cm .cut.fallback{left:50%;top:13%;width:42%;height:auto;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#5b2a6b,#2b1a32);border:2px solid rgba(199,125,219,.5);font:400 15cqi/1 var(--display);color:var(--text)}
+.cm .ovr{position:absolute;left:6.3%;top:4.5%;display:grid;gap:1px}
+.cm .ovr b{font:400 17.6cqi/.88 var(--display);color:#f2f2f2}
+.cm .ovr span{font-size:3.2cqi;font-weight:800;letter-spacing:.28em;color:var(--tier)}
+.cm .mark{position:absolute;right:5.6%;top:5%;width:12.7cqi;height:12.7cqi;border-radius:3.5cqi;border:1px solid rgba(199,125,219,.6);background:rgba(142,36,170,.33);display:grid;place-items:center}
+.cm .tapflip{position:absolute;left:0;right:0;width:max-content;margin:0 auto;top:5.2%;z-index:3;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .2s;display:flex;align-items:center;gap:1.3cqi;padding:1.3cqi 2.8cqi;border-radius:999px;background:rgba(18,10,22,.45);border:1px solid rgba(199,125,219,.4);font-size:2.9cqi;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e9dcef;white-space:nowrap;pointer-events:none}
+/* Safari can paint a front-face label through the back while a card is turned, so hide it then */
+.cm .flip[aria-pressed="true"] .tapflip,.cm .flip.hint .tapflip{opacity:0}
+.cm .tapflip svg{width:3.2cqi;height:3.2cqi}
+.cm .mark svg{width:7cqi;height:7cqi;color:var(--builder-text)}
+.cm .info{position:absolute;left:6.3%;right:6.3%;top:49.4%}
+.cm .path{font-size:3.2cqi;font-weight:800;letter-spacing:.3em;color:var(--builder-text)}
+.cm .name{margin-top:.5cqi;font:400 11.3cqi/1 var(--display);text-transform:uppercase;color:#f2f2f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm .sub{margin-top:.6cqi;font-size:3.7cqi;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm .rule{height:1px;background:rgba(142,36,170,.33);margin:3.2cqi 0}
+.cm .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1cqi}
+.cm .box{height:17.6cqi;border-radius:2.8cqi;border:1px solid rgba(142,36,170,.33);background:rgba(255,255,255,.02);display:grid;place-content:center;justify-items:center;gap:.7cqi;padding:0 1cqi;min-width:0}
+.cm .box b{font:400 5.6cqi/1 var(--display);text-transform:uppercase;color:#f2f2f2;white-space:nowrap}
+.cm .box span{font-size:2.4cqi;font-weight:800;letter-spacing:.02em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.cm .tags{display:flex;gap:1.4cqi;margin-top:2.8cqi;overflow:hidden}
+.cm .tags span{flex:none;padding:1cqi 2.1cqi;border-radius:1.4cqi;border:1px solid rgba(142,36,170,.33);font-size:2.8cqi;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa0}
+
+.cm .backbody{padding:6.2cqi 7cqi 5.4cqi;display:flex;flex-direction:column;gap:2.9cqi}
+.cm .bhead{display:flex;align-items:center;gap:3.6cqi}
+.cm .bhead>div:nth-child(2){flex:1;min-width:0}
+.cm .av{width:12.5cqi;height:12.5cqi;border-radius:50%;flex:none;object-fit:cover;border:1.5px solid var(--builder-text);display:grid;place-items:center;background:#3a2045;font:400 5.6cqi/1 var(--display)}
+.cm .bname{font:400 8.6cqi/1 var(--display);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm .bname.long{font-size:7.4cqi}
+.cm .bpath{margin-top:.8cqi;font-size:3.4cqi;font-weight:800;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.cm .bmark{width:11cqi;height:11cqi;flex:none;border-radius:3cqi;background:rgba(142,36,170,.27);display:grid;place-items:center}
+.cm .bmark svg{width:6cqi;height:6cqi;color:var(--builder-text)}
+.cm .sec{font-size:3.5cqi;font-weight:800;letter-spacing:.26em;color:var(--builder-text)}
+.cm .now b{display:block;font-size:5.4cqi;line-height:1.2;font-weight:800;color:#f2f2f2;margin-top:1.2cqi}
+.cm .now span{display:block;margin-top:.6cqi;font-size:4.3cqi;color:#b4b4b8}
+.cm .hr{height:1px;flex:none;background:rgba(142,36,170,.27)}
+.cm .steps2{list-style:none;margin:1.6cqi 0 0;padding:0;display:grid}
+.cm .steps2 li{position:relative;display:grid;grid-template-columns:3.2cqi minmax(0,1fr);gap:3.6cqi;align-items:start;padding-bottom:1.9cqi}
+.cm .steps2 li:last-child{padding-bottom:0}
+.cm .steps2 i{position:relative;z-index:1;width:3cqi;height:3cqi;margin-top:1.5cqi;border-radius:50%;border:1.5px solid var(--builder-text);background:#221a27}
+.cm .steps2 li:not(:last-child)::before{content:"";position:absolute;left:1.5cqi;top:4.6cqi;bottom:-1.4cqi;width:1px;background:rgba(142,36,170,.45)}
+.cm .steps2 b{display:block;font-size:4.6cqi;font-weight:800;color:#f2f2f2;line-height:1.25}
+.cm .steps2 span{display:block;font-size:3.9cqi;color:var(--dim)}
+.cm .opento{display:flex;flex-wrap:wrap;gap:1.5cqi;margin-top:1.6cqi}
+.cm .opento span{padding:1.2cqi 2.8cqi;border-radius:3cqi;border:1px solid rgba(142,36,170,.6);font-size:3.7cqi;font-weight:700;color:var(--builder-text)}
+/* coach card viewer, same card as /claimaseat */
+.cm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;align-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(10,8,12,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);--text:#f2eee8;--muted:#a6a3ab;--dim:#8a8790;--builder-text:#c77ddb;--display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;color:var(--text);font-family:Manrope,system-ui,sans-serif}
+.cm .flip{width:min(86vw,340px,calc((100dvh - 140px)*284/356))}
+.cm .cmx{appearance:none;background:none;border:1.5px solid rgba(199,125,219,.5);color:#e3c4ee;border-radius:99px;padding:10px 22px;font:800 14px/1 Manrope,sans-serif;cursor:pointer;min-height:42px}
+.cm .cmh{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.cbtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.cbtns .chg{grid-column:auto}
+
 .pick{scroll-snap-align:start;flex:0 0 auto;appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 14px;font:700 13px/1 Manrope,sans-serif;cursor:pointer;min-height:40px;white-space:nowrap}
 .pick[aria-pressed=true]{border-color:var(--pur2);color:#fff;background:rgba(142,36,170,.3)}
 .coach{background:linear-gradient(160deg,#3c1a4a,#1e1322 70%);border:1.5px solid #6a3a7c;border-radius:24px;padding:18px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
@@ -103,8 +176,13 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
   </header>
 
   <main>
-    <div class="lbl" style="margin:0 2px 8px">Your table</div>
-    <div class="picks" id="picks"></div>
+    <div class="cm" id="cm" role="dialog" aria-modal="true" aria-label="Coach card" hidden></div>
+    <section id="chooser" hidden>
+      <h2 style="margin-top:4px">Who’s your coach?</h2>
+      <p class="hint">Pick the ISO you’re going to. You can change it later.</p>
+      <div id="picks" class="choose"></div>
+    </section>
+    <div id="mainArea">
     <div class="coach" id="coach"></div>
 
     <section class="view" id="v-prep">
@@ -139,6 +217,7 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
       <button class="btn" id="copy" type="button" style="width:100%">Copy all my notes</button>
     </section>
 
+    </div>
     <p class="saved" id="saved" style="text-align:center;margin-top:16px">Saves on this device as you type</p>
     <p class="note">Your notes stay on this phone and never get sent anywhere. Copy them to your notes app after.</p>
   </main>
@@ -160,8 +239,8 @@ const C=[
  {k:'mohamed',n:'Mohamed Wagiealla',r:'Manufacturing Engineer · Blue Origin',w:'Sun Dec 20 · 1 PM · Downtown Brooklyn',t:['Manufacturing','Hardware','Apple alum','Brooklyn native']}
 ];
 const SUG={'Their path':['What did you wish you knew when you were in my year?','What was the turning point that got you where you are?','What would you do differently if you started over?'],'Getting in':['How did you land your first internship?','What makes a résumé stand out for your team?','What projects should I build to stand out for a role like yours?','How do I ask someone for a referral without it being awkward?'],'The real job':['What does a normal week at your job actually look like?','What skills do you use every day that school doesn’t teach?','What’s the hardest part of your job right now?'],'Real talk':['How do you deal with feeling behind or like an imposter?','What’s something about this field nobody tells you?','Who helped you most along the way, and how did you meet them?']};
-const K='iso-player-v1';let all={cur:'ahmed',t:{}};
-try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.t)all=s}catch(e){}
+const K='iso-player-v1';let all={cur:'ahmed',t:{},chosen:false};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.t){all=s;if(all.chosen===undefined)all.chosen=Object.keys(s.t).length>0}}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=()=>{const k=all.cur;if(!all.t[k])all.t[k]={seek:'',qs:[],other:'',take:'',step:'',follow:''};return all.t[k]};
@@ -169,11 +248,101 @@ let tm;const save=()=>{try{localStorage.setItem(K,JSON.stringify(all));$('saved'
 const soon=()=>{clearTimeout(tm);tm=setTimeout(save,250)};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+var CARDS=[
+  {id:"anis",name:"Anis Benyoucef",short:"Anis B.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Hardware Developer · IBM",photo:"/claimaseat/anis.webp",avatar:"/claimaseat/anis-avatar.jpg",
+   boxes:[["IBM","Hardware"],["Apple","Prev intern"],["ISO","Founder"]],
+   tags:["First-gen","NSBE","Stanford research"],
+   now:["Hardware Developer","IBM · New York"],
+   prev:[["Product Design Engineer intern","Apple"],["Test Engineer intern","Zoox"],["Undergraduate Research Fellow","Stanford"]],
+   open:["Breaking into hardware","Internships","Resume review"],
+   when:"Sat, Dec 5 · 11:00 AM",where:"Downtown Brooklyn",near:"near NYU Tandon",
+   form:"https://tally.so/r/RWPpXd",full:false},
+  {id:"ahmed",name:"Ahmed Ahmed",short:"Ahmed A.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Product Manager · Datadog",photo:"/claimaseat/ahmed.webp",photoTop:"5.5%",avatar:"/claimaseat/ahmed-avatar.jpg",initials:"AA",
+   boxes:[["Datadog","Product mgr"],["Waterloo","CS alum"],["7x intern","Microsoft, Amazon"]],
+   tags:["NSBE","Software","Product"],
+   now:["Associate Product Manager","Datadog · New York"],
+   prev:[["Software Engineer intern","Amazon"],["Product Manager intern","Microsoft"],["Product Manager intern","Datadog"]],
+   open:["Software","Product","Everything in between"],
+   when:"Thu, Dec 10 · 7:00 PM",where:"SoHo",near:"Manhattan",
+   form:"https://tally.so/r/4ar5Wk",full:false},
+  {id:"dominic",name:"Dominic Parker",short:"Dominic P.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Software Engineer · Meta",photo:"/claimaseat/dominic.webp",avatar:"/claimaseat/dominic-avatar.jpg",initials:"DP",
+   boxes:[["Meta","SWE"],["John Deere","Prev SWE"],["NSBE","Region 6 chair"]],
+   tags:["NSBE","MLT","ColorStack"],
+   now:["Software Engineer","Meta · New York"],
+   prev:[["Software Engineer intern","Meta"],["Software Engineer","John Deere"],["Region 6 Collegiate Chair","NSBE"]],
+   open:["Big tech internships","Software engineering","Resume review"],
+   when:"Sat, Dec 19 · 11:00 AM",where:"Lower Manhattan",near:"near Washington Sq",
+   form:"https://tally.so/r/rDA5aR",full:false},
+  {id:"mohamed",name:"Mohamed Wagiealla",short:"Mohamed W.",ovr:60,tier:"bronze",path:"Builder",
+   sub:"Manufacturing Engineer · Blue Origin",photo:"/claimaseat/mohamed.webp",avatar:"/claimaseat/mohamed-avatar.jpg",initials:"MW",
+   boxes:[["Blue Origin","Mfg engineer"],["Apple","2x MDE"],["NYU","MS MechE"]],
+   tags:["Manufacturing","Hardware","Mech E"],
+   now:["Manufacturing Engineer","Blue Origin"],
+   prev:[["Manufacturing Design Engineer, 2x","Apple · Brittles team"],["Durability intern","Pratt & Whitney"],["MS Mechanical Engineering","NYU"]],
+   open:["Manufacturing","Hardware","Internships"],
+   when:"Sun, Dec 20 · 1:00 PM",where:"Downtown Brooklyn",near:"near NYU Tandon",
+   form:"https://tally.so/r/Z968oe",full:false}
+];
+
+var PATH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+function cel(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+function nameSize(n){return n.length>15?' long':''}
+function front(t){
+  var f=cel('div','face front tier-'+t.tier),b=cel('div','body');f.appendChild(b);
+  b.appendChild(cel('div','topbar'));b.appendChild(cel('div','wm',t.path.toUpperCase()));
+  if(t.photo){var i=cel('img','cut');i.src=t.photo;i.alt='';if(t.photoTop)i.style.top=t.photoTop;b.appendChild(i)}
+  else{b.appendChild(cel('div','cut fallback',t.initials))}
+  var o=cel('div','ovr');o.appendChild(cel('b',null,String(t.ovr)));o.appendChild(cel('span',null,t.tier.toUpperCase()));b.appendChild(o);
+  var m=cel('div','mark');m.innerHTML=PATH_ICON;b.appendChild(m);
+  var tf=cel('div','tapflip');tf.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16m0 5v-5h5"/></svg>Tap to flip';b.appendChild(tf);
+  var info=cel('div','info');
+  info.appendChild(cel('div','path',t.path.toUpperCase()));
+  info.appendChild(cel('div','name',t.name));
+  info.appendChild(cel('div','sub',t.sub));
+  info.appendChild(cel('div','rule'));
+  var bx=cel('div','boxes');t.boxes.forEach(function(x){var d=cel('div','box');d.appendChild(cel('b',null,x[0]));d.appendChild(cel('span',null,x[1]));bx.appendChild(d)});info.appendChild(bx);
+  var tg=cel('div','tags');t.tags.forEach(function(x){tg.appendChild(cel('span',null,x))});info.appendChild(tg);
+  b.appendChild(info);return f;
+}
+function back(t){
+  var f=cel('div','face back tier-'+t.tier),b=cel('div','body backbody');f.appendChild(b);
+  b.appendChild(cel('div','topbar'));
+  var h=cel('div','bhead');
+  if(t.avatar){var a=cel('img','av');a.src=t.avatar;a.alt='';h.appendChild(a)}else{h.appendChild(cel('div','av',t.initials))}
+  var nm=cel('div');nm.appendChild(cel('div','bname'+nameSize(t.name),t.name));nm.appendChild(cel('div','bpath',t.path+' · New York'));h.appendChild(nm);var bm=cel('div','bmark');bm.innerHTML=PATH_ICON;h.appendChild(bm);b.appendChild(h);
+  var now=cel('div','now');now.appendChild(cel('div','sec','NOW'));now.appendChild(cel('b',null,t.now[0]));now.appendChild(cel('span',null,t.now[1]));b.appendChild(now);
+  b.appendChild(cel('div','hr'));
+  var pv=cel('div');pv.appendChild(cel('div','sec','PREVIOUSLY'));var ul=cel('ul','steps2');
+  t.prev.forEach(function(p){var li=cel('li');li.appendChild(cel('i'));var d=cel('div');d.appendChild(cel('b',null,p[0]));d.appendChild(cel('span',null,p[1]));li.appendChild(d);ul.appendChild(li)});pv.appendChild(ul);b.appendChild(pv);
+  var op=cel('div');op.appendChild(cel('div','sec','OPEN TO'));var ow=cel('div','opento');t.open.forEach(function(x){ow.appendChild(cel('span',null,x))});op.appendChild(ow);b.appendChild(op);
+  return f;
+}
+
+function openCard(){
+  const t=CARDS.find(x=>x.id===all.cur);if(!t)return;
+  const m=$('cm');m.innerHTML='';
+  const f=cel('button','flip');f.type='button';f.setAttribute('aria-pressed','false');f.setAttribute('aria-label',t.name+' coach card. Tap to flip.');
+  const inner=cel('div','inner');inner.appendChild(front(t));inner.appendChild(back(t));f.appendChild(inner);
+  f.onclick=()=>f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')==='true'?'false':'true');
+  const x=cel('button','cmx','Close');x.type='button';x.onclick=closeCard;
+  m.appendChild(cel('div','cmh','Tap the card to flip'));m.appendChild(f);m.appendChild(x);
+  m.onclick=e=>{if(e.target===m)closeCard()};m.hidden=false;document.body.style.overflow='hidden';x.focus({preventScroll:true});
+}
+function closeCard(){$('cm').hidden=true;document.body.style.overflow='';const v=$('vcard');if(v)v.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cm').hidden)closeCard()});
+let picking=false;
 function coach(){
   const c=C.find(x=>x.k===all.cur);
-  $('picks').innerHTML=C.map(x=>`<button class="pick" type="button" data-k="${x.k}" aria-pressed="${x.k===all.cur}">${esc(x.n.split(' ')[0])} · ${esc(x.r.split('· ')[1])}</button>`).join('');
-  $('coach').innerHTML=`<div class="av" aria-hidden="true">${esc(c.n.split(' ').map(w=>w[0]).join(''))}</div><div><div class="lbl">AT THE TABLE WITH</div><div class="cn">${esc(c.n)}</div><div class="cr">${esc(c.r)}</div></div><div class="cw"><span class="tag">${esc(c.w)}</span>${c.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
-  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{all.cur=b.dataset.k;save();render()});
+  const p=picking||!all.chosen;$('chooser').hidden=!p;$('mainArea').hidden=p;document.querySelector('.tabs').hidden=p;
+  $('picks').innerHTML=C.map(x=>`<button class="opt" type="button" data-k="${x.k}" aria-pressed="${all.chosen&&x.k===all.cur}"><span class="av" aria-hidden="true">${esc(x.n.split(' ').map(w=>w[0]).join(''))}</span><span><b>${esc(x.n)}</b><span>${esc(x.r)}</span><span>${esc(x.w)}</span></span></button>`).join('');
+  $('coach').innerHTML=`<div class="av" aria-hidden="true">${esc(c.n.split(' ').map(w=>w[0]).join(''))}</div><div><div class="lbl">AT THE TABLE WITH</div><div class="cn">${esc(c.n)}</div><div class="cr">${esc(c.r)}</div></div><div class="cw"><span class="tag">${esc(c.w)}</span>${c.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="cbtns"><button class="chg" type="button" id="vcard">View coach card</button><button class="chg" type="button" id="chg">Change coach</button></div>`;
+  $('vcard').onclick=openCard;
+  $('chg').onclick=()=>{picking=true;render();scrollTo(0,0)};
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{all.cur=b.dataset.k;all.chosen=true;picking=false;save();render();scrollTo(0,0)});
 }
 function qs(){
   const d=D();
