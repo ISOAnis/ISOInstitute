@@ -1,11 +1,11 @@
 {
- "name": "ISO Guided Questions",
+ "name": "ISO Game Plan",
  "short_name": "ISO",
  "start_url": "/gameplan/",
  "scope": "/gameplan/",
  "display": "standalone",
- "background_color": "#161618",
- "theme_color": "#161618",
+ "background_color": "#141416",
+ "theme_color": "#141416",
  "icons": [
   {
    "src": "/app/apple-touch-icon.png",

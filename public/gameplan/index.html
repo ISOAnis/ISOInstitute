@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Guided Questions · ISO</title>
-<meta name="description" content="Prep your questions and take notes at your ISO.">
-<meta name="theme-color" content="#161618">
+<title>Game Plan · ISO</title>
+<meta name="description" content="Prep your questions, take notes at the table, and lock in your takeaways.">
+<meta name="theme-color" content="#141416">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,158 +19,190 @@
 @font-face{font-family:Manrope;font-weight:600;src:url(/claimaseat/fonts/manrope-latin-600-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Manrope;font-weight:700;src:url(/claimaseat/fonts/manrope-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Manrope;font-weight:800;src:url(/claimaseat/fonts/manrope-latin-800-normal.woff2) format('woff2');font-display:swap}
-:root{--bg:#161618;--card:#202024;--card2:#26262b;--line:#303036;--ink:#f2eee8;--mut:#a6a3ab;--dim:#7d7a83;--gold:#c8873a;--gold2:#e0a35a;--goldbg:#2b2419;--goldln:#5a4526;--pur:#9a2fb8;--pur2:#c77ddb;--purln:#6c3a80;--grn:#5cc98a}
-*{box-sizing:border-box;margin:0;min-width:0}
-html,body{background:var(--bg)}
-body{color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit}
-.app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(20px,env(safe-area-inset-left,0px))}
-.top{display:flex;align-items:center;gap:12px}
-.back{appearance:none;background:none;border:0;width:32px;height:40px;display:grid;place-items:center;cursor:pointer;margin-left:-8px}
-.back svg{width:22px;height:22px}
-.who{appearance:none;background:none;border:0;text-align:left;cursor:pointer;padding:0;flex:1}
-.live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--grn)}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(92,201,138,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(92,201,138,0)}100%{box-shadow:0 0 0 0 rgba(92,201,138,0)}}
-.wn{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.wn svg{width:14px;height:14px;color:var(--dim)}
-.pill{appearance:none;background:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
-h1{font:400 44px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.01em;margin-top:14px}
-.sub{color:var(--mut);font-size:16px;margin-top:6px}
-.topics{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -20px 0;padding:0 20px 2px;scrollbar-width:none}
-.topics::-webkit-scrollbar{display:none}
-.tp{appearance:none;flex:0 0 auto;scroll-snap-align:start;border:1.5px solid var(--purln);background:none;color:var(--pur2);border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
-.tp[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
-.ice{margin-top:18px;background:var(--goldbg);border:1.5px solid var(--goldln);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:22px 1fr;gap:12px}
-.ice svg{width:20px;height:20px;color:var(--gold2);margin-top:1px}
-.eb{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold2)}
-.ice b{display:block;font-size:19px;line-height:1.3;margin-top:4px}
-.qs{display:grid;gap:10px;margin-top:12px}
-.q{appearance:none;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;cursor:pointer}
-.q .n{font:400 28px/1 'Bebas Neue',sans-serif;color:var(--dim)}
-.q .t{font-size:17px;font-weight:700;line-height:1.3}
-.q .s{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut);white-space:nowrap}
-.q .o{width:22px;height:22px;border-radius:50%;border:1.5px solid #4a4a52}
-.q .ck{width:22px;height:22px;border-radius:50%;background:#e8e4ec;display:grid;place-items:center}
-.q .ck svg{width:13px;height:13px;color:#161618}
-.q.asked .t{color:var(--dim)}
-.q.next{border-color:var(--pur);box-shadow:inset 0 0 0 .5px var(--pur)}
-.q.next .s{color:var(--pur2)}
-.q.mine .t::after{content:" · yours";color:var(--dim);font-weight:600;font-size:13px}
-.addq{appearance:none;width:100%;background:none;border:1.5px dashed var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center;color:var(--mut);font-weight:700;font-size:17px;cursor:pointer;margin-top:10px}
-.addq svg{width:18px;height:18px}
-.addf{display:none;margin-top:10px;gap:8px;grid-template-columns:1fr auto}
-.addf.on{display:grid}
-.addf input{background:var(--card);border:1.5px solid var(--pur);border-radius:16px;padding:14px 16px;color:var(--ink);font:600 16px Manrope,sans-serif}
-.addf input:focus{outline:none}
-.btn{appearance:none;border:0;border-radius:16px;background:var(--gold);color:#161618;font-weight:800;font-size:16px;padding:14px 18px;cursor:pointer}
-.notes{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
-.nh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.nh .eb{color:var(--mut);display:flex;gap:8px;align-items:center}
-.nh .eb svg{width:16px;height:16px}
-.lock{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
-.lock svg{width:13px;height:13px}
-textarea{width:100%;min-height:150px;resize:none;background:none;border:0;color:var(--ink);font:500 17px/1.5 Manrope,sans-serif;margin-top:10px;padding:0}
-textarea:focus{outline:none}
-textarea::placeholder{color:#5f5c64}
+[hidden]{display:none!important}
+/* VOICE everyday: the ISO app, a player's prep sheet before and during a coffee chat
+   IDEA a player's scouting report: who you're facing, your plays, your notes from the game
+   PICTURE the coach's table card at the top, with your questions filling under it
+   COLOUR app night #141416, ink #f2eee8, gold #c8873a, purple #8e24aa/#c77ddb, green #5cc98a
+   TYPE Bebas Neue display + Manrope text
+   LAYOUT one phone-width column centred; app bar top, tab bar bottom; same on laptop */
+:root{color-scheme:dark;--bg:#0e0e10;--app:#141416;--card:#1c1c20;--card2:#232328;--line:#2e2e34;--ink:#f2eee8;--mut:#a6a3ab;--dim:#76737b;--gold:#c8873a;--gold2:#e0a35a;--pur:#8e24aa;--pur2:#c77ddb;--grn:#5cc98a;--red:#e0464b}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100%;background:var(--app);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,20,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+.bar img{width:34px;height:26px;object-fit:contain}
+.bar h1{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
+.bar .sub{font-size:12px;color:var(--mut);font-weight:700}
+.chip{margin-left:auto;padding:6px 12px;border-radius:99px;background:rgba(200,135,58,.18);border:1px solid rgba(224,163,90,.55);color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+main{flex:1;padding:16px max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-right,0px))}
+.picks{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -2px 12px}
+.pick{scroll-snap-align:start;flex:0 0 auto;appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 14px;font:700 13px/1 Manrope,sans-serif;cursor:pointer;min-height:40px;white-space:nowrap}
+.pick[aria-pressed=true]{border-color:var(--pur2);color:#fff;background:rgba(142,36,170,.3)}
+.coach{background:linear-gradient(160deg,#3c1a4a,#1e1322 70%);border:1.5px solid #6a3a7c;border-radius:24px;padding:18px;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.av{width:72px;height:72px;border-radius:50%;border:3px solid var(--pur2);display:grid;place-items:center;background:#2a1533;font:400 34px/1 'Bebas Neue',sans-serif;color:#f2eee8;box-shadow:0 0 0 5px rgba(142,36,170,.25)}
+.lbl{font-size:12px;font-weight:800;color:var(--pur2);letter-spacing:.06em}
+.cn{font:400 34px/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em}
+.cr{font-size:14px;color:#d9cfe0;font-weight:600}
+.cw{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:5px 10px;border-radius:99px;background:#2a1533;border:1px solid #5e2a70;font-size:12px;font-weight:700;color:#e6dcea;white-space:nowrap}
+h2{font:400 30px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:22px 2px 6px}
+.hint{font-size:14px;color:var(--mut);margin:0 2px 10px}
+.view[hidden]{display:none}
+textarea,input[type=text]{width:100%;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:500 16px/1.5 Manrope,sans-serif}
+textarea{resize:vertical;min-height:88px}
+textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+.add{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn{appearance:none;border:0;cursor:pointer;font:800 15px/1 Manrope,sans-serif;padding:13px 16px;border-radius:14px;background:var(--gold);color:#141416;min-height:46px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:active{transform:scale(.97)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.foot{text-align:center;font-size:13px;color:var(--dim);margin-top:16px}
-.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
-.sheet[hidden]{display:none}
-.sh{width:100%;max-width:460px;background:#1c1c20;border-radius:26px 26px 0 0;border:1px solid var(--line);padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 22px);max-height:88vh;overflow-y:auto}
-.grab{width:44px;height:5px;border-radius:9px;background:#3a3a42;margin:0 auto 14px}
-.sh h2{font:400 34px/1 'Bebas Neue',sans-serif}
-.sh .sub{margin-bottom:14px}
-.opt{appearance:none;width:100%;text-align:left;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
-.opt[aria-pressed=true]{border-color:var(--pur)}
-.av{width:44px;height:44px;border-radius:50%;background:#2a1533;border:2px solid var(--pur2);display:grid;place-items:center;font:400 20px/1 'Bebas Neue',sans-serif}
-.opt b{display:block;font-size:16px}.opt span{font-size:13px;color:var(--mut)}
-.field{display:grid;gap:6px;margin-bottom:12px}
-.field label{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
-.field textarea{min-height:76px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;font-size:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.btn.gh{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.qs{display:grid;gap:8px;margin-top:10px;counter-reset:q}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.q .n{counter-increment:q;font:400 22px/1.5 'Bebas Neue',sans-serif;color:var(--gold2);width:20px}
+.q .n::before{content:counter(q)}
+.q textarea{min-height:0;border:0;background:none;padding:4px 0;resize:none;overflow:hidden;font-weight:600}
+.x{appearance:none;border:0;background:none;color:var(--dim);font-size:22px;line-height:1;width:36px;height:36px;border-radius:10px;cursor:pointer}
+.x:hover{color:var(--red);background:var(--card2)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mut);font-size:14px}
+.cat{font-size:12px;font-weight:800;color:var(--pur2);letter-spacing:.06em;margin:16px 2px 6px}
+.sugg{display:grid;gap:6px}
+.sg{appearance:none;width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 14px;color:#e8e4ec;font:600 15px/1.4 Manrope,sans-serif;cursor:pointer}
+.sg span:last-child{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(200,135,58,.18);color:var(--gold2);font-size:20px;font-weight:800}
+.sg.in{opacity:.5;cursor:default}.sg.in span:last-child{background:rgba(92,201,138,.18);color:var(--grn);font-size:15px}
+.live{display:grid;gap:10px}
+.lq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.lq.asked{border-color:rgba(92,201,138,.5)}
+.lq label{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer}
+.lq textarea{min-height:72px;background:var(--card2)}
+input[type=checkbox]{appearance:none;flex:0 0 24px;width:24px;height:24px;border-radius:8px;border:2px solid #4a4a52;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+input[type=checkbox]:checked{background:var(--grn);border-color:var(--grn)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #0f2417;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.prog{display:flex;align-items:center;gap:10px;margin:0 2px 12px;font-size:14px;color:var(--mut);font-weight:700}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--card2);overflow:hidden}
+.prog b{display:block;height:100%;background:var(--grn);width:0;transition:width .3s}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.saved{font-size:12px;color:var(--dim);margin:2px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;background:#2a2a30;border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:14px;align-items:center;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.toast button{appearance:none;border:0;background:none;color:var(--gold2);font:800 14px/1 Manrope,sans-serif;padding:8px;cursor:pointer}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(20,20,22,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+.tab{appearance:none;background:none;border:0;color:var(--dim);font:700 11px/1.2 Manrope,sans-serif;display:grid;justify-items:center;gap:4px;padding:6px 0;cursor:pointer;min-height:44px}
+.tab svg{width:22px;height:22px}
+.tab[aria-selected=true]{color:var(--gold)}
+.note{font-size:13px;color:var(--dim);margin-top:18px;text-align:center}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top">
-    <button class="back" type="button" id="pickBtn2" aria-label="Choose your table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="who" type="button" id="pickBtn" aria-label="Choose your table">
-      <span class="live"><i></i>LIVE</span>
-      <span class="wn"><span id="wn">Ahmed · Thu 7 PM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span>
-    </button>
-    <button class="pill" type="button" id="doneBtn">Complete ISO</button>
-  </div>
+  <header class="bar">
+    <img src="data:image/webp;base64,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" alt="ISO">
+    <div><h1>Game Plan</h1><div class="sub">Prep your questions. Take your notes.</div></div>
+    <span class="chip">PLAYER</span>
+  </header>
 
-  <h1>Guided Questions</h1>
-  <p class="sub" id="sub">Topics Ahmed is open to. Ask the next one.</p>
+  <main>
+    <div class="lbl" style="margin:0 2px 8px">Your table</div>
+    <div class="picks" id="picks"></div>
+    <div class="coach" id="coach"></div>
 
-  <div class="topics" id="topics" role="group" aria-label="Topics"></div>
+    <section class="view" id="v-prep">
+      <h2>What are you in search of?</h2>
+      <p class="hint">One line. You’ll say this in intros.</p>
+      <input type="text" id="seek" placeholder="A hardware internship for next summer" autocomplete="off">
 
-  <div class="ice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><div><div class="eb">ICEBREAKER · EVERYONE ANSWERS</div><b>What’s one thing you’re building or stuck on right now?</b></div></div>
+      <h2>My questions</h2>
+      <p class="hint">Write your own or tap a suggestion below. Put the one you came for at the top.</p>
+      <form class="add" id="addF"><input type="text" id="addQ" placeholder="Type a question…" autocomplete="off"><button class="btn" type="submit">Add</button></form>
+      <div class="qs" id="qs"></div>
 
-  <div class="qs" id="qs"></div>
-  <button class="addq" type="button" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add your own question</button>
-  <form class="addf" id="addF"><input id="addQ" type="text" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button class="btn" type="submit">Add</button></form>
+      <h2>Need ideas?</h2>
+      <div id="sugg"></div>
+    </section>
 
-  <div class="notes">
-    <div class="nh"><span class="eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>MY NOTES</span><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only you · saved on this phone</span></div>
-    <textarea id="notes" aria-label="My notes" placeholder="Write what you want to remember…"></textarea>
-  </div>
-  <p class="foot" id="saved">Tap a question to mark it asked.</p>
+    <section class="view" id="v-live" hidden>
+      <h2>At the table</h2>
+      <div class="prog"><span id="pc">0 of 0 asked</span><i><b id="pb"></b></i></div>
+      <div class="live" id="live"></div>
+      <h2>Other notes</h2>
+      <p class="hint">Names, links, books, anything worth keeping.</p>
+      <textarea id="other" style="min-height:140px" placeholder="Look up the co-op program. Coach said to follow up next week."></textarea>
+    </section>
+
+    <section class="view" id="v-wrap" hidden>
+      <h2>Last call</h2>
+      <p class="hint"><b style="color:var(--ink)">Before you go.</b> Write it down while it’s fresh, before you leave the coffee shop.</p>
+      <div class="field"><label class="lbl" for="take">My biggest takeaway</label><textarea id="take" placeholder="Projects beat GPA for hardware roles."></textarea></div>
+      <div class="field"><label class="lbl" for="step">One thing I’ll do this week</label><textarea id="step" placeholder="Post my robotics project on LinkedIn."></textarea></div>
+      <div class="field"><label class="lbl" for="follow">Who I’m following up with, and about what</label><textarea id="follow" placeholder="Send a thank-you message and my résumé."></textarea></div>
+      <button class="btn" id="copy" type="button" style="width:100%">Copy all my notes</button>
+    </section>
+
+    <p class="saved" id="saved" style="text-align:center;margin-top:16px">Saves on this device as you type</p>
+    <p class="note">Your notes stay on this phone and never get sent anywhere. Copy them to your notes app after.</p>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-v="prep" aria-selected="true" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/></svg>Prep</button>
+    <button class="tab" role="tab" data-v="live" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>At the table</button>
+    <button class="tab" role="tab" data-v="wrap" aria-selected="false" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg>Last call</button>
+  </nav>
+  <div class="toast" id="toast" hidden><span id="tmsg"></span><button type="button" id="undo">Undo</button></div>
 </div>
-
-<div class="sheet" id="pick" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="pkT"><div class="grab"></div><h2 id="pkT">Your table</h2><p class="sub">Pick the ISO you’re at.</p><div id="opts"></div></div></div>
-<div class="sheet" id="done" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="dnT"><div class="grab"></div><h2 id="dnT">Before you go</h2><p class="sub">Write it down while it’s fresh.</p>
-  <div class="field"><label for="take">MY BIGGEST TAKEAWAY</label><textarea id="take"></textarea></div>
-  <div class="field"><label for="step">ONE THING I’LL DO THIS WEEK</label><textarea id="step"></textarea></div>
-  <div class="row"><button class="btn gh" type="button" id="close">Keep going</button><button class="btn" type="button" id="copy">Copy my notes</button></div>
-</div></div>
 
 <script>
 {
 const C=[
- {k:'anis',n:'Anis',full:'Anis Benyoucef',r:'Hardware Developer · IBM',w:'Sat 11 AM',T:{'Breaking into engineering':['How did you land your first engineering role?','What did your first year really look like?','Which classes or projects actually mattered?','What would you do differently at 20?'],'Hardware':['What does a hardware developer do day to day?','How did you go from MechE to hardware?','What tools should I learn before graduating?','What made your Apple internship application stand out?'],'Resume review':['What’s the first thing you look at on a resume?','How should I describe a class project?','One page or two?','What would you cut from mine?'],'Building ISO':['How did you start ISO with a full-time job?','How do you find time to build?','What would you tell a student who wants to start something?','What’s been hardest so far?']}},
- {k:'ahmed',n:'Ahmed',full:'Ahmed Ahmed',r:'Product Manager · Datadog',w:'Thu 7 PM',T:{'Breaking into tech':['How did you land your first role at Datadog?','What did your first year as a PM look like?','Which internships helped the most?','What would you do differently at 20?'],'Product management':['What does a PM actually do all week?','How did you go from CS to product?','How do PMs work with engineers?','What skills should I build for PM roles?'],'Internships':['How did you land 7 internships?','How early should I start applying?','How do I stand out without big names on my resume?','What should I do in an internship to get a return offer?'],'Resume review':['What’s the first thing you look at on a resume?','How do I show impact on a project?','What would you cut from mine?','How do I tailor it for product roles?']}},
- {k:'dominic',n:'Dominic',full:'Dominic Parker',r:'Software Engineer · Meta',w:'Sat 11 AM',T:{'Software engineering':['How did you land your role at Meta?','What does your first year at a big tech company look like?','What languages and tools matter most?','What would you do differently at 20?'],'Interviews':['How did you prep for technical interviews?','How many LeetCode problems is enough?','How do you handle getting stuck in an interview?','What do interviewers actually look for?'],'Leadership':['What did NSBE leadership teach you?','How do you balance orgs and classes?','How did MLT and ColorStack help you?','How do I build a network early?'],'Switching companies':['Why did you leave John Deere for Meta?','How do you know it’s time to move on?','What changes from a non-tech company to big tech?','How do you negotiate an offer?']}},
- {k:'mohamed',n:'Mohamed',full:'Mohamed Wagiealla',r:'Manufacturing Engineer · Blue Origin',w:'Sun 1 PM',T:{'Breaking into aerospace':['How did you land your role at Blue Origin?','What did your first year really look like?','Which classes or projects actually mattered?','What would you do differently at 20?'],'Manufacturing':['What does a manufacturing engineer do day to day?','How is manufacturing different from design?','What tools and skills should I learn?','What did you learn from your Apple internships?'],'Grad school':['Was your master’s at NYU worth it?','When should I go to grad school?','How do I pay for a master’s?','Work first or school first?'],'Growing up in NYC':['How did growing up in Brooklyn shape your path?','Who helped you get into engineering?','How do I find mentors in NYC?','What would you tell your younger self?']}}
+ {k:'anis',n:'Anis Benyoucef',r:'Hardware Developer · IBM',w:'Sat Dec 5 · 11 AM · Downtown Brooklyn',t:['Hardware','Apple alum','First-gen','NSBE']},
+ {k:'ahmed',n:'Ahmed Ahmed',r:'Product Manager · Datadog',w:'Thu Dec 10 · 7 PM · SoHo',t:['Product','Software','7x intern','NSBE']},
+ {k:'dominic',n:'Dominic Parker',r:'Software Engineer · Meta',w:'Sat Dec 19 · 11 AM · Lower Manhattan',t:['Software','MLT','ColorStack','NSBE']},
+ {k:'mohamed',n:'Mohamed Wagiealla',r:'Manufacturing Engineer · Blue Origin',w:'Sun Dec 20 · 1 PM · Downtown Brooklyn',t:['Manufacturing','Hardware','Apple alum','Brooklyn native']}
 ];
-const K='iso-gameplan-v1';let S={cur:'ahmed',t:{}};
-try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.t)S=s}catch(e){}
+const SUG={'Their path':['What did you wish you knew when you were in my year?','What was the turning point that got you where you are?','What would you do differently if you started over?'],'Getting in':['How did you land your first internship?','What makes a résumé stand out for your team?','What projects should I build to stand out for a role like yours?','How do I ask someone for a referral without it being awkward?'],'The real job':['What does a normal week at your job actually look like?','What skills do you use every day that school doesn’t teach?','What’s the hardest part of your job right now?'],'Real talk':['How do you deal with feeling behind or like an imposter?','What’s something about this field nobody tells you?','Who helped you most along the way, and how did you meet them?']};
+const K='iso-player-v1';let all={cur:'ahmed',t:{}};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.t)all=s}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const co=()=>C.find(c=>c.k===S.cur)||C[1];
-const D=()=>{const c=co();if(!S.t[c.k])S.t[c.k]={topic:Object.keys(c.T)[0],asked:{},mine:{},notes:'',take:'',step:''};return S.t[c.k]};
-let tm;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));$('saved').textContent='Saved · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){$('saved').textContent='Couldn’t save here. Copy your notes before closing.'}};
-const soon=()=>{clearTimeout(tm);tm=setTimeout(save,300)};
-const CK='<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>';
-function render(){
-  const c=co(),d=D();if(!c.T[d.topic])d.topic=Object.keys(c.T)[0];
-  $('wn').textContent=c.n+' · '+c.w;$('sub').textContent=`Topics ${c.n} is open to. Ask the next one.`;
-  $('topics').innerHTML=Object.keys(c.T).map(t=>`<button class="tp" type="button" aria-pressed="${t===d.topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
-  const list=[...c.T[d.topic].map(q=>({q,mine:false})),...(d.mine[d.topic]||[]).map(q=>({q,mine:true}))];
-  const key=q=>d.topic+'|'+q;const nx=list.findIndex(x=>!d.asked[key(x.q)]);
-  $('qs').innerHTML=list.map((x,i)=>{const a=!!d.asked[key(x.q)];return `<button class="q${a?' asked':''}${i===nx?' next':''}${x.mine?' mine':''}" type="button" data-q="${esc(x.q)}" aria-pressed="${a}"><span class="n">${i+1}</span><span class="t">${esc(x.q)}</span><span class="s">${a?CK+'ASKED':i===nx?'UP NEXT':'<span class="o"></span>'}</span></button>`}).join('');
-  document.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{d.topic=b.dataset.t;save();render();b.scrollIntoView({inline:'nearest',block:'nearest'})});
-  document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{const k=key(b.dataset.q);if(d.asked[k])delete d.asked[k];else d.asked[k]=1;save();render()});
-  $('notes').value=d.notes;$('take').value=d.take;$('step').value=d.step;
+const D=()=>{const k=all.cur;if(!all.t[k])all.t[k]={seek:'',qs:[],other:'',take:'',step:'',follow:''};return all.t[k]};
+let tm;const save=()=>{try{localStorage.setItem(K,JSON.stringify(all));$('saved').textContent='Saved · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}catch(e){$('saved').textContent='Couldn’t save on this device. Copy your notes before closing.'}};
+const soon=()=>{clearTimeout(tm);tm=setTimeout(save,250)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+function coach(){
+  const c=C.find(x=>x.k===all.cur);
+  $('picks').innerHTML=C.map(x=>`<button class="pick" type="button" data-k="${x.k}" aria-pressed="${x.k===all.cur}">${esc(x.n.split(' ')[0])} · ${esc(x.r.split('· ')[1])}</button>`).join('');
+  $('coach').innerHTML=`<div class="av" aria-hidden="true">${esc(c.n.split(' ').map(w=>w[0]).join(''))}</div><div><div class="lbl">AT THE TABLE WITH</div><div class="cn">${esc(c.n)}</div><div class="cr">${esc(c.r)}</div></div><div class="cw"><span class="tag">${esc(c.w)}</span>${c.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{all.cur=b.dataset.k;save();render()});
 }
-['notes','take','step'].forEach(id=>$(id).oninput=()=>{D()[id]=$(id).value;soon()});
-$('addBtn').onclick=()=>{$('addBtn').style.display='none';$('addF').classList.add('on');$('addQ').focus()};
-$('addF').onsubmit=e=>{e.preventDefault();const v=$('addQ').value.trim();const d=D();if(v){(d.mine[d.topic]=d.mine[d.topic]||[]).push(v);save();render()}$('addQ').value='';$('addF').classList.remove('on');$('addBtn').style.display=''};
-function openPick(){$('opts').innerHTML=C.map(c=>`<button class="opt" type="button" data-k="${c.k}" aria-pressed="${c.k===S.cur}"><span class="av">${esc(c.full.split(' ').map(w=>w[0]).join(''))}</span><span><b>${esc(c.full)}</b><span>${esc(c.r)} · ${esc(c.w)}</span></span></button>`).join('');
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.cur=b.dataset.k;save();render();$('pick').hidden=true});$('pick').hidden=false}
-$('pickBtn').onclick=openPick;$('pickBtn2').onclick=openPick;
-$('doneBtn').onclick=()=>{$('done').hidden=false};$('close').onclick=()=>$('done').hidden=true;
-document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet').forEach(s=>s.hidden=true)});
-$('copy').onclick=async()=>{const c=co(),d=D();const asked=Object.keys(d.asked).map(k=>'✓ '+k.split('|')[1]);
-  const txt=[`ISO with ${c.full} (${c.r}) · ${c.w}`,'','NOTES',d.notes,'','QUESTIONS I ASKED',...asked,'','TAKEAWAY',d.take,'','THIS WEEK',d.step].join('\n');
-  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy didn’t work'}setTimeout(()=>$('copy').textContent='Copy my notes',2500)};
+function qs(){
+  const d=D();
+  $('qs').innerHTML=d.qs.length?d.qs.map(q=>`<div class="q" data-id="${q.id}"><span class="n"></span><textarea rows="1" aria-label="Question">${esc(q.q)}</textarea><button class="x" type="button" aria-label="Remove question">×</button></div>`).join(''):'<div class="empty">No questions yet. Add the one you came for.</div>';
+  $('qs').querySelectorAll('.q').forEach(row=>{const q=d.qs.find(x=>x.id===row.dataset.id),t=row.querySelector('textarea');grow(t);t.oninput=()=>{q.q=t.value;grow(t);soon()};
+    row.querySelector('.x').onclick=()=>{const i=d.qs.indexOf(q);d.qs.splice(i,1);save();render();toast('Question removed',()=>{d.qs.splice(i,0,q);save();render()})}});
+  const have=new Set(d.qs.map(q=>q.q.trim()));
+  $('sugg').innerHTML=Object.entries(SUG).map(([c,l])=>`<div class="cat">${esc(c)}</div><div class="sugg">${l.map(s=>`<button class="sg${have.has(s)?' in':''}" type="button" data-s="${esc(s)}"><span>${esc(s)}</span><span aria-hidden="true">${have.has(s)?'✓':'+'}</span></button>`).join('')}</div>`).join('');
+  $('sugg').querySelectorAll('.sg').forEach(b=>b.onclick=()=>{if(b.classList.contains('in'))return;d.qs.push({id:uid(),q:b.dataset.s,asked:false,note:''});save();render()});
+}
+function live(){
+  const d=D(),n=d.qs.filter(q=>q.asked).length;
+  $('pc').textContent=`${n} of ${d.qs.length} asked`;$('pb').style.width=(d.qs.length?n/d.qs.length*100:0)+'%';
+  $('live').innerHTML=d.qs.length?d.qs.map((q,i)=>`<div class="lq${q.asked?' asked':''}" data-id="${q.id}"><label><input type="checkbox" ${q.asked?'checked':''}><span>${i+1}. ${esc(q.q||'Untitled question')}</span></label><textarea placeholder="What did they say?" aria-label="Notes for question ${i+1}">${esc(q.note||'')}</textarea></div>`).join(''):'<div class="empty">Add questions in Prep and they’ll show up here with space for notes.</div>';
+  $('live').querySelectorAll('.lq').forEach(row=>{const q=d.qs.find(x=>x.id===row.dataset.id),t=row.querySelector('textarea'),c=row.querySelector('input');
+    t.oninput=()=>{q.note=t.value;soon()};c.onchange=()=>{q.asked=c.checked;row.classList.toggle('asked',c.checked);save();const m=d.qs.filter(x=>x.asked).length;$('pc').textContent=`${m} of ${d.qs.length} asked`;$('pb').style.width=m/d.qs.length*100+'%'}});
+}
+function fields(){const d=D();['seek','other','take','step','follow'].forEach(k=>{const e=$(k);e.value=d[k]||'';e.oninput=()=>{D()[k]=e.value;soon()}})}
+function render(){coach();qs();live();fields()}
+$('addF').onsubmit=e=>{e.preventDefault();const v=$('addQ').value.trim();if(!v)return;D().qs.unshift({id:uid(),q:v,asked:false,note:''});$('addQ').value='';save();render();$('addQ').focus()};
+let tt;function toast(m,fn){$('tmsg').textContent=m;$('toast').hidden=false;$('undo').onclick=()=>{fn();$('toast').hidden=true};clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+const views=['prep','live','wrap'];
+function show(v){views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));if(v==='live')live();scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+$('copy').onclick=async()=>{const d=D(),c=C.find(x=>x.k===all.cur);
+  const txt=[`ISO with ${c.n} (${c.r})`,c.w,'',`In search of: ${d.seek||''}`,'','QUESTIONS & NOTES',...d.qs.map((q,i)=>`${i+1}. ${q.q}${q.asked?' (asked)':''}\n${q.note||''}`),'','OTHER NOTES',d.other||'','','TAKEAWAY',d.take||'','THIS WEEK',d.step||'','FOLLOW UP',d.follow||''].join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied. Paste it in your notes app'}catch(e){$('copy').textContent='Copy didn’t work here. Select each box and copy'}setTimeout(()=>$('copy').textContent='Copy all my notes',3000)};
 window.addEventListener('pagehide',save);
 render();
-let first=true;try{first=!localStorage.getItem(K)}catch(e){}if(first)openPick();
 }
 </script>
 </body>
