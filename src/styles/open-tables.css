@@ -1,0 +1,91 @@
+/* Open tables on the home page: a light map + list, same data as /claimaseat */
+.iso-lp .ot h2 { text-wrap: balance; }
+.iso-lp .ot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+@media (min-width: 900px) {
+  .iso-lp .ot-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+  .iso-lp .ot-map { aspect-ratio: 1 / 1; }
+}
+.iso-lp .ot-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 1003;
+  max-height: 460px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+}
+@media (max-width: 899px) {
+  .iso-lp .ot-map { aspect-ratio: 4 / 3.4; }
+}
+.iso-lp .ot-map > img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; max-width: none; opacity: .85;
+}
+.iso-lp .ot-pin {
+  position: absolute; transform: translate(-50%, -100%);
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+  display: grid; justify-items: center; gap: 4px; z-index: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.iso-lp .ot-pin img {
+  width: 40px; height: 40px; max-width: none; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--purple-l); box-shadow: 0 6px 18px rgba(0,0,0,.5);
+  transition: transform .2s, border-color .2s;
+}
+.iso-lp .ot-pin span {
+  font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--fg);
+  background: rgba(18,18,20,.85); border-radius: 99px; padding: 2px 8px;
+}
+.iso-lp .ot-pin.on { z-index: 2; }
+.iso-lp .ot-pin.on img { transform: scale(1.22); border-color: var(--gold); }
+.iso-lp .ot-pin.on span { background: var(--gold); color: #141416; }
+.iso-lp .ot-pin.full img { filter: grayscale(1); opacity: .6; }
+.iso-lp .ot-pin:focus-visible img { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.iso-lp .ot-list { display: grid; gap: 10px; min-width: 0; }
+.iso-lp .ot-card {
+  background: var(--panel); border: 1.5px solid var(--line); border-radius: 18px;
+  transition: border-color .2s;
+}
+.iso-lp .ot-card.on { border-color: var(--gold); }
+.iso-lp .ot-head {
+  appearance: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  width: 100%; text-align: left; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 12px; align-items: center; padding: 12px 14px;
+}
+.iso-lp .ot-head img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--purple-l); }
+.iso-lp .ot-who { min-width: 0; display: grid; }
+.iso-lp .ot-who b { font-size: 16px; }
+.iso-lp .ot-who small { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iso-lp .ot-seats { font-size: 13px; font-weight: 800; color: #5cc98a; white-space: nowrap; }
+.iso-lp .ot-seats.full { color: var(--dim); }
+.iso-lp .ot-body { padding: 0 14px 14px; display: grid; gap: 12px; }
+.iso-lp .ot-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.iso-lp .ot-facts span {
+  background: var(--bg2); border-radius: 12px; padding: 9px 10px; font-size: 14px; font-weight: 700; display: grid; gap: 2px;
+}
+.iso-lp .ot-facts em {
+  font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--dim);
+}
+.iso-lp .ot-body .btn { width: 100%; justify-content: center; text-align: center; }
+.iso-lp .ot-all { justify-self: start; margin-top: 4px; font-weight: 800; font-size: 14px; color: var(--purple-l); text-decoration: none; }
+.iso-lp .ot-all:hover { text-decoration: underline; }
+.iso-lp .ot-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+/* the three plain steps under "Their routine. Your seat." */
+.iso-lp .how-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: hs; }
+.iso-lp .how-steps li {
+  counter-increment: hs; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start;
+}
+.iso-lp .how-steps li::before {
+  content: counter(hs); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--gold); color: #141416; font-weight: 800; font-size: 15px;
+}
+.iso-lp .how-steps b { display: block; font-size: 17px; }
+.iso-lp .how-steps span { color: var(--muted); font-size: 15px; }
