@@ -698,7 +698,7 @@ function SeatDiagram() {
       </svg>
       <div className="dg-cta">
         <p>If you see an open seat, call next.</p>
-        <a className="btn" href={WAITLIST_URL}>
+        <a className="btn" href="/claimaseat">
           Call next
         </a>
       </div>
