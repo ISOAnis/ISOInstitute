@@ -1,0 +1,16 @@
+{
+ "name": "ISO Guide",
+ "short_name": "ISO Guide",
+ "start_url": "/hostguide/",
+ "scope": "/hostguide/",
+ "display": "standalone",
+ "background_color": "#161618",
+ "theme_color": "#161618",
+ "icons": [
+  {
+   "src": "/app/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}

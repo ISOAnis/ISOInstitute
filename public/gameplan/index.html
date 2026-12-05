@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guided Questions · ISO</title>
+<meta name="description" content="Prep your questions and take notes at your ISO.">
+<meta name="theme-color" content="#161618">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ISO">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<link rel="manifest" href="/gameplan/manifest.webmanifest">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(/claimaseat/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(/claimaseat/fonts/manrope-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:600;src:url(/claimaseat/fonts/manrope-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:700;src:url(/claimaseat/fonts/manrope-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:800;src:url(/claimaseat/fonts/manrope-latin-800-normal.woff2) format('woff2');font-display:swap}
+:root{--bg:#161618;--card:#202024;--card2:#26262b;--line:#303036;--ink:#f2eee8;--mut:#a6a3ab;--dim:#7d7a83;--gold:#c8873a;--gold2:#e0a35a;--goldbg:#2b2419;--goldln:#5a4526;--pur:#9a2fb8;--pur2:#c77ddb;--purln:#6c3a80;--grn:#5cc98a}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(20px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:12px}
+.back{appearance:none;background:none;border:0;width:32px;height:40px;display:grid;place-items:center;cursor:pointer;margin-left:-8px}
+.back svg{width:22px;height:22px}
+.who{appearance:none;background:none;border:0;text-align:left;cursor:pointer;padding:0;flex:1}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--grn)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(92,201,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(92,201,138,0)}100%{box-shadow:0 0 0 0 rgba(92,201,138,0)}}
+.wn{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.wn svg{width:14px;height:14px;color:var(--dim)}
+.pill{appearance:none;background:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+h1{font:400 44px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.01em;margin-top:14px}
+.sub{color:var(--mut);font-size:16px;margin-top:6px}
+.topics{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -20px 0;padding:0 20px 2px;scrollbar-width:none}
+.topics::-webkit-scrollbar{display:none}
+.tp{appearance:none;flex:0 0 auto;scroll-snap-align:start;border:1.5px solid var(--purln);background:none;color:var(--pur2);border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.tp[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.ice{margin-top:18px;background:var(--goldbg);border:1.5px solid var(--goldln);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:22px 1fr;gap:12px}
+.ice svg{width:20px;height:20px;color:var(--gold2);margin-top:1px}
+.eb{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold2)}
+.ice b{display:block;font-size:19px;line-height:1.3;margin-top:4px}
+.qs{display:grid;gap:10px;margin-top:12px}
+.q{appearance:none;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;cursor:pointer}
+.q .n{font:400 28px/1 'Bebas Neue',sans-serif;color:var(--dim)}
+.q .t{font-size:17px;font-weight:700;line-height:1.3}
+.q .s{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut);white-space:nowrap}
+.q .o{width:22px;height:22px;border-radius:50%;border:1.5px solid #4a4a52}
+.q .ck{width:22px;height:22px;border-radius:50%;background:#e8e4ec;display:grid;place-items:center}
+.q .ck svg{width:13px;height:13px;color:#161618}
+.q.asked .t{color:var(--dim)}
+.q.next{border-color:var(--pur);box-shadow:inset 0 0 0 .5px var(--pur)}
+.q.next .s{color:var(--pur2)}
+.q.mine .t::after{content:" · yours";color:var(--dim);font-weight:600;font-size:13px}
+.addq{appearance:none;width:100%;background:none;border:1.5px dashed var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center;color:var(--mut);font-weight:700;font-size:17px;cursor:pointer;margin-top:10px}
+.addq svg{width:18px;height:18px}
+.addf{display:none;margin-top:10px;gap:8px;grid-template-columns:1fr auto}
+.addf.on{display:grid}
+.addf input{background:var(--card);border:1.5px solid var(--pur);border-radius:16px;padding:14px 16px;color:var(--ink);font:600 16px Manrope,sans-serif}
+.addf input:focus{outline:none}
+.btn{appearance:none;border:0;border-radius:16px;background:var(--gold);color:#161618;font-weight:800;font-size:16px;padding:14px 18px;cursor:pointer}
+.notes{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.nh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nh .eb{color:var(--mut);display:flex;gap:8px;align-items:center}
+.nh .eb svg{width:16px;height:16px}
+.lock{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
+.lock svg{width:13px;height:13px}
+textarea{width:100%;min-height:150px;resize:none;background:none;border:0;color:var(--ink);font:500 17px/1.5 Manrope,sans-serif;margin-top:10px;padding:0}
+textarea:focus{outline:none}
+textarea::placeholder{color:#5f5c64}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.foot{text-align:center;font-size:13px;color:var(--dim);margin-top:16px}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.sheet[hidden]{display:none}
+.sh{width:100%;max-width:460px;background:#1c1c20;border-radius:26px 26px 0 0;border:1px solid var(--line);padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 22px);max-height:88vh;overflow-y:auto}
+.grab{width:44px;height:5px;border-radius:9px;background:#3a3a42;margin:0 auto 14px}
+.sh h2{font:400 34px/1 'Bebas Neue',sans-serif}
+.sh .sub{margin-bottom:14px}
+.opt{appearance:none;width:100%;text-align:left;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--pur)}
+.av{width:44px;height:44px;border-radius:50%;background:#2a1533;border:2px solid var(--pur2);display:grid;place-items:center;font:400 20px/1 'Bebas Neue',sans-serif}
+.opt b{display:block;font-size:16px}.opt span{font-size:13px;color:var(--mut)}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
+.field textarea{min-height:76px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.btn.gh{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="back" type="button" id="pickBtn2" aria-label="Choose your table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="who" type="button" id="pickBtn" aria-label="Choose your table">
+      <span class="live"><i></i>LIVE</span>
+      <span class="wn"><span id="wn">Ahmed · Thu 7 PM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <button class="pill" type="button" id="doneBtn">Complete ISO</button>
+  </div>
+
+  <h1>Guided Questions</h1>
+  <p class="sub" id="sub">Topics Ahmed is open to. Ask the next one.</p>
+
+  <div class="topics" id="topics" role="group" aria-label="Topics"></div>
+
+  <div class="ice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg><div><div class="eb">ICEBREAKER · EVERYONE ANSWERS</div><b>What’s one thing you’re building or stuck on right now?</b></div></div>
+
+  <div class="qs" id="qs"></div>
+  <button class="addq" type="button" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add your own question</button>
+  <form class="addf" id="addF"><input id="addQ" type="text" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button class="btn" type="submit">Add</button></form>
+
+  <div class="notes">
+    <div class="nh"><span class="eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>MY NOTES</span><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Only you · saved on this phone</span></div>
+    <textarea id="notes" aria-label="My notes" placeholder="Write what you want to remember…"></textarea>
+  </div>
+  <p class="foot" id="saved">Tap a question to mark it asked.</p>
+</div>
+
+<div class="sheet" id="pick" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="pkT"><div class="grab"></div><h2 id="pkT">Your table</h2><p class="sub">Pick the ISO you’re at.</p><div id="opts"></div></div></div>
+<div class="sheet" id="done" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="dnT"><div class="grab"></div><h2 id="dnT">Before you go</h2><p class="sub">Write it down while it’s fresh.</p>
+  <div class="field"><label for="take">MY BIGGEST TAKEAWAY</label><textarea id="take"></textarea></div>
+  <div class="field"><label for="step">ONE THING I’LL DO THIS WEEK</label><textarea id="step"></textarea></div>
+  <div class="row"><button class="btn gh" type="button" id="close">Keep going</button><button class="btn" type="button" id="copy">Copy my notes</button></div>
+</div></div>
+
+<script>
+{
+const C=[
+ {k:'anis',n:'Anis',full:'Anis Benyoucef',r:'Hardware Developer · IBM',w:'Sat 11 AM',T:{'Breaking into engineering':['How did you land your first engineering role?','What did your first year really look like?','Which classes or projects actually mattered?','What would you do differently at 20?'],'Hardware':['What does a hardware developer do day to day?','How did you go from MechE to hardware?','What tools should I learn before graduating?','What made your Apple internship application stand out?'],'Resume review':['What’s the first thing you look at on a resume?','How should I describe a class project?','One page or two?','What would you cut from mine?'],'Building ISO':['How did you start ISO with a full-time job?','How do you find time to build?','What would you tell a student who wants to start something?','What’s been hardest so far?']}},
+ {k:'ahmed',n:'Ahmed',full:'Ahmed Ahmed',r:'Product Manager · Datadog',w:'Thu 7 PM',T:{'Breaking into tech':['How did you land your first role at Datadog?','What did your first year as a PM look like?','Which internships helped the most?','What would you do differently at 20?'],'Product management':['What does a PM actually do all week?','How did you go from CS to product?','How do PMs work with engineers?','What skills should I build for PM roles?'],'Internships':['How did you land 7 internships?','How early should I start applying?','How do I stand out without big names on my resume?','What should I do in an internship to get a return offer?'],'Resume review':['What’s the first thing you look at on a resume?','How do I show impact on a project?','What would you cut from mine?','How do I tailor it for product roles?']}},
+ {k:'dominic',n:'Dominic',full:'Dominic Parker',r:'Software Engineer · Meta',w:'Sat 11 AM',T:{'Software engineering':['How did you land your role at Meta?','What does your first year at a big tech company look like?','What languages and tools matter most?','What would you do differently at 20?'],'Interviews':['How did you prep for technical interviews?','How many LeetCode problems is enough?','How do you handle getting stuck in an interview?','What do interviewers actually look for?'],'Leadership':['What did NSBE leadership teach you?','How do you balance orgs and classes?','How did MLT and ColorStack help you?','How do I build a network early?'],'Switching companies':['Why did you leave John Deere for Meta?','How do you know it’s time to move on?','What changes from a non-tech company to big tech?','How do you negotiate an offer?']}},
+ {k:'mohamed',n:'Mohamed',full:'Mohamed Wagiealla',r:'Manufacturing Engineer · Blue Origin',w:'Sun 1 PM',T:{'Breaking into aerospace':['How did you land your role at Blue Origin?','What did your first year really look like?','Which classes or projects actually mattered?','What would you do differently at 20?'],'Manufacturing':['What does a manufacturing engineer do day to day?','How is manufacturing different from design?','What tools and skills should I learn?','What did you learn from your Apple internships?'],'Grad school':['Was your master’s at NYU worth it?','When should I go to grad school?','How do I pay for a master’s?','Work first or school first?'],'Growing up in NYC':['How did growing up in Brooklyn shape your path?','Who helped you get into engineering?','How do I find mentors in NYC?','What would you tell your younger self?']}}
+];
+const K='iso-gameplan-v1';let S={cur:'ahmed',t:{}};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.t)S=s}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const co=()=>C.find(c=>c.k===S.cur)||C[1];
+const D=()=>{const c=co();if(!S.t[c.k])S.t[c.k]={topic:Object.keys(c.T)[0],asked:{},mine:{},notes:'',take:'',step:''};return S.t[c.k]};
+let tm;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));$('saved').textContent='Saved · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}catch(e){$('saved').textContent='Couldn’t save here. Copy your notes before closing.'}};
+const soon=()=>{clearTimeout(tm);tm=setTimeout(save,300)};
+const CK='<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>';
+function render(){
+  const c=co(),d=D();if(!c.T[d.topic])d.topic=Object.keys(c.T)[0];
+  $('wn').textContent=c.n+' · '+c.w;$('sub').textContent=`Topics ${c.n} is open to. Ask the next one.`;
+  $('topics').innerHTML=Object.keys(c.T).map(t=>`<button class="tp" type="button" aria-pressed="${t===d.topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  const list=[...c.T[d.topic].map(q=>({q,mine:false})),...(d.mine[d.topic]||[]).map(q=>({q,mine:true}))];
+  const key=q=>d.topic+'|'+q;const nx=list.findIndex(x=>!d.asked[key(x.q)]);
+  $('qs').innerHTML=list.map((x,i)=>{const a=!!d.asked[key(x.q)];return `<button class="q${a?' asked':''}${i===nx?' next':''}${x.mine?' mine':''}" type="button" data-q="${esc(x.q)}" aria-pressed="${a}"><span class="n">${i+1}</span><span class="t">${esc(x.q)}</span><span class="s">${a?CK+'ASKED':i===nx?'UP NEXT':'<span class="o"></span>'}</span></button>`}).join('');
+  document.querySelectorAll('.tp').forEach(b=>b.onclick=()=>{d.topic=b.dataset.t;save();render();b.scrollIntoView({inline:'nearest',block:'nearest'})});
+  document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{const k=key(b.dataset.q);if(d.asked[k])delete d.asked[k];else d.asked[k]=1;save();render()});
+  $('notes').value=d.notes;$('take').value=d.take;$('step').value=d.step;
+}
+['notes','take','step'].forEach(id=>$(id).oninput=()=>{D()[id]=$(id).value;soon()});
+$('addBtn').onclick=()=>{$('addBtn').style.display='none';$('addF').classList.add('on');$('addQ').focus()};
+$('addF').onsubmit=e=>{e.preventDefault();const v=$('addQ').value.trim();const d=D();if(v){(d.mine[d.topic]=d.mine[d.topic]||[]).push(v);save();render()}$('addQ').value='';$('addF').classList.remove('on');$('addBtn').style.display=''};
+function openPick(){$('opts').innerHTML=C.map(c=>`<button class="opt" type="button" data-k="${c.k}" aria-pressed="${c.k===S.cur}"><span class="av">${esc(c.full.split(' ').map(w=>w[0]).join(''))}</span><span><b>${esc(c.full)}</b><span>${esc(c.r)} · ${esc(c.w)}</span></span></button>`).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.cur=b.dataset.k;save();render();$('pick').hidden=true});$('pick').hidden=false}
+$('pickBtn').onclick=openPick;$('pickBtn2').onclick=openPick;
+$('doneBtn').onclick=()=>{$('done').hidden=false};$('close').onclick=()=>$('done').hidden=true;
+document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet').forEach(s=>s.hidden=true)});
+$('copy').onclick=async()=>{const c=co(),d=D();const asked=Object.keys(d.asked).map(k=>'✓ '+k.split('|')[1]);
+  const txt=[`ISO with ${c.full} (${c.r}) · ${c.w}`,'','NOTES',d.notes,'','QUESTIONS I ASKED',...asked,'','TAKEAWAY',d.take,'','THIS WEEK',d.step].join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy didn’t work'}setTimeout(()=>$('copy').textContent='Copy my notes',2500)};
+window.addEventListener('pagehide',save);
+render();
+let first=true;try{first=!localStorage.getItem(K)}catch(e){}if(first)openPick();
+}
+</script>
+</body>
+</html>
