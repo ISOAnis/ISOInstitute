@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { CoachCardViewer, type CardData } from './CoachCardViewer';
 import '../../styles/open-tables.css';
 
 // Same tables as /claimaseat. Past tables drop off on their own (by `end`).
@@ -16,6 +17,7 @@ type Table = {
   x: number;
   y: number;
   taken?: number;
+  card: CardData;
 };
 
 const SEATS = 4;
@@ -24,16 +26,34 @@ const TABLES: Table[] = [
     id: 'ahmed', first: 'Ahmed', name: 'Ahmed Ahmed', role: 'Product Manager · Datadog',
     avatar: '/claimaseat/ahmed-avatar.jpg', when: 'Thu, Dec 10 · 7 PM', area: 'SoHo',
     end: '2026-12-11T01:00:00Z', form: 'https://tally.so/r/4ar5Wk', x: 38, y: 34,
+    card: { name: 'Ahmed Ahmed', tier: 'bronze', ovr: 60, path: 'Builder', sub: 'Product Manager · Datadog',
+      photo: '/claimaseat/ahmed.webp', photoTop: '5.5%', avatar: '/claimaseat/ahmed-avatar.jpg',
+      boxes: [['Datadog', 'Product mgr'], ['Waterloo', 'CS alum'], ['7x intern', 'Microsoft, Amazon']],
+      tags: ['NSBE', 'Software', 'Product'], now: ['Associate Product Manager', 'Datadog · New York'],
+      prev: [['Software Engineer intern', 'Amazon'], ['Product Manager intern', 'Microsoft'], ['Product Manager intern', 'Datadog']],
+      open: ['Software', 'Product', 'Everything in between'] },
   },
   {
     id: 'dominic', first: 'Dominic', name: 'Dominic Parker', role: 'Software Engineer · Meta',
     avatar: '/claimaseat/dominic-avatar.jpg', when: 'Sat, Dec 19 · 11 AM', area: 'Lower Manhattan',
     end: '2026-12-19T17:00:00Z', form: 'https://tally.so/r/rDA5aR', x: 55, y: 21,
+    card: { name: 'Dominic Parker', tier: 'bronze', ovr: 60, path: 'Builder', sub: 'Software Engineer · Meta',
+      photo: '/claimaseat/dominic.webp', avatar: '/claimaseat/dominic-avatar.jpg',
+      boxes: [['Meta', 'SWE'], ['John Deere', 'Prev SWE'], ['NSBE', 'Region 6 chair']],
+      tags: ['NSBE', 'MLT', 'ColorStack'], now: ['Software Engineer', 'Meta · New York'],
+      prev: [['Software Engineer intern', 'Meta'], ['Software Engineer', 'John Deere'], ['Region 6 Collegiate Chair', 'NSBE']],
+      open: ['Big tech internships', 'Software engineering', 'Resume review'] },
   },
   {
     id: 'mohamed', first: 'Mohamed', name: 'Mohamed Wagiealla', role: 'Manufacturing Engineer · Blue Origin',
     avatar: '/claimaseat/mohamed-avatar.jpg', when: 'Sun, Dec 20 · 1 PM', area: 'Downtown Brooklyn',
     end: '2026-12-20T19:00:00Z', form: 'https://tally.so/r/Z968oe', x: 71.9, y: 80,
+    card: { name: 'Mohamed Wagiealla', tier: 'bronze', ovr: 60, path: 'Builder', sub: 'Manufacturing Engineer · Blue Origin',
+      photo: '/claimaseat/mohamed.webp', avatar: '/claimaseat/mohamed-avatar.jpg',
+      boxes: [['Blue Origin', 'Mfg engineer'], ['Apple', '2x MDE'], ['NYU', 'MS MechE']],
+      tags: ['Manufacturing', 'Hardware', 'Mech E'], now: ['Manufacturing Engineer', 'Blue Origin'],
+      prev: [['Manufacturing Design Engineer, 2x', 'Apple · Brittles team'], ['Durability intern', 'Pratt & Whitney'], ['MS Mechanical Engineering', 'NYU']],
+      open: ['Manufacturing', 'Hardware', 'Internships'] },
   },
 ];
 
@@ -50,6 +70,8 @@ export function OpenTables() {
   const now = Date.now();
   const [tables, setTables] = useState(() => TABLES.filter((t) => Date.parse(t.end) > now));
   const [sel, setSel] = useState(tables[0]?.id ?? '');
+  const [viewing, setViewing] = useState<string | null>(null);
+  const closeCard = useCallback(() => setViewing(null), []);
 
   // live seat counts, same source as /claimaseat; keeps the defaults if it fails
   useEffect(() => {
@@ -115,13 +137,18 @@ export function OpenTables() {
                         <span><em>When</em>{t.when}</span>
                         <span><em>Where</em>{t.area}</span>
                       </div>
-                      {full ? (
-                        <a className="btn ghost" href="/claimaseat">Table full · see others</a>
-                      ) : (
-                        <a className="btn" href={t.form} target="_blank" rel="noopener noreferrer">
-                          Claim a seat with {t.first}
-                        </a>
-                      )}
+                      <div className="ot-btns">
+                        {full ? (
+                          <a className="btn ghost" href="/claimaseat">Table full · see others</a>
+                        ) : (
+                          <a className="btn" href={t.form} target="_blank" rel="noopener noreferrer">
+                            Claim a seat with {t.first}
+                          </a>
+                        )}
+                        <button type="button" className="btn ghost" onClick={() => setViewing(t.id)}>
+                          View coach card
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -130,6 +157,7 @@ export function OpenTables() {
             <a className="ot-all" href="/claimaseat">See coach cards and all tables →</a>
           </div>
         </div>
+        {viewing && <CoachCardViewer card={tables.find((x) => x.id === viewing)!.card} onClose={closeCard} />}
         <p className="ot-note">The exact coffee shop is texted to you 24 hours before. Up to {SEATS} seats per table.</p>
       </div>
     </section>
