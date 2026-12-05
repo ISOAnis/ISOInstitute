@@ -12,6 +12,8 @@
  * from Tally's API with our own key, so a forged call can't add anyone. Only seat
  * forms on /claimaseat, the waitlist and the event sign-up forms below are handled.
  *
+ * Waitlist sign-ups are also saved in the D1 waitlist table (binding DB), like the site's own form.
+ *
  * Needs two Cloudflare secrets: TALLY_API_KEY and MAILERLITE_API_KEY.
  */
 
@@ -107,6 +109,53 @@ async function groupId(env, name) {
   return (await made.json()).data.id;
 }
 
+// Old Tally waitlist links still work, so save those sign-ups in the same D1 table as the site's
+// own form (functions/api/waitlist.js). Answers are mapped to the site's values.
+function tallyAnswer(sub, test) {
+  const q = (sub.questions || []).find((q) => test(q.title || ''));
+  if (!q) return null;
+  const r = ((sub.submission && sub.submission.responses) || []).find((r) => r.questionId === q.id);
+  if (!r || r.answer == null) return null;
+  const a = Array.isArray(r.answer) ? r.answer.join(', ') : String(r.answer);
+  return a.replace(/\s+/g, ' ').trim().slice(0, 1000) || null;
+}
+async function saveWaitlistRow(env, sub, person) {
+  if (!env.DB) return;
+  const as = (tallyAnswer(sub, (t) => /joining as/i.test(t)) || '').toLowerCase();
+  const joining_as = /player\s*&\s*coach/.test(as) ? 'player_coach' : as.startsWith('coach') ? 'coach' : as.startsWith('partner') ? 'partner' : as.startsWith('player') ? 'player' : null;
+  const path = tallyAnswer(sub, (t) => /in search of|pathway/i.test(t));
+  const row = {
+    email: person.email,
+    first_name: (tallyAnswer(sub, (t) => /name/i.test(t)) || person.first || '').slice(0, 60),
+    joining_as,
+    city: tallyAnswer(sub, (t) => /^city$/i.test(t.trim())),
+    heard_from: tallyAnswer(sub, (t) => /hear/i.test(t)),
+    pathway: path ? path.split(':')[0].trim() : null,
+    stage: tallyAnswer(sub, (t) => /where are you/i.test(t)),
+    role_company: tallyAnswer(sub, (t) => /role/i.test(t)),
+    linkedin: tallyAnswer(sub, (t) => /linkedin/i.test(t)),
+    business_name: tallyAnswer(sub, (t) => /coffee shop|business/i.test(t)),
+    business_area: tallyAnswer(sub, (t) => /neighborhood|address/i.test(t)),
+    feedback: tallyAnswer(sub, (t) => /feedback/i.test(t)),
+    source: 'tally',
+  };
+  if (!row.first_name) return;
+  const cols = Object.keys(row);
+  try {
+    await env.DB.prepare(
+      `INSERT INTO waitlist (${cols.join(', ')}) VALUES (${cols.map(() => '?').join(', ')})
+       ON CONFLICT(email) DO UPDATE SET ${cols
+         .filter((c) => c !== 'email')
+         .map((c) => `${c} = COALESCE(excluded.${c}, ${c})`)
+         .join(', ')}, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now')`,
+    )
+      .bind(...cols.map((c) => row[c]))
+      .run();
+  } catch (_) {
+    // the waitlist table is created by /api/waitlist; MailerLite still gets the sign-up
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.TALLY_API_KEY || !env.MAILERLITE_API_KEY) return fail(503, 'not_configured');
 
@@ -132,6 +181,7 @@ export async function onRequestPost({ request, env }) {
   const person = readPerson(sub);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(person.email)) return ok({ ignored: 'no_email' });
 
+  if (waitlist) await saveWaitlistRow(env, sub, person);
   const form = waitlist ? null : await tally(env, `/forms/${formId}`);
   const groupName = waitlist ? WAITLIST_GROUP : ((form && form.name) || `Tally ${formId}`).slice(0, 255);
   const gid = await groupId(env, groupName);
