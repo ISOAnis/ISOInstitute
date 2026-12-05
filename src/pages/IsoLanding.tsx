@@ -12,6 +12,7 @@ import '../styles/coach-card.css';
 import { CoachPerks } from '../components/landing/CoachPerks';
 import { SplashFooter } from '../components/SplashFooter';
 import { PathwayFocus } from '../components/landing/PathwayFocus';
+import { OpenTables } from '../components/landing/OpenTables';
 
 const WAITLIST_URL = '#join';
 const DISCORD_URL = 'https://discord.gg/X3hvk4vZd';
@@ -1004,24 +1005,33 @@ export function IsoLanding() {
                   In basketball, an ISO is one-on-one against someone built to challenge you. Here, it&rsquo;s with a
                   coach at a spot in your city, built to do the same.
                 </p>
-                <p className="lede how-promise">
-                  No cold messages. No favors to ask. Just a coach opening their seats for you.
-                </p>
+                <ol className="how-steps">
+                  <li>
+                    <div>
+                      <b>A coach drops a pin.</b>
+                      <span>A working engineer picks a coffee shop and a time, and opens up to 4 seats.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <b>You claim a seat.</b>
+                      <span>Free while we test. Coffees on us.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <b>You sit down for an hour.</b>
+                      <span>A small table, your real questions, no cold messages.</span>
+                    </div>
+                  </li>
+                </ol>
               </div>
               <SeatDiagram />
             </div>
-            <div className="seg" role="group" aria-label="Show how it works for">
-              <button type="button" aria-pressed={role === 'players'} onClick={() => setRole('players')}>
-                I&rsquo;m a player
-              </button>
-              <button type="button" aria-pressed={role === 'coaches'} onClick={() => setRole('coaches')}>
-                I&rsquo;m a coach
-              </button>
-            </div>
-            <Walkthrough role="players" active={role === 'players'} />
-            <Walkthrough role="coaches" active={role === 'coaches'} />
           </div>
         </section>
+
+        <OpenTables />
 
         {/* ---------- the first ISO ---------- */}
         <section className="proof" id="first-iso">
@@ -1122,6 +1132,24 @@ export function IsoLanding() {
         </section>
 
         <CoachPerks perks={COACH_PERKS} intro={COACH_PAY} />
+
+        {/* ---------- the app, for later ---------- */}
+        <section id="app">
+          <div className="wrap">
+            <div className="eyebrow">Where ISO is headed</div>
+            <h2>The app, in the works.</h2>
+            <div className="seg" role="group" aria-label="Show how it works for">
+              <button type="button" aria-pressed={role === 'players'} onClick={() => setRole('players')}>
+                I&rsquo;m a player
+              </button>
+              <button type="button" aria-pressed={role === 'coaches'} onClick={() => setRole('coaches')}>
+                I&rsquo;m a coach
+              </button>
+            </div>
+            <Walkthrough role="players" active={role === 'players'} />
+            <Walkthrough role="coaches" active={role === 'coaches'} />
+          </div>
+        </section>
 
         {/* ---------- rank up ---------- */}
         <section id="ranks" className="alt">
