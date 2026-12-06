@@ -57,3 +57,8 @@
   .iso-lp .why-grid { grid-template-columns: minmax(0, 1fr); }
   .iso-lp .why-c { font-size: 15px; padding: 10px 0; }
 }
+.iso-lp .lg .lg-k { font-family: var(--display); font-size: clamp(30px, 4vw, 44px); letter-spacing: .02em; color: var(--fg); text-transform: uppercase; }
+.iso-lp .lg-sub { margin: 8px auto 0; max-width: 34em; text-align: center; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
+.iso-lp .lg .lg-k2 { margin-top: 22px; font-family: var(--body); font-size: 11px; font-weight: 800; letter-spacing: .24em; color: var(--dim); }
+.iso-lp .lg-orgs { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.iso-lp .lg-orgs li { padding: 8px 16px; border-radius: 99px; border: 1.5px solid rgba(199,125,219,.45); color: #e3c4ee; font-weight: 800; font-size: 14px; letter-spacing: .04em; }

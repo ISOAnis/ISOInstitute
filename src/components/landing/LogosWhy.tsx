@@ -43,9 +43,10 @@ export function LogoStrip() {
     </ul>
   );
   return (
-    <section className="lg" aria-label="Where ISO coaches have worked">
+    <section className="lg" aria-label="Every coach is scouted">
       <div className="wrap">
-        <div className="lg-k">Our coaches have worked at</div>
+        <div className="lg-k">Every coach is scouted</div>
+        <p className="lg-sub">Not signed up. Scouted. Working engineers who lead in their communities.</p>
       </div>
       <div className="lg-track">
         <div className="lg-move">
@@ -54,7 +55,13 @@ export function LogoStrip() {
         </div>
       </div>
       <div className="wrap">
-        <p className="lg-fine">Current and past employers of ISO coaches. Not affiliated with or endorsed by ISO.</p>
+        <div className="lg-k lg-k2">And have led in</div>
+        <ul className="lg-orgs">
+          <li>NSBE</li>
+          <li>ColorStack</li>
+          <li>MLT</li>
+        </ul>
+        <p className="lg-fine">Where ISO coaches have worked and led. Not affiliated with or endorsed by ISO.</p>
       </div>
     </section>
   );
