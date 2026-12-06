@@ -1,0 +1,59 @@
+/* ---------- coach employers strip ---------- */
+.iso-lp .lg { padding-block: 8px 28px; overflow: hidden; }
+.iso-lp .lg-k { font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); text-align: center; }
+.iso-lp .lg-track {
+  margin-top: 18px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.iso-lp .lg-move { display: flex; width: max-content; animation: lg-scroll 38s linear infinite; }
+.iso-lp .lg-track:hover .lg-move { animation-play-state: paused; }
+@keyframes lg-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .iso-lp .lg-move { animation: none; width: auto; }
+  .iso-lp .lg-row[aria-hidden] { display: none; }
+  .iso-lp .lg-row { flex-wrap: wrap; justify-content: center; }
+}
+.iso-lp .lg-row { display: flex; align-items: center; gap: clamp(36px, 6vw, 72px); padding: 0 clamp(18px, 3vw, 36px); margin: 0; list-style: none; }
+.iso-lp .lg-item { display: flex; align-items: center; gap: 8px; height: 34px; color: #b9b5bd; opacity: .85; white-space: nowrap; }
+.iso-lp .lg-ico { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.iso-lp .lg-ms { width: 20px; height: 20px; }
+.iso-lp .lg-ibm {
+  font: 900 34px/1 'Arial Black', 'Helvetica Neue', Arial, sans-serif; letter-spacing: .02em;
+  background: repeating-linear-gradient(180deg, currentColor 0 3px, transparent 3px 5px);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  background-color: transparent; caret-color: #b9b5bd;
+}
+.iso-lp .lg-ibm { background-image: repeating-linear-gradient(180deg, #b9b5bd 0 3px, transparent 3px 5px); }
+.iso-lp .lg-zoox { font: 800 30px/1 var(--body), sans-serif; letter-spacing: -.02em; }
+.iso-lp .lg-dd { font: 800 18px/1 var(--body), sans-serif; letter-spacing: .14em; }
+.iso-lp .lg-meta { font: 700 24px/1 var(--body), sans-serif; }
+.iso-lp .lg-bo { font: 500 17px/1 var(--body), sans-serif; letter-spacing: .32em; }
+.iso-lp .lg-amzn { font: 800 27px/1 Arial, sans-serif; letter-spacing: -.03em; }
+.iso-lp .lg-mst { font: 600 22px/1 'Segoe UI', var(--body), sans-serif; }
+.iso-lp .lg-jd { font: 800 16px/1 var(--body), sans-serif; letter-spacing: .06em; }
+.iso-lp .lg-pw { font: 700 19px/1 Georgia, 'Times New Roman', serif; }
+.iso-lp .lg-fine { margin: 14px 0 0; font-size: 11px; color: var(--dim); text-align: center; }
+.iso-lp .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- why ISO ---------- */
+.iso-lp .why h2 { text-wrap: balance; }
+.iso-lp .why-grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.iso-lp .why-col { border-radius: 22px; padding: 22px clamp(16px, 2.4vw, 28px); display: grid; align-content: start; gap: 2px; min-width: 0; }
+.iso-lp .why-iso { background: linear-gradient(160deg, rgba(200,135,58,.16), rgba(199,125,219,.10)); border: 1.5px solid var(--gold); }
+.iso-lp .why-oth { background: var(--panel); border: 1px solid var(--line); }
+.iso-lp .why-h { font-family: var(--display); font-size: clamp(26px, 3vw, 36px); line-height: 1; margin-bottom: 12px; }
+.iso-lp .why-oth .why-h { color: var(--muted); }
+.iso-lp .why-c {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.35; font-weight: 600;
+}
+.iso-lp .why-oth .why-c { color: var(--muted); font-weight: 500; }
+.iso-lp .why-y, .iso-lp .why-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900; margin-top: 1px; }
+.iso-lp .why-y { background: var(--gold); color: #141416; }
+.iso-lp .why-n { background: rgba(255,255,255,.08); color: var(--dim); }
+.iso-lp .why-cta { margin-top: 26px; display: flex; justify-content: center; }
+@media (max-width: 640px) {
+  .iso-lp .why-grid { grid-template-columns: minmax(0, 1fr); }
+  .iso-lp .why-c { font-size: 15px; padding: 10px 0; }
+}
