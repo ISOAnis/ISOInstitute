@@ -13,6 +13,7 @@ import { CoachPerks } from '../components/landing/CoachPerks';
 import { SplashFooter } from '../components/SplashFooter';
 import { PathwayFocus } from '../components/landing/PathwayFocus';
 import { OpenTables } from '../components/landing/OpenTables';
+import { LogoStrip, WhyIso } from '../components/landing/LogosWhy';
 
 const WAITLIST_URL = '#join';
 const DISCORD_URL = 'https://discord.gg/X3hvk4vZd';
@@ -1031,6 +1032,8 @@ export function IsoLanding() {
           </div>
         </section>
 
+        <LogoStrip />
+
         <OpenTables />
 
         {/* ---------- the first ISO ---------- */}
@@ -1259,6 +1262,8 @@ export function IsoLanding() {
         </section>
 
         {/* ---------- FAQ ---------- */}
+        <WhyIso />
+
         <section id="faq">
           <div className="wrap faq">
             <div>
