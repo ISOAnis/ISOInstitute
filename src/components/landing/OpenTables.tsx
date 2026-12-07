@@ -171,7 +171,7 @@ export function OpenTables() {
                       </div>
                       <div className="ot-btns">
                         {full ? (
-                          <a className="btn ghost" href="/claimaseat">Table full · see others</a>
+                          <a className="btn" href="#join">Join the waitlist</a>
                         ) : (
                           <a className="btn" href={t.form} target="_blank" rel="noopener noreferrer">
                             Claim a seat with {t.first}

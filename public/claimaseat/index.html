@@ -606,9 +606,10 @@ function left(t){return typeof t.taken==='number'?Math.max(0,SEATS-t.taken):SEAT
 function isFull(t){return !!t.full||(typeof t.taken==='number'&&t.taken>=SEATS)}
 function peekSeats(t){if(isFull(t))return 'Full';if(!t.form)return 'Opening soon';var n=left(t);return n===SEATS?SEATS+' open':n+' left'}
 function ctaInto(a,t){
-  a.textContent=isFull(t)?'Table full':!t.form?'Seats open soon':'I got next';
-  a.removeAttribute('href');a.removeAttribute('aria-disabled');
-  if(isFull(t)||!t.form){a.setAttribute('aria-disabled','true')}
+  a.textContent=isFull(t)?'Join the waitlist':!t.form?'Seats open soon':'I got next';
+  a.removeAttribute('href');a.removeAttribute('aria-disabled');a.removeAttribute('aria-label');
+  if(isFull(t)){a.href='https://tally.so/r/Y5Ee75';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Table full. Join the waitlist')}
+  else if(!t.form){a.setAttribute('aria-disabled','true')}
   else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
 }
 function fillSheet(){
