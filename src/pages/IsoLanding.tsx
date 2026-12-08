@@ -103,12 +103,16 @@ const WALKS: Record<
 };
 
 const REVIEWS = [
-  { quote: 'Talking to someone at a higher level who made it in engineering, which sometimes feels impossible, gave me a lot of insight and motivation.', name: 'Ryan Zaghab' },
-  { quote: 'Networking made better. Real people you can actually speak to about your real questions.', name: 'Hanad Ali' },
-  { quote: "If you're looking for a sense of guidance or community in a difficult job market or new space, ISO is the way to do that.", name: 'Abeal Gebreziabher' },
-  { quote: 'Great, honest, and professional advice.', name: 'Awab' },
-  { quote: 'Speaking to someone who was in your shoes before.', name: 'Hanad Ali' },
-  { quote: "Made me feel like I'm capable of doing the things everyone else is.", name: 'Ryan Zaghab' },
+  { quote: 'Networking in the blink of an eye.', name: 'Ben', iso: 'ISO #2 · NYC' },
+  { quote: 'Talking to someone at a higher level who made it in engineering, which sometimes feels impossible, gave me a lot of insight and motivation.', name: 'Ryan Zaghab', iso: 'ISO #1 · Aurora' },
+  { quote: "The reassurance that it's possible. I just have to stay the course.", name: 'Dean', iso: 'ISO #2 · NYC' },
+  { quote: 'Networking made better. Real people you can actually speak to about your real questions.', name: 'Hanad Ali', iso: 'ISO #1 · Aurora' },
+  { quote: 'Learning about asking for referrals and navigating the industry.', name: 'Kymani Harrison', iso: 'ISO #2 · NYC' },
+  { quote: "If you're looking for a sense of guidance or community in a difficult job market or new space, ISO is the way to do that.", name: 'Abeal Gebreziabher', iso: 'ISO #1 · Aurora' },
+  { quote: 'The advice on the different ways to get experience. A friendly environment.', name: 'Cameron', iso: 'ISO #2 · NYC' },
+  { quote: 'Great, honest, and professional advice.', name: 'Awab', iso: 'ISO #1 · Aurora' },
+  { quote: 'Creating intentional, career-focused connections with mentors and peers, made easy.', name: 'Dean', iso: 'ISO #2 · NYC' },
+  { quote: "Made me feel like I'm capable of doing the things everyone else is.", name: 'Ryan Zaghab', iso: 'ISO #1 · Aurora' },
 ];
 
 
@@ -1041,36 +1045,41 @@ export function IsoLanding() {
           <div className="wrap">
             <div className="proof-head">
               <div>
-                <div className="eyebrow">The first ISO · Aurora, CO · Nov 1</div>
-                <h2>Here&rsquo;s how the first one went.</h2>
+                <div className="eyebrow">The first ISOs · Aurora, CO + New York, NY</div>
+                <h2>Here&rsquo;s how the first two went.</h2>
                 <p className="lede">
-                  We ran the first ISO by hand at Coffee Story in Aurora: one Builder coach, a table of college students,
-                  and questions about internships, networking and belonging. Then we asked how it went.
+                  We ran the first ISO by hand at Coffee Story in Aurora on Nov 1, and the first NYC ISO in Brooklyn on
+                  Dec 5: a Builder coach, a table of college students from different schools, grade levels and majors,
+                  and questions about internships, referrals and breaking in. Then we asked how it went.
                 </p>
               </div>
               <a className="btn ghost" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                 Watch the recap on Instagram
               </a>
             </div>
-            <div className="stats">
+            <div className="stats stats5">
+              <div className="stat stat-hi">
+                <b>2</b>
+                <span>ISOs ran, in 2 cities</span>
+              </div>
               <div className="stat">
                 <b>5.0</b>
                 <span>average rating out of 5 stars</span>
               </div>
               <div className="stat">
-                <b>9.75</b>
+                <b>9.5</b>
                 <span>out of 10 on &ldquo;would you recommend ISO to a friend&rdquo;</span>
               </div>
               <div className="stat">
-                <b>4 / 4</b>
+                <b>8 / 8</b>
                 <span>said &ldquo;Yes, for sure&rdquo; to coming back</span>
               </div>
               <div className="stat">
-                <b>4 / 4</b>
+                <b>8 / 8</b>
                 <span>would pull up with a coach they&rsquo;ve never met</span>
               </div>
             </div>
-            <p className="footnote">From the feedback form after ISO #1. All 4 players responded.</p>
+            <p className="footnote">From the feedback forms after ISO #1 and ISO #2. All 8 players responded.</p>
           </div>
 
           <div className="wrap">
@@ -1108,10 +1117,30 @@ export function IsoLanding() {
               </div>
             </div>
           </div>
+          <div className="wrap">
+            <div className="iso2-head">
+              <div className="eyebrow">ISO #2 · Brooklyn · Dec 5</div>
+              <span className="iso2-hint" aria-hidden="true">Swipe →</span>
+            </div>
+            <div className="iso2-strip" aria-label="Photos and clips from ISO #2">
+              <div className="g">
+                <InViewVideo src="c2-table.mp4" poster="c2-table-poster.jpg" label="Players and the coach talking at the table at ISO #2" />
+                <span className="g-tag">At the table</span>
+              </div>
+              <div className="g">
+                <img src={IMG + 'p2-selfie.webp'} alt="Group selfie from ISO #2 with four students and the coach" loading="lazy" decoding="async" style={{ objectPosition: '50% 70%' }} />
+                <span className="g-tag">The first NYC table</span>
+              </div>
+              <div className="g">
+                <InViewVideo src="c2-kymani.mp4" poster="c2-kymani-poster.jpg" label="Kymani asked if he would recommend ISO to a friend, answers 100 percent" />
+                <span className="g-tag" style={{ top: 14, bottom: 'auto' }}>Kymani · 100%</span>
+              </div>
+            </div>
+          </div>
           <div className="revs-head wrap">
             <div className="eyebrow">In their words</div>
           </div>
-          <div className="marquee" aria-label="Reviews from the first ISO">
+          <div className="marquee" aria-label="Reviews from the first ISOs">
             <div className="track">
               {[...REVIEWS, ...REVIEWS].map((r, i) => (
                 <figure className="rev" key={i} aria-hidden={i >= REVIEWS.length ? true : undefined}>
@@ -1125,7 +1154,7 @@ export function IsoLanding() {
                     </div>
                     <div>
                       <b>{r.name}</b>
-                      <small>Builder · Player</small>
+                      <small>{r.iso}</small>
                     </div>
                   </figcaption>
                 </figure>

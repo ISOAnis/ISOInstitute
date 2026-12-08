@@ -1633,3 +1633,27 @@ body:has(.iso-lp) {
     display: none;
   }
 }
+
+/* ---------- two ISOs: 5 stats + ISO #2 swipe strip ---------- */
+.iso-lp .stats.stats5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.iso-lp .stat.stat-hi { border-color: var(--gold); background: linear-gradient(160deg, rgba(200,135,58,.16), var(--panel)); }
+.iso-lp .stat.stat-hi b { color: var(--gold); }
+@media (max-width: 860px) {
+  .iso-lp .stats.stats5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iso-lp .stats.stats5 .stat-hi { grid-column: 1 / -1; }
+}
+.iso-lp .iso2-head { margin-top: 44px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.iso-lp .iso2-hint { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+@media (min-width: 900px) { .iso-lp .iso2-hint { display: none; } }
+.iso-lp .iso2-strip {
+  margin-top: 14px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px;
+}
+.iso-lp .iso2-strip .g { aspect-ratio: 3 / 4; }
+@media (max-width: 899px) {
+  .iso-lp .iso2-strip {
+    grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .iso-lp .iso2-strip::-webkit-scrollbar { display: none; }
+  .iso-lp .iso2-strip .g { scroll-snap-align: start; }
+}
