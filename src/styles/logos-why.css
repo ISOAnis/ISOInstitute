@@ -71,3 +71,45 @@
 .iso-lp .wa b { display: block; font-size: 17px; }
 .iso-lp .wa p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 @media (max-width: 860px) { .iso-lp .why-access-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- why ISO: scoreboard + box score ---------- */
+.iso-lp .why h2 em { font-style: normal; color: var(--gold); }
+.iso-lp .why-lede { margin-top: 12px; }
+.iso-lp .sb { margin-top: 26px; border-radius: 22px; background: #0b0b0d; border: 2px solid #26232b; padding: clamp(16px, 3vw, 32px); box-shadow: inset 0 0 60px rgba(0,0,0,.6); }
+.iso-lp .sb-top { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(10px,3vw,40px); align-items: center; text-align: center; }
+.iso-lp .sb-team { font-size: clamp(11px,1.4vw,14px); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.iso-lp .sb-score { font-family: var(--display); font-size: clamp(64px,11vw,140px); line-height: .9; color: #ff9b2f; text-shadow: 0 0 18px rgba(255,155,47,.55); font-variant-numeric: tabular-nums; }
+.iso-lp .sb-score.away { color: #5d5963; text-shadow: none; }
+.iso-lp .sb-score.fl { animation: sbfl .5s; } .iso-lp .sb-score.fl2 { animation: sbfl2 .5s; }
+@keyframes sbfl { 0% { transform: scale(1.22); } } @keyframes sbfl2 { 0% { transform: scale(1.22); } }
+.iso-lp .sb-q { font-family: var(--display); font-size: clamp(22px,3vw,34px); }
+.iso-lp .sb-q small { display: block; font-family: var(--body); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.iso-lp .sb-play { margin-top: 18px; text-align: center; font-family: var(--display); font-size: clamp(26px,4vw,44px); min-height: 1.2em; }
+.iso-lp .sb-play b { font-weight: 400; color: var(--gold); }
+.iso-lp .sb-qs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-top: 18px; }
+.iso-lp .sb-qs div { padding: 10px; border-radius: 10px; background: #141317; border: 1px solid #26232b; font-size: 13px; color: var(--dim); text-align: center; transition: .3s; }
+.iso-lp .sb-qs div.on { border-color: var(--gold); color: var(--fg); }
+.iso-lp .bx { width: 100%; margin-top: 26px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.iso-lp .bx th { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-align: left; padding: 12px 14px; border-bottom: 2px solid var(--gold); }
+.iso-lp .bx th.n, .iso-lp .bx td.n { text-align: right; }
+.iso-lp .bx td { padding: 14px; border-bottom: 1px solid #26232b; font-weight: 700; opacity: .0; transition: opacity .4s; }
+.iso-lp .bx tr.in td { opacity: 1; }
+.iso-lp .bx td.n { max-width: 15ch; font-family: var(--display); font-weight: 400; font-size: clamp(22px,2.8vw,32px); line-height: 1.05; }
+.iso-lp .bx td.iso { color: var(--gold); } .iso-lp .bx td.app { color: #5d5963; }
+.iso-lp .bx tr.fin td { border-bottom: 0; padding-top: 20px; }
+.iso-lp .bx tr.fin td:first-child { font-family: var(--display); font-weight: 400; font-size: 32px; }
+@media (max-width: 600px) {
+  .iso-lp .sb-qs { grid-template-columns: 1fr 1fr; }
+  .iso-lp .bx, .iso-lp .bx tbody { display: block; } .iso-lp .bx thead { display: none; }
+  .iso-lp .bx tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid #26232b; }
+  .iso-lp .bx td { border: 0; padding: 0; text-align: left !important; max-width: none !important; }
+  .iso-lp .bx td:first-child { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  .iso-lp .bx td.iso::before, .iso-lp .bx td.app::before { display: block; font-family: var(--body); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); line-height: 1.4; }
+  .iso-lp .bx td.iso::before { content: "ISO"; } .iso-lp .bx td.app::before { content: "Other apps"; }
+  .iso-lp .bx tr.fin td:first-child { color: var(--fg); }
+}
+.iso-lp .fairplay { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px 20px; }
+.iso-lp .fairplay li { font-size: 14px; line-height: 1.5; color: var(--muted); padding-left: 16px; position: relative; }
+.iso-lp .fairplay li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.iso-lp .fairplay b { color: var(--fg); }
+@media (max-width: 860px) { .iso-lp .fairplay { grid-template-columns: minmax(0,1fr); } }
