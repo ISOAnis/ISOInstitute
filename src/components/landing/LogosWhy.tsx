@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import '../../styles/logos-why.css';
 
 // Current and past employers of ISO coaches (Anis, Ahmed, Dominic, Mohamed).
@@ -67,56 +68,127 @@ export function LogoStrip() {
   );
 }
 
-const WHY: [string, string][] = [
-  ['Guaranteed face-to-face conversations', 'Cold messages left on read'],
-  ['Engineers in your city, at your table', 'Connections you will never actually meet'],
-  ['Meet 4 new people in one hour', 'Collecting connections for a number on your profile'],
-  ['Real talk, no performing', 'Posts written for likes'],
-  ['Culture, swag, a community', 'Corporate and sterile'],
-  ['Celebrates impact', 'Celebrates status'],
-  ['One fixed seat price, set by ISO', 'Everyone charges their own rate'],
+type Stat = { label: string; iso: string | number; apps: string };
+const STATS: Stat[] = [
+  { label: 'Face-to-face minutes', iso: 60, apps: '0' },
+  { label: 'People you can meet in one sitting', iso: 4, apps: '0' },
+  { label: 'Real talk', iso: 'Every table', apps: 'Posts for likes' },
+  { label: 'Guaranteed reply', iso: 'Yes', apps: 'Left on read' },
+  { label: 'In your city', iso: 'Always', apps: 'Rarely' },
+  { label: 'Seat price', iso: 'Fixed & affordable for students', apps: 'Coach dependent' },
+  { label: 'Cold DMs needed', iso: 0, apps: 'Dozens' },
+  { label: 'Swag', iso: 'Off the charts', apps: 'Swagless' },
 ];
+const QUARTERS: { tag: string; line: [string, string]; pts: number }[] = [
+  { tag: 'Real conversations', line: ['Face to face.', 'Guaranteed.'], pts: 24 },
+  { tag: 'Your city', line: ['Engineers', 'at your table.'], pts: 21 },
+  { tag: 'Fair price', line: ['One price.', 'Set by ISO.'], pts: 27 },
+  { tag: 'Celebrates impact', line: ['Impact over', 'status.'], pts: 28 },
+];
+const QN = ['1ST', '2ND', '3RD', '4TH'];
 
 export function WhyIso() {
+  const root = useRef<HTMLElement | null>(null);
+  const [q, setQ] = useState(-1); // -1 tip-off, 0..3 quarters, 4 final
+  const [rows, setRows] = useState(0);
+  const [tick, setTick] = useState(0); // drives the count-ups
+  const [flash, setFlash] = useState(0);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      setQ(4); setRows(STATS.length + 1); setTick(1);
+      return;
+    }
+    const timers: number[] = [];
+    let raf = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        QUARTERS.forEach((_, i) => timers.push(window.setTimeout(() => { setQ(i); setFlash((f) => f + 1); }, 600 + i * 1300)));
+        timers.push(window.setTimeout(() => setQ(4), 600 + QUARTERS.length * 1300));
+        const t0 = 600 + QUARTERS.length * 1300 + 400;
+        for (let r = 1; r <= STATS.length + 1; r++) timers.push(window.setTimeout(() => setRows(r), t0 + r * 260));
+        timers.push(window.setTimeout(() => {
+          const start = performance.now();
+          const step = (now: number) => {
+            const p = Math.min(1, (now - start) / 900);
+            setTick(p);
+            if (p < 1) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        }, t0 + 200));
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => { io.disconnect(); timers.forEach(clearTimeout); cancelAnimationFrame(raf); };
+  }, []);
+
+  const score = QUARTERS.slice(0, Math.min(q + 1, 4)).reduce((a, x) => a + x.pts, 0);
+  const show = (v: string | number) => (typeof v === 'number' ? String(Math.round(v * tick)) : v);
+
   return (
-    <section id="why-iso" className="why">
+    <section id="why-iso" className="why" ref={root}>
       <div className="wrap">
         <div className="eyebrow">Why ISO</div>
-        <h2>Not another networking app.</h2>
-        <div className="why-grid" role="table" aria-label="ISO compared with other networking platforms">
-          <div className="why-col why-iso" role="rowgroup">
-            <div className="why-h" role="columnheader">ISO</div>
-            {WHY.map(([a]) => (
-              <div className="why-c" role="cell" key={a}><span className="why-y" aria-hidden="true">✓</span>{a}</div>
+        <h2>
+          Home team ISO. <em>The stats back it up.</em>
+        </h2>
+        <p className="lede why-lede">ISO isn&rsquo;t competing with networking apps. It&rsquo;s creating its own lane.</p>
+
+        <div className="sb" role="group" aria-label="ISO versus other networking apps, final score">
+          <div className="sb-top">
+            <div>
+              <div className="sb-team">Home · ISO</div>
+              <div className={'sb-score' + (flash % 2 ? ' fl' : ' fl2')} aria-live="polite">{score}</div>
+            </div>
+            <div className="sb-q">
+              <small>{q >= 4 ? 'Buzzer' : 'Quarter'}</small>
+              {q >= 4 ? 'FINAL' : QN[Math.max(0, q)]}
+            </div>
+            <div>
+              <div className="sb-team">Away · Other networking apps</div>
+              <div className="sb-score away">0</div>
+            </div>
+          </div>
+          <div className="sb-play">
+            {q < 0 ? 'Tip-off.' : q >= 4 ? (<>ISO wins. <b>Own lane.</b></>) : (<>{QUARTERS[q].line[0]} <b>{QUARTERS[q].line[1]}</b></>)}
+          </div>
+          <div className="sb-qs">
+            {QUARTERS.map((x, i) => (
+              <div key={x.tag} className={i <= q ? 'on' : ''}>Q{i + 1} · {x.tag}</div>
             ))}
           </div>
-          <div className="why-col why-oth" role="rowgroup">
-            <div className="why-h" role="columnheader">Other networking platforms</div>
-            {WHY.map(([, b]) => (
-              <div className="why-c" role="cell" key={b}><span className="why-n" aria-hidden="true">✕</span>{b}</div>
-            ))}
-          </div>
+
+          <table className="bx">
+            <thead>
+              <tr><th>Stat</th><th className="n">ISO</th><th className="n">Other networking apps</th></tr>
+            </thead>
+            <tbody>
+              {STATS.map((r, i) => (
+                <tr key={r.label} className={i < rows ? 'in' : ''}>
+                  <td>{r.label}</td>
+                  <td className="n iso">{show(r.iso)}</td>
+                  <td className="n app">{r.apps}</td>
+                </tr>
+              ))}
+              <tr className={'fin' + (rows > STATS.length ? ' in' : '')}>
+                <td>Final</td><td className="n iso">W</td><td className="n app">L</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div className="why-access">
-          <div className="why-access-h">
-            <div className="eyebrow">Built for access</div>
-            <h3>Worth more than it costs. Always.</h3>
-          </div>
-          <div className="why-access-grid">
-            <div className="wa">
-              <b>Never more than your lunch</b>
-              <p>Seats are free while we test. When they&rsquo;re not, every seat is one fixed price that costs you no more than your lunch.</p>
-            </div>
-            <div className="wa">
-              <b>We set the price, not the coach</b>
-              <p>On other platforms, people charge their own rates. On ISO, the price is the same at every table, and coaches join for the impact, not just the money.</p>
-            </div>
-            <div className="wa">
-              <b>Sponsored seats</b>
-              <p>We&rsquo;re working with sponsors to cover seats for students who can&rsquo;t quite afford one, so cost is never the reason you miss a table.</p>
-            </div>
-          </div>
-        </div>
+
+        <ul className="fairplay" aria-label="Fair play">
+          <li><b>Never more than your lunch.</b> Seats are free while we test. After that, one fixed price.</li>
+          <li><b>We set the price, not the coach.</b> Coaches join for the impact, not just the money.</li>
+          <li><b>Sponsored seats.</b> We&rsquo;re working with sponsors so cost is never why you miss a table.</li>
+        </ul>
+
         <div className="why-cta">
           <a className="btn" href="#tables">Claim a seat</a>
         </div>
