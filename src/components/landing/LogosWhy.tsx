@@ -152,7 +152,7 @@ export function WhyIso() {
               {q >= 4 ? 'FINAL' : QN[Math.max(0, q)]}
             </div>
             <div>
-              <div className="sb-team">Away · Other networking apps</div>
+              <div className="sb-team">Away · Other apps</div>
               <div className="sb-score away">0</div>
             </div>
           </div>
