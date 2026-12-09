@@ -160,7 +160,7 @@ const MENU = [
 ];
 
 /** Menu hashes that open their own page (App routes these) instead of scrolling the landing page. */
-const PAGE_HASHES = new Set(['about', 'assist']);
+const PAGE_HASHES = new Set(['about', 'assist', 'whats-next']);
 
 const SOCIALS = [
   { label: 'Instagram', href: INSTAGRAM_URL },
@@ -716,11 +716,18 @@ function SeatDiagram() {
 // Page
 // ---------------------------------------------------------------------------
 
-export function IsoLanding() {
+export function IsoLanding({ view = 'home' }: { view?: 'home' | 'next' } = {}) {
+  const home = view === 'home';
   const rootRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
-  const [quiet, setQuiet] = useState(true);
+  const [quiet, setQuiet] = useState(home);
+  const carRef = useRef<HTMLDivElement>(null);
+  const carScroll = (d: number) => {
+    const el = carRef.current;
+    if (!el) return;
+    el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  };
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrim, setScrim] = useState<'hidden' | 'shown' | 'on'>('hidden');
   const [role, setRole] = useState<Role>(() => (window.location.hash === '#coaches' ? 'coaches' : 'players'));
@@ -729,7 +736,7 @@ export function IsoLanding() {
   // splash scroll story
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || !home) return;
     return initSplashStory(root, setQuiet);
   }, []);
 
@@ -780,6 +787,11 @@ export function IsoLanding() {
     e.preventDefault();
     setMenuOpen(false);
     const hash = href.slice(1);
+    if (!home && !PAGE_HASHES.has(hash)) {
+      history.pushState(null, '', '/#' + hash);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      return;
+    }
     if (PAGE_HASHES.has(hash)) {
       history.pushState(null, '', href);
       window.dispatchEvent(new PopStateEvent('popstate'));
@@ -793,6 +805,11 @@ export function IsoLanding() {
   const onTopLink = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
+    if (!home) {
+      history.pushState(null, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      return;
+    }
     history.replaceState(null, '', window.location.pathname + window.location.search);
     window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
   };
@@ -889,6 +906,7 @@ export function IsoLanding() {
         </div>
       </aside>
 
+      {home && (<>
       {/* ---------- splash: scroll story ---------- */}
       <header className="sp-track" id="top">
         <div className="sp-stage">
@@ -997,8 +1015,11 @@ export function IsoLanding() {
           </p>
         </div>
       </header>
+      </>)}
 
       <main>
+
+        {home ? (<>
         {/* ---------- how it works ---------- */}
         <section id="how">
           <div className="wrap">
@@ -1083,57 +1104,51 @@ export function IsoLanding() {
           </div>
 
           <div className="wrap">
-            <div className="gallery">
-              <ReelPlayer />
-              <div className="g">
-                <img
-                  src={IMG + 'p-talk.webp'}
-                  alt="The coach talking with players around a table at Coffee Story"
-                  style={{ objectPosition: '55% 55%' }}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="g-tag">Coffee Story · Aurora</span>
-              </div>
-              <div className="g">
-                <img
-                  src={IMG + 'p-selfie.webp'}
-                  alt="Group photo from the first ISO"
-                  style={{ objectPosition: '50% 40%' }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="g">
-                <InViewVideo src="c-qr.mp4" poster="c-qr-poster.jpg" label="Players scanning the feedback QR code" />
-              </div>
-              <div className="g">
-                <InViewVideo
-                  src="c-table.mp4"
-                  poster="c-table-poster.jpg"
-                  label="Conversation at the table"
-                  style={{ objectPosition: '50% 45%' }}
-                />
+            <div className="car-head">
+              <div className="eyebrow">From the tables · swipe through</div>
+              <div className="car-nav">
+                <button type="button" aria-label="Previous" onClick={() => carScroll(-1)}>&larr;</button>
+                <button type="button" aria-label="Next" onClick={() => carScroll(1)}>&rarr;</button>
               </div>
             </div>
-          </div>
-          <div className="wrap">
-            <div className="iso2-head">
-              <div className="eyebrow">ISO #2 · Brooklyn · Dec 5</div>
-              <span className="iso2-hint" aria-hidden="true">Swipe →</span>
-            </div>
-            <div className="iso2-strip" aria-label="Photos and clips from ISO #2">
+            <div
+              className="iso-car"
+              ref={carRef}
+              tabIndex={0}
+              aria-label="Photos and clips from ISO #1 and ISO #2"
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); carScroll(1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); carScroll(-1); }
+              }}
+            >
               <div className="g">
                 <InViewVideo src="c2-table.mp4" poster="c2-table-poster.jpg" label="Players and the coach talking at the table at ISO #2" />
-                <span className="g-tag">At the table</span>
+                <span className="g-tag">ISO #2 · NYC</span>
               </div>
               <div className="g">
                 <img src={IMG + 'p2-selfie.webp'} alt="Group selfie from ISO #2 with four students and the coach" loading="lazy" decoding="async" style={{ objectPosition: '50% 70%' }} />
-                <span className="g-tag">The first NYC table</span>
+                <span className="g-tag">ISO #2 · NYC</span>
               </div>
               <div className="g">
                 <InViewVideo src="c2-kymani.mp4" poster="c2-kymani-poster.jpg" label="Kymani asked if he would recommend ISO to a friend, answers 100 percent" />
                 <span className="g-tag" style={{ top: 14, bottom: 'auto' }}>Kymani · 100%</span>
+              </div>
+              <ReelPlayer />
+              <div className="g wide">
+                <img src={IMG + 'p-talk.webp'} alt="The coach talking with players around a table at Coffee Story" style={{ objectPosition: '55% 55%' }} loading="lazy" decoding="async" />
+                <span className="g-tag">ISO #1 · Aurora</span>
+              </div>
+              <div className="g">
+                <img src={IMG + 'p-selfie.webp'} alt="Group photo from the first ISO" style={{ objectPosition: '50% 40%' }} loading="lazy" decoding="async" />
+                <span className="g-tag">ISO #1 · Aurora</span>
+              </div>
+              <div className="g">
+                <InViewVideo src="c-qr.mp4" poster="c-qr-poster.jpg" label="Players scanning the feedback QR code" />
+                <span className="g-tag">ISO #1 · Aurora</span>
+              </div>
+              <div className="g wide">
+                <InViewVideo src="c-table.mp4" poster="c-table-poster.jpg" label="Conversation at the table" style={{ objectPosition: '50% 45%' }} />
+                <span className="g-tag">ISO #1 · Aurora</span>
               </div>
             </div>
           </div>
@@ -1165,6 +1180,63 @@ export function IsoLanding() {
 
         <CoachPerks perks={COACH_PERKS} intro={COACH_PAY} />
 
+        {/* ---------- safety ---------- */}
+        <section id="safety" className="alt">
+          <div className="wrap">
+            <div className="eyebrow">Safe by design</div>
+            <h2>Always in public. Record for peace of mind.</h2>
+            <div className="safe">
+              {SAFETY.map((s) => (
+                <div key={s.title}>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- FAQ ---------- */}
+        <WhyIso />
+
+        <section id="faq">
+          <div className="wrap faq">
+            <div>
+              <div className="eyebrow">FAQ</div>
+              <h2>Questions people ask us.</h2>
+              <p className="lede">Got one we didn&rsquo;t answer? DM us on Instagram at @isoapp.co.</p>
+            </div>
+            <div>
+              {FAQS.map((f, i) => (
+                <details key={f.q} open={i === 0}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                  {f.list && (
+                    <ul className="ticks">
+                      {f.list.map((l) => (
+                        <li key={l.title}>
+                          <div>
+                            {l.title} <span>{l.body}</span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        </>) : (<>
+        <section className="next-hero" id="whats-next">
+          <div className="wrap">
+            <div className="eyebrow">Where ISO is headed</div>
+            <h2>What we&rsquo;re building next.</h2>
+            <p className="lede">Today, ISO is coffee tables you can claim on the site. Here&rsquo;s what&rsquo;s coming: the app, ranks, Invitationals and new pathways.</p>
+            <a className="btn ghost" href="/">&larr; Back to open tables</a>
+          </div>
+        </section>
         {/* ---------- the app, for later ---------- */}
         <section id="app">
           <div className="wrap">
@@ -1274,54 +1346,7 @@ export function IsoLanding() {
           </div>
         </section>
 
-        {/* ---------- safety ---------- */}
-        <section id="safety" className="alt">
-          <div className="wrap">
-            <div className="eyebrow">Safe by design</div>
-            <h2>Always in public. Record for peace of mind.</h2>
-            <div className="safe">
-              {SAFETY.map((s) => (
-                <div key={s.title}>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- FAQ ---------- */}
-        <WhyIso />
-
-        <section id="faq">
-          <div className="wrap faq">
-            <div>
-              <div className="eyebrow">FAQ</div>
-              <h2>Questions people ask us.</h2>
-              <p className="lede">Got one we didn&rsquo;t answer? DM us on Instagram at @isoapp.co.</p>
-            </div>
-            <div>
-              {FAQS.map((f, i) => (
-                <details key={f.q} open={i === 0}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                  {f.list && (
-                    <ul className="ticks">
-                      {f.list.map((l) => (
-                        <li key={l.title}>
-                          <div>
-                            {l.title} <span>{l.body}</span>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
+        </>)}
         {/* ---------- closing ---------- */}
         <section className="close">
           <div className="wrap">
