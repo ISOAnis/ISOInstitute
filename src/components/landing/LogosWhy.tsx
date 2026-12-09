@@ -144,7 +144,7 @@ export function WhyIso() {
         <div className="sb" role="group" aria-label="ISO versus other networking apps, final score">
           <div className="sb-top">
             <div>
-              <div className="sb-team">Home · ISO</div>
+              <div className="sb-team"><span className="sb-ha">Home</span><span className="sb-name">ISO</span></div>
               <div className={'sb-score' + (flash % 2 ? ' fl' : ' fl2')} aria-live="polite">{score}</div>
             </div>
             <div className="sb-q">
@@ -152,7 +152,7 @@ export function WhyIso() {
               {q >= 4 ? 'FINAL' : QN[Math.max(0, q)]}
             </div>
             <div>
-              <div className="sb-team">Away · Other apps</div>
+              <div className="sb-team"><span className="sb-ha">Away</span><span className="sb-name away">Other apps</span></div>
               <div className="sb-score away">0</div>
             </div>
           </div>
