@@ -71,7 +71,7 @@ export function LogoStrip() {
 type Stat = { label: string; iso: string | number; apps: string };
 const STATS: Stat[] = [
   { label: 'Face-to-face minutes', iso: 60, apps: '0' },
-  { label: 'People you can meet in one sitting', iso: 4, apps: '0' },
+  { label: 'People you can meet in one sitting', iso: 'Up to 4', apps: '0' },
   { label: 'Real talk', iso: 'Every table', apps: 'Posts for likes' },
   { label: 'Guaranteed reply', iso: 'Yes', apps: 'Left on read' },
   { label: 'In your city', iso: 'Always', apps: 'Rarely' },
