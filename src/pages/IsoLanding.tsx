@@ -925,7 +925,7 @@ export function IsoLanding() {
               You&rsquo;re in search of guidance you didn&rsquo;t know you needed.
             </p>
             <h2 className="sp-ln sp-turn" data-at=".102">
-              Your problem isn&rsquo;t ability. It&rsquo;s <em>proximity.</em>
+              Your problem isn&rsquo;t ability. <em>It&rsquo;s proximity.</em>
             </h2>
           </div>
           <div className="sp-copy top" data-sp="1">
@@ -966,7 +966,7 @@ export function IsoLanding() {
           <div className="sp-copy mid" data-sp="3">
             <p className="sp-eyebrow">Launching in NYC</p>
             <h1>
-              Your city&rsquo;s best. ISO puts them <em>on the map.</em>
+              Your city&rsquo;s best. <em>ISO puts them on the map.</em>
             </h1>
             <p className="sp-sub">Connecting engineering students with working engineers for small-group coffee chats in your city.</p>
             <div className="sp-ctas">
