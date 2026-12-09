@@ -10,11 +10,12 @@ import { About } from './components/About';
 import { AssistPage } from './components/AssistPage';
 import { WaitlistHost, openWaitlist } from './components/waitlist/Waitlist';
 
-type View = 'home' | 'about' | 'assist';
+type View = 'home' | 'about' | 'assist' | 'next';
 
 function getViewFromUrl(): View {
   if (window.location.hash === '#about') return 'about';
   if (window.location.hash === '#assist') return 'assist';
+  if (window.location.hash === '#whats-next') return 'next';
   return 'home';
 }
 
@@ -47,8 +48,8 @@ export default function App() {
 
   useEffect(() => {
     // The landing page scrolls itself to a section when the URL has a hash.
-    if (view !== 'home' || !window.location.hash) window.scrollTo(0, 0);
-    document.title = view === 'about' ? 'About · ISO' : view === 'assist' ? 'The Assist · ISO' : 'ISO · In Search Of';
+    if ((view !== 'home' && view !== 'next') || !window.location.hash || view === 'next') window.scrollTo(0, 0);
+    document.title = view === 'about' ? 'About · ISO' : view === 'assist' ? 'The Assist · ISO' : view === 'next' ? 'Where ISO is headed · ISO' : 'ISO · In Search Of';
   }, [view]);
 
   const openWaitlistForm = () => openWaitlist();
@@ -84,7 +85,7 @@ export default function App() {
 
   return (
     <>
-      <IsoLanding />
+      <IsoLanding key={view} view={view === 'next' ? 'next' : 'home'} />
       <WaitlistHost />
     </>
   );

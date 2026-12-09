@@ -1657,3 +1657,20 @@ body:has(.iso-lp) {
   .iso-lp .iso2-strip::-webkit-scrollbar { display: none; }
   .iso-lp .iso2-strip .g { scroll-snap-align: start; }
 }
+
+/* ---------- first ISOs: one swipeable carousel ---------- */
+.iso-lp .car-head { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.iso-lp .car-nav { display: flex; gap: 8px; }
+.iso-lp .car-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); color: var(--fg); font-size: 18px; cursor: pointer; }
+.iso-lp .car-nav button:hover { border-color: var(--gold); }
+.iso-lp .iso-car { margin-top: 14px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px; }
+.iso-lp .iso-car::-webkit-scrollbar { display: none; }
+.iso-lp .iso-car .g { flex: none; height: clamp(340px, 40vw, 460px); aspect-ratio: 3 / 4; width: auto; scroll-snap-align: start; grid-row: auto; grid-column: auto; max-width: none; justify-self: auto; }
+.iso-lp .iso-car .g.wide { aspect-ratio: 4 / 3; }
+.iso-lp .iso-car .g.g-reel { aspect-ratio: 9 / 16; }
+@media (max-width: 760px) {
+  .iso-lp .iso-car .g { height: 400px; }
+  .iso-lp .iso-car .g.wide { aspect-ratio: 3 / 4; }
+}
+.iso-lp .next-hero { padding-top: 130px; padding-bottom: 0; }
+.iso-lp .next-hero .btn { margin-top: 18px; }

@@ -81,6 +81,9 @@ export function SplashFooter({ onWaitlistClick }: SplashFooterProps) {
               <li>
                 <FooterLink href="/claimaseat">Claim a seat</FooterLink>
               </li>
+              <li>
+                <FooterLink href="/#whats-next">Where ISO is headed</FooterLink>
+              </li>
             </ul>
           </div>
 
