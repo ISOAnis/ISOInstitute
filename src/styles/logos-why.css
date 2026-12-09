@@ -62,3 +62,12 @@
 .iso-lp .lg .lg-k2 { margin-top: 22px; font-family: var(--body); font-size: 11px; font-weight: 800; letter-spacing: .24em; color: var(--dim); }
 .iso-lp .lg-orgs { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .iso-lp .lg-orgs li { padding: 8px 16px; border-radius: 99px; border: 1.5px solid rgba(199,125,219,.45); color: #e3c4ee; font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+
+/* built for access */
+.iso-lp .why-access { margin-top: 28px; border-radius: 22px; padding: clamp(20px, 3vw, 32px); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 20px; }
+.iso-lp .why-access h3 { margin: 6px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); line-height: 1; text-wrap: balance; }
+.iso-lp .why-access-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.iso-lp .wa { min-width: 0; padding: 18px; border-radius: 16px; background: var(--bg2); border-top: 3px solid var(--gold); }
+.iso-lp .wa b { display: block; font-size: 17px; }
+.iso-lp .wa p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 860px) { .iso-lp .why-access-grid { grid-template-columns: minmax(0, 1fr); } }

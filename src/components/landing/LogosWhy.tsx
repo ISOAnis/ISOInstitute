@@ -74,6 +74,7 @@ const WHY: [string, string][] = [
   ['Real talk, no performing', 'Posts written for likes'],
   ['Culture, swag, a community', 'Corporate and sterile'],
   ['Celebrates impact', 'Celebrates status'],
+  ['One fixed seat price, set by ISO', 'Everyone charges their own rate'],
 ];
 
 export function WhyIso() {
@@ -94,6 +95,26 @@ export function WhyIso() {
             {WHY.map(([, b]) => (
               <div className="why-c" role="cell" key={b}><span className="why-n" aria-hidden="true">✕</span>{b}</div>
             ))}
+          </div>
+        </div>
+        <div className="why-access">
+          <div className="why-access-h">
+            <div className="eyebrow">Built for access</div>
+            <h3>Worth more than it costs. Always.</h3>
+          </div>
+          <div className="why-access-grid">
+            <div className="wa">
+              <b>Never more than your lunch</b>
+              <p>Seats are free while we test. When they&rsquo;re not, every seat is one fixed price that costs you no more than your lunch.</p>
+            </div>
+            <div className="wa">
+              <b>We set the price, not the coach</b>
+              <p>On other platforms, people charge their own rates. On ISO, the price is the same at every table, and coaches join for the impact, not just the money.</p>
+            </div>
+            <div className="wa">
+              <b>Sponsored seats</b>
+              <p>We&rsquo;re working with sponsors to cover seats for students who can&rsquo;t quite afford one, so cost is never the reason you miss a table.</p>
+            </div>
           </div>
         </div>
         <div className="why-cta">
