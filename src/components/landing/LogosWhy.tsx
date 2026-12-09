@@ -77,7 +77,7 @@ const STATS: Stat[] = [
   { label: 'In your city', iso: 'Always', apps: 'Rarely' },
   { label: 'Seat price', iso: 'Fixed & affordable for students', apps: 'Coach dependent' },
   { label: 'Cold DMs needed', iso: 0, apps: 'Dozens' },
-  { label: 'Swag', iso: 'Off the charts', apps: 'Swagless' },
+  { label: 'Culture & community', iso: 'A real crew', apps: 'Just followers' },
 ];
 const QUARTERS: { tag: string; line: [string, string]; pts: number }[] = [
   { tag: 'Real conversations', line: ['Face to face.', 'Guaranteed.'], pts: 24 },
@@ -93,13 +93,14 @@ export function WhyIso() {
   const [rows, setRows] = useState(0);
   const [tick, setTick] = useState(0); // drives the count-ups
   const [flash, setFlash] = useState(0);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) {
-      setQ(4); setRows(STATS.length + 1); setTick(1);
+      setQ(4); setRows(STATS.length + 1); setTick(1); setDone(true);
       return;
     }
     const timers: number[] = [];
@@ -109,7 +110,7 @@ export function WhyIso() {
         if (!e.isIntersecting) return;
         io.disconnect();
         QUARTERS.forEach((_, i) => timers.push(window.setTimeout(() => { setQ(i); setFlash((f) => f + 1); }, 600 + i * 1300)));
-        timers.push(window.setTimeout(() => setQ(4), 600 + QUARTERS.length * 1300));
+        timers.push(window.setTimeout(() => { setQ(4); setDone(true); }, 600 + QUARTERS.length * 1300));
         const t0 = 600 + QUARTERS.length * 1300 + 400;
         for (let r = 1; r <= STATS.length + 1; r++) timers.push(window.setTimeout(() => setRows(r), t0 + r * 260));
         timers.push(window.setTimeout(() => {
@@ -156,13 +157,23 @@ export function WhyIso() {
             </div>
           </div>
           <div className="sb-play">
-            {q < 0 ? 'Tip-off.' : q >= 4 ? (<>ISO wins. <b>Own lane.</b></>) : (<>{QUARTERS[q].line[0]} <b>{QUARTERS[q].line[1]}</b></>)}
+            {q < 0 ? 'Tip-off.' : q >= 4 ? (<>ISO wins. <b>Every time.</b></>) : (<>{QUARTERS[q].line[0]} <b>{QUARTERS[q].line[1]}</b></>)}
           </div>
           <div className="sb-qs">
             {QUARTERS.map((x, i) => (
-              <div key={x.tag} className={i <= q ? 'on' : ''}>Q{i + 1} · {x.tag}</div>
+              <button
+                type="button"
+                key={x.tag}
+                className={(i <= q ? 'on' : '') + (done && q === i ? ' cur' : '')}
+                disabled={!done}
+                aria-pressed={done && q === i}
+                onClick={() => { setQ(q === i ? 4 : i); setFlash((f) => f + 1); }}
+              >
+                Q{i + 1} · {x.tag}
+              </button>
             ))}
           </div>
+          {done && <p className="sb-hint">{q < 4 ? 'Tap the quarter again for the final.' : 'Tap a quarter to replay it.'}</p>}
 
           <table className="bx">
             <thead>
