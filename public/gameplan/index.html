@@ -181,6 +181,21 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 .mini{background:var(--card2);border-radius:14px;padding:10px 12px}
 .mini .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
 .mini p{font-size:15px;color:var(--ink);font-weight:600;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rup{border-radius:16px;padding:14px;display:grid;gap:10px;background:var(--card2)}
+.rup.hot{background:rgba(142,36,170,.14);box-shadow:inset 0 0 0 1.5px rgba(199,125,219,.5)}
+.rup .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.rup.hot .k{color:var(--pur2)}
+.rup p{font-size:14px;color:var(--mut)}
+.rfile{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px;min-width:0}
+.rfile svg{width:22px;height:22px;flex:none;color:var(--pur2)}
+.rfile>div{min-width:0;flex:1}
+.rfile b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rfile small{font-size:12px;color:var(--grn);font-weight:700}
+.racts{display:flex;gap:16px}
+.rup.hot .btn.rbtn{background:var(--pur);color:#fff}
+.rbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.rbtn svg{width:20px;height:20px;flex:none}
+.rbtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .seat .lnk{appearance:none;background:none;border:0;color:var(--dim);font:700 13px Manrope,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
 .pclk{margin:6px 0 6px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
 .pclk.mine{border-color:var(--gold);background:linear-gradient(160deg,#2b2419,#1c1c20 70%)}
@@ -391,7 +406,9 @@ function live(){
 function fields(){const d=D();['seek','other','take','step','follow'].forEach(k=>{const e=$(k);e.value=d[k]||'';e.oninput=()=>{D()[k]=e.value;soon()}})}
 /* ---- your seat: find your sign-up with the last 4 digits of your phone ---- */
 async function meApi(body){const r=await fetch('/api/me',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let d={};try{d=await r.json()}catch(e){}return [r.status,d]}
-const MERR={not_found:'No sign-up with that number for this ISO. Use the phone you signed up with.',too_many:'Too many tries. Wait 15 minutes.',need_4_digits:'Enter 4 digits.',tally_unavailable:'Couldn’t reach sign-ups. Try again in a minute.'};
+const RMAX=1900000,RICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+const kb=n=>n>=1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
+const MERR={too_big:'That PDF is over 2 MB. Export a smaller one and try again.',not_pdf:'That file isn’t a PDF. Save your resume as a PDF and try again.',not_found:'No sign-up with that number for this ISO. Use the phone you signed up with.',too_many:'Too many tries. Wait 15 minutes.',need_4_digits:'Enter 4 digits.',tally_unavailable:'Couldn’t reach sign-ups. Try again in a minute.'};
 function seat(){
   const d=D(),c=C.find(x=>x.k===all.cur),e=$('seat');
   if(!d.me){
@@ -409,17 +426,50 @@ function seat(){
   e.innerHTML=`<div class="eb">✓ SEAT CONFIRMED</div><h3>You’re in, ${esc(m.first)}</h3>
   ${m.question?`<div class="mini"><div class="k">YOUR QUESTION</div><p>${esc(m.question)}</p></div>`:''}
   <label class="lbl" for="lw">WHAT DO YOU WANT TO LEAVE WITH TODAY?</label>
-  <textarea id="lw" maxlength="500" placeholder="Feedback on my resume (I’ll bring it), a plan for landing a big tech internship…">${esc(m.leaveWith||'')}</textarea>
-  <p>${esc(c.n.split(' ')[0])} sees this before the ISO. If it’s your resume or a project, bring it.</p>
+  <textarea id="lw" maxlength="500" placeholder="Feedback on my resume, a plan for landing a big tech internship…">${esc(m.leaveWith||'')}</textarea>
+  <p>${esc(c.n.split(' ')[0])} sees this before the ISO.</p>
   <button class="btn" type="button" id="lwS">${m.leaveWith?'Update':'Send to '+esc(c.n.split(' ')[0])}</button>
   <div class="err" id="sE" role="alert"></div>
+  <div class="rup${wantsR(m)?' hot':''}" id="rup"></div>
   <button class="lnk" type="button" id="sOut">Not you? Use a different number</button>`;
+  rupRender();
   $('lwS').onclick=async()=>{const v=$('lw').value.trim();$('lwS').disabled=true;$('sE').textContent='';
     let s,r;try{[s,r]=await meApi({coach:all.cur,last4:d.p4,leaveWith:v})}catch(x){s=0}
     $('lwS').disabled=false;
     if(s===200){m.leaveWith=r.me.leaveWith;save();$('lwS').textContent='Sent ✓';setTimeout(()=>{if($('lwS'))$('lwS').textContent='Update'},2500)}
     else $('sE').textContent=(r&&MERR[r.error])||'Couldn’t send. Try again.'};
   $('sOut').onclick=()=>{delete d.me;delete d.p4;save();render()};
+}
+
+/* ---- resume: goes straight to the coach guide ---- */
+function wantsR(m){return (m.topics||[]).some(t=>/r[eé]sum/i.test(t))||/r[eé]sum/i.test(m.leaveWith||'')}
+function rupRender(msg){
+  const d=D(),m=d.me,c=C.find(x=>x.k===all.cur),fn=esc(c.n.split(' ')[0]),e=$('rup');if(!e||!m)return;
+  const r=m.resume;
+  e.innerHTML=`<div class="k">${wantsR(m)?'YOU PICKED RESUME REVIEW':'YOUR RESUME (OPTIONAL)'}</div>
+  ${r?`<div class="rfile">${RICON}<div><b>${esc(r.name)}</b><small>✓ ${fn} can see it · ${kb(r.size)}</small></div></div>
+  <div class="racts"><label class="lnk rbtn">Replace<input type="file" accept="application/pdf,.pdf" id="rIn"></label><button class="lnk" type="button" id="rDel">Remove</button></div>`
+  :`<p>Attach it so ${fn} can read it before the ISO and get specific about <i>your</i> projects.</p>
+  <label class="btn ${wantsR(m)?'':'ghost '}rbtn">${RICON}Attach resume (PDF)<input type="file" accept="application/pdf,.pdf" id="rIn"></label>`}
+  <p style="font-size:13px">Only ${fn} sees it. It’s deleted a week after the ISO.</p>
+  <div class="err" id="rE" role="alert">${msg?esc(msg):''}</div>`;
+  $('rIn').onchange=ev=>{const f=ev.target.files&&ev.target.files[0];if(f)rUpload(f)};
+  if($('rDel'))$('rDel').onclick=rDelete;
+}
+async function rUpload(f){
+  const d=D(),m=d.me;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){rupRender(MERR.not_pdf);return}
+  if(f.size>RMAX){rupRender(MERR.too_big);return}
+  $('rE').textContent='Uploading…';
+  let s=0,r={};
+  try{const res=await fetch('/api/resume?'+new URLSearchParams({coach:all.cur,last4:d.p4,name:f.name}),{method:'PUT',headers:{'content-type':'application/pdf'},body:f});s=res.status;try{r=await res.json()}catch(x){}}catch(x){}
+  if(s===200){m.resume=r.resume;save();rupRender()}
+  else rupRender((r&&MERR[r.error])||'Couldn’t upload. Try again.');
+}
+async function rDelete(){
+  const d=D(),m=d.me;$('rE').textContent='Removing…';let s=0;
+  try{s=(await fetch('/api/resume?'+new URLSearchParams({coach:all.cur,last4:d.p4}),{method:'DELETE'})).status}catch(x){}
+  if(s===200){m.resume=null;save();rupRender()}else rupRender('Couldn’t remove it. Try again.');
 }
 
 /* ---- shot clock: follows the coach’s clock ---- */

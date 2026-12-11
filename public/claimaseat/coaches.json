@@ -3,6 +3,7 @@
   "tables": {
     "RWPpXd": {
       "slug": "anis",
+      "at": "2026-12-05T11:00:00-05:00",
       "name": "Anis Benyoucef",
       "first": "Anis",
       "role": "Hardware Developer, IBM",
@@ -14,6 +15,7 @@
     },
     "4ar5Wk": {
       "slug": "ahmed",
+      "at": "2026-12-10T19:00:00-05:00",
       "name": "Ahmed Ahmed",
       "first": "Ahmed",
       "role": "Product Manager, Datadog",
@@ -25,6 +27,7 @@
     },
     "rDA5aR": {
       "slug": "dominic",
+      "at": "2026-12-19T11:00:00-05:00",
       "name": "Dominic Parker",
       "first": "Dominic",
       "role": "Software Engineer, Meta",
@@ -36,6 +39,7 @@
     },
     "Z968oe": {
       "slug": "mohamed",
+      "at": "2026-12-20T13:00:00-05:00",
       "name": "Mohamed Wagiealla",
       "first": "Mohamed",
       "role": "Manufacturing Engineer, Blue Origin",

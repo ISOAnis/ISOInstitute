@@ -89,6 +89,13 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
 .box.lw{background:var(--goldbg);box-shadow:inset 0 0 0 1px var(--goldln)}
 .box.lw .k{color:var(--gold2)}
 .box .none{color:var(--dim);font-weight:500;font-style:italic}
+.rz{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 1.5px rgba(199,125,219,.55);color:var(--ink);text-decoration:none;min-height:52px}
+.rz svg{width:22px;height:22px;flex:none;color:var(--pur2)}
+.rz b{display:block;font-size:15px;font-weight:800}
+.rz small{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rz>div{min-width:0;flex:1}
+.rz i{font-style:normal;font-weight:800;font-size:13px;color:var(--pur2);flex:none}
+.rz0{font-size:14px;color:var(--mut);padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line)}
 .say{font-size:15px;color:#d9d4cc}
 .say b{color:var(--ink)}
 .tips{background:var(--goldbg);border:1.5px solid var(--goldln);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
@@ -158,6 +165,7 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
     <div class="tips" style="margin-top:16px">
       <b>How to run a great table</b>
       <ul>
+        <li><b>Prep the night before.</b> Read each player’s question, what they want to leave with, and their resume below. Ask about <i>their</i> projects. Specific beats general.</li>
         <li><b>Players first.</b> Open with their intros, not your story.</li>
         <li><b>One question per quarter.</b> The clock shows whose turn it is.</li>
         <li><b>Keep answers to about 3 minutes</b>, then ask something back.</li>
@@ -235,6 +243,7 @@ function plan(){
   return {v:1,i:-1,start:0,paused:0,pausedAt:0,segs:[{k:'tip',label:'Tip-off',dur:5*MIN},...players.map((p,i)=>({k:'q',label:'Q'+(i+1),dur:q,who:p.id})),{k:'post',label:'Postgame',dur:5*MIN}]};
 }
 const nameOf=id=>{const p=players.find(x=>x.id===id);return p?(p.first+(p.initial?' '+p.initial:'')):''};
+const wantsResume=p=>(p.topics||[]).some(t=>/r[eé]sum/i.test(t))||/r[eé]sum/i.test(p.leaveWith||'');
 function segTitle(g){if(!g)return '';if(g.k==='tip')return 'Intros';if(g.k==='post')return 'Takeaways';return nameOf(g.who)+'’s question'}
 
 function ros(){
@@ -251,7 +260,8 @@ function ros(){
     h+=`<div class="st${stCls(si)}"><div class="sh"><span class="tagq">Q${si}</span><div><div class="sn">${esc(p.first)} ${esc(p.initial)}</div><div class="sm">${q} min${p.stage?' · '+esc(p.stage):''}</div></div>${btn(si,'Start Q'+si)}</div>
     ${p.topics&&p.topics.length?`<div class="chips">${p.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
     <div class="box"><div class="k">THEIR QUESTION</div><p>${p.question?esc(p.question):'<span class="none">No question written</span>'}</p></div>
-    <div class="box lw"><div class="k">WANTS TO LEAVE WITH</div><p>${p.leaveWith?esc(p.leaveWith):'<span class="none">Not added yet. Ask them during intros.</span>'}</p></div></div>`;
+    <div class="box lw"><div class="k">WANTS TO LEAVE WITH</div><p>${p.leaveWith?esc(p.leaveWith):'<span class="none">Not added yet. Ask them during intros.</span>'}</p></div>
+    ${p.resume&&/^\/api\/resume\?t=[a-f0-9]+$/.test(p.resume.url)?`<a class="rz" href="${p.resume.url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div><b>${esc(p.first)}’s resume</b><small>${esc(p.resume.name)}</small></div><i>Open ›</i></a>`:wantsResume(p)?`<div class="rz0">Wants resume review, no resume attached yet. Ask them to bring it.</div>`:''}</div>`;
   });
   const pi=players.length+1;
   h+=`<div class="st${stCls(pi)}"><div class="sh"><span class="tagq">END</span><div><div class="sn">Postgame</div><div class="sm">5 min · takeaways</div></div>${btn(pi,'Start')}</div>
