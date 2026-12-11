@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ISO Guide · Coach</title>
-<meta name="description" content="Your plan for running an ISO.">
+<meta name="description" content="Your table, your players and the shot clock for running an ISO.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#161618">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,148 +20,297 @@
 @font-face{font-family:Manrope;font-weight:600;src:url(/claimaseat/fonts/manrope-latin-600-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Manrope;font-weight:700;src:url(/claimaseat/fonts/manrope-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Manrope;font-weight:800;src:url(/claimaseat/fonts/manrope-latin-800-normal.woff2) format('woff2');font-display:swap}
-:root{--bg:#161618;--card:#202024;--card2:#26262b;--line:#303036;--ink:#f2eee8;--mut:#a6a3ab;--dim:#7d7a83;--gold:#c8873a;--gold2:#e0a35a;--goldbg:#2b2419;--goldln:#5a4526;--pur:#9a2fb8;--pur2:#c77ddb;--grn:#5cc98a}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#161618;--card:#202024;--card2:#26262b;--line:#303036;--ink:#f2eee8;--mut:#a6a3ab;--dim:#7d7a83;--gold:#c8873a;--gold2:#e0a35a;--goldbg:#2b2419;--goldln:#5a4526;--pur:#9a2fb8;--pur2:#c77ddb;--grn:#5cc98a;--red:#e0464b}
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{background:var(--bg)}
 body{color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
-.app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 120px) max(20px,env(safe-area-inset-left,0px))}
+.app{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 48px) max(18px,env(safe-area-inset-left,0px))}
 .top{display:flex;align-items:center;gap:12px}
-.back{width:24px;height:40px;display:grid;place-items:center;margin-left:-4px;color:var(--ink)}
-.back svg{width:22px;height:22px}
-.who{flex:1}
-.live{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--dim)}
-.live i{width:9px;height:9px;border-radius:50%;background:#4a4a52}
-.on .live{color:var(--grn)}.on .live i{background:var(--grn);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(92,201,138,.6)}70%{box-shadow:0 0 0 7px rgba(92,201,138,0)}100%{box-shadow:0 0 0 0 rgba(92,201,138,0)}}
-.wn{font-size:17px;font-weight:800;white-space:nowrap}
-.pill{appearance:none;background:none;border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.top img{width:34px;height:26px;object-fit:contain}
+.eb{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.pill{appearance:none;background:none;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;margin-left:auto;min-height:40px}
 h1{font:400 44px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.01em;margin-top:14px}
+h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26px 2px 10px}
 .sub{color:var(--mut);font-size:16px;margin-top:6px}
-.tip{margin-top:16px;background:var(--goldbg);border:1.5px solid var(--goldln);border-radius:16px;padding:13px 15px;display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;color:#cfc8bd}
-.tip svg{width:18px;height:18px;color:var(--gold2);margin-top:2px}
-.tip b{color:var(--ink)}
-.clock{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
-.clock.over{border-color:var(--gold)}
-.cr{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.big{font:400 52px/.9 'Bebas Neue',Impact,sans-serif;font-variant-numeric:tabular-nums}
-.big small{font:600 16px Manrope,sans-serif;color:var(--mut);margin-left:6px}
-.ends{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;padding-bottom:4px}
-.seg{display:flex;gap:6px;height:6px;margin:14px 0 12px}
-.seg i{flex:var(--w);border-radius:9px;background:#34343b;position:relative;overflow:hidden}
-.seg i b{position:absolute;inset:0;width:0;background:var(--gold);border-radius:9px}
-.seg i.dn{background:#8a8790}
-.now{font-size:15px;color:var(--mut)}.now b{color:var(--ink)}
-.ph{display:flex;justify-content:space-between;margin:22px 2px 10px;font-size:13px;color:var(--mut);font-weight:600}
-.ph span:first-child{font-weight:800;letter-spacing:.16em;font-size:12px}
-.parts{display:grid;gap:10px}
-.pt{background:var(--card);border:1.5px solid var(--line);border-radius:18px}
-.pt.cur{border-color:var(--gold)}
-.ph2{appearance:none;width:100%;background:none;border:0;text-align:left;display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
-.nm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font:400 18px/1 'Bebas Neue',sans-serif;color:var(--mut)}
-.pt.cur .nm{background:var(--gold);color:#161618}
-.pt.dn .nm{background:#e8e4ec;color:#161618}.pt.dn .nm svg{width:15px;height:15px}
-.pn{font-size:17px;font-weight:800;display:block}
-.pd{font-size:14px;color:var(--mut)}
-.st{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--dim)}
-.pt.cur .st{color:var(--gold2)}
-.pb{padding:0 16px 16px 60px;display:grid;gap:12px}
-.pb[hidden]{display:none}
-.pb ul{padding-left:18px;display:grid;gap:6px;color:#d9d4cc;font-size:15.5px}
-.say{background:var(--goldbg);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:20px 1fr;gap:10px}
-.say svg{width:18px;height:18px;color:var(--gold2);margin-top:2px}
-.say .eb{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold2)}
-.say b{display:block;font-size:17px;line-height:1.3;margin-top:3px}
-.cta{position:fixed;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(rgba(22,22,24,0),var(--bg) 30%);padding:24px max(20px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 16px)}
-.cta button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;margin:0 auto;appearance:none;border:0;border-radius:18px;background:var(--gold);color:#161618;font-weight:800;font-size:18px;padding:18px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.cta svg{width:20px;height:20px}
+.btn{appearance:none;border:0;cursor:pointer;font:800 16px/1 Manrope,sans-serif;padding:15px 18px;border-radius:16px;background:var(--gold);color:#161618;min-height:50px;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.ping{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:8;background:var(--gold);color:#161618;font-weight:800;font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 32px)}
-.ping[hidden],.buzz[hidden]{display:none}
-.buzz{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:var(--gold);color:#161618;text-align:center;animation:flash 1s steps(2,end) infinite}
-.buzz .bt{font:400 clamp(72px,24vw,140px)/.9 'Bebas Neue',Impact,sans-serif}
-.buzz p{font-weight:800;font-size:18px;margin:10px 0 22px}
-.buzz button{appearance:none;border:0;border-radius:16px;background:#161618;color:#f2eee8;font-weight:800;font-size:17px;padding:16px 22px;cursor:pointer}
-@keyframes flash{50%{background:var(--pur);color:#f2eee8}}
-@media(prefers-reduced-motion:reduce){.buzz,.live i{animation:none}}
+/* sign in */
+.tables{display:grid;gap:10px;margin-top:6px}
+.tb{appearance:none;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;display:grid;gap:2px}
+.tb[aria-pressed=true]{border-color:var(--gold)}
+.tb b{font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.02em}
+.tb span{font-size:14px;color:var(--mut)}
+.pin{display:grid;gap:10px;margin-top:18px}
+.pin label{font-size:14px;font-weight:800;color:var(--ink)}
+.pin input{width:100%;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font:400 34px/1 'Bebas Neue',sans-serif;letter-spacing:.4em;text-align:center}
+.pin input:focus{outline:none;border-color:var(--gold)}
+.err{color:#f0a0a3;font-size:14px;font-weight:700;min-height:20px}
+.fine{font-size:13px;color:var(--dim);margin-top:14px}
+/* clock */
+.clock{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:4;margin-top:16px;background:rgba(32,32,36,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.clock.run{border-color:var(--gold)}
+.clock.over{border-color:var(--red)}
+.cl1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.seglbl{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold2)}
+.segwho{font-size:15px;font-weight:800;color:var(--ink);margin-top:2px}
+.big{font:400 58px/.85 'Bebas Neue',Impact,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.clock.over .big{color:#f0a0a3}
+.bar{height:6px;border-radius:9px;background:#34343b;margin:12px 0;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--gold);border-radius:9px}
+.ctl{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:8px}
+.ctl button{appearance:none;border:0;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800;font-size:15px;min-height:46px;cursor:pointer}
+.ctl .go{background:var(--gold);color:#161618;box-shadow:none}
+.ctl button:disabled{opacity:.4;cursor:default}
+.tmode{appearance:none;background:none;border:0;color:var(--pur2);font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;padding:4px 0}
+/* run of show */
+.ros{display:grid;gap:10px}
+.st{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
+.st.cur{border-color:var(--gold)}
+.st.dn{opacity:.62}
+.sh{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.tagq{min-width:44px;height:32px;padding:0 8px;border-radius:10px;display:grid;place-items:center;background:var(--card2);font:400 20px/1 'Bebas Neue',sans-serif;color:var(--mut)}
+.st.cur .tagq{background:var(--gold);color:#161618}
+.sn{font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.02em}
+.sm{font-size:13px;color:var(--mut);font-weight:700}
+.sb{appearance:none;border:0;border-radius:12px;background:var(--goldbg);box-shadow:inset 0 0 0 1.5px var(--goldln);color:var(--gold2);font-weight:800;font-size:14px;padding:9px 12px;cursor:pointer;white-space:nowrap;min-height:40px}
+.st.cur .sb{background:var(--gold);color:#161618;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:4px 10px;border-radius:99px;background:#2a1533;border:1px solid #5e2a70;font-size:12px;font-weight:700;color:#e6dcea}
+.box{background:var(--card2);border-radius:14px;padding:11px 13px}
+.box .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.box p{font-size:16px;font-weight:600;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.box.lw{background:var(--goldbg);box-shadow:inset 0 0 0 1px var(--goldln)}
+.box.lw .k{color:var(--gold2)}
+.box .none{color:var(--dim);font-weight:500;font-style:italic}
+.say{font-size:15px;color:#d9d4cc}
+.say b{color:var(--ink)}
+.tips{background:var(--goldbg);border:1.5px solid var(--goldln);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.tips ul{padding-left:18px;display:grid;gap:6px;font-size:15px;color:#d9d4cc}
+.tips b{color:var(--ink)}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:20px;text-align:center;color:var(--mut);font-size:15px}
+.upd{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dim);margin-top:14px}
+.upd button{appearance:none;background:none;border:0;color:var(--gold2);font-weight:800;font-size:13px;cursor:pointer;padding:6px 0}
+/* table mode */
+.tm{position:fixed;inset:0;z-index:30;background:#0c0c0e;display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);text-align:center}
+.tm .l{font-size:16px;font-weight:800;letter-spacing:.24em;color:var(--gold2)}
+.tm .w{font:400 40px/1 'Bebas Neue',sans-serif;margin-top:8px}
+.tm .t{align-self:center;font:400 clamp(120px,40vw,260px)/.85 'Bebas Neue',Impact,sans-serif;font-variant-numeric:tabular-nums}
+.tm.over .t{color:#f0a0a3}
+.tm .row{display:flex;gap:10px;justify-content:center}
+.tm .row button{appearance:none;border:0;border-radius:16px;background:#202024;box-shadow:inset 0 0 0 1.5px #303036;color:var(--ink);font-weight:800;font-size:16px;padding:14px 20px;cursor:pointer;min-height:50px}
+.tm .row .go{background:var(--gold);color:#161618;box-shadow:none}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:40;background:var(--gold);color:#161618;font-weight:800;font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:calc(100% - 32px)}
 </style>
 </head>
 <body>
-<div class="buzz" id="buzz" role="alertdialog" aria-labelledby="bzt" hidden><div><div class="bt" id="bzt">Time’s up</div><p>That’s the hour. Wrap it up.</p><button type="button" id="bzOk">Stop the alarm</button></div></div>
-<div class="ping" id="ping" role="status" hidden></div>
-<div class="app">
-  <div class="top" id="top">
-    <span class="back" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
-    <div class="who"><span class="live"><i></i><span id="lv">READY</span></span><span class="wn" id="wn">Your ISO · 60 min</span></div>
-    <button class="pill" type="button" id="wrapBtn">Wrap up</button>
-  </div>
-  <h1>ISO Guide</h1>
-  <p class="sub">Your plan for this ISO. Keep it moving and keep everyone in it.</p>
-  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Grab something if you can.</b> Buying a coffee or snack isn’t required, but it’s highly recommended. Some spots ask guests who don’t order to leave.</span></div>
-  <div class="clock" id="clock" aria-live="polite">
-    <div class="cr"><div class="big" id="big">60 MIN<small>left</small></div><div class="ends" id="ends">Starts when you tap</div></div>
-    <div class="seg" id="seg"></div>
-    <p class="now" id="now"><b>Now: Set up</b> · Tap Start ISO when everyone’s seated</p>
-  </div>
-  <div class="ph"><span>THE PLAN</span><span>Tap a part for tips</span></div>
-  <div class="parts" id="parts"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="tm" id="tm" hidden>
+  <div><div class="l" id="tmL">TIP-OFF</div><div class="w" id="tmW"></div></div>
+  <div class="t" id="tmT">5:00</div>
+  <div class="row"><button type="button" id="tmPause">Pause</button><button type="button" class="go" id="tmNext">Next</button><button type="button" id="tmX">Exit</button></div>
 </div>
-<div class="cta"><button type="button" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span id="nextT">Start ISO</span></button></div>
+
+<div class="app">
+  <div class="top">
+    <img src="/app/favicon-32x32.png" alt="ISO">
+    <span class="eb">ISO GUIDE · COACH</span>
+    <button class="pill" type="button" id="out" hidden>Sign out</button>
+  </div>
+
+  <!-- sign in -->
+  <section id="signin">
+    <h1>Your table</h1>
+    <p class="sub">Pick your ISO and enter the last 4 digits of your phone number. You’ll see who’s coming, what they want to ask, and what they want to leave with.</p>
+    <h2>Which ISO?</h2>
+    <div class="tables" id="tables"><div class="empty">Loading tables…</div></div>
+    <form class="pin" id="pinF" autocomplete="off">
+      <label for="pin">Last 4 digits of your phone</label>
+      <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="one-time-code">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit" id="go">Open my table</button>
+    </form>
+    <p class="fine">Only you see your players’ names and questions here. Phone numbers and emails are never shown.</p>
+  </section>
+
+  <!-- table -->
+  <section id="table" hidden>
+    <h1 id="tName">Your table</h1>
+    <p class="sub" id="tWhen"></p>
+
+    <div class="clock" id="clock" aria-live="off">
+      <div class="cl1">
+        <div><div class="seglbl" id="cL">READY</div><div class="segwho" id="cW">Tap Start when everyone’s seated</div></div>
+        <div class="big" id="cT">60:00</div>
+      </div>
+      <div class="bar"><b id="cB"></b></div>
+      <div class="ctl"><button type="button" class="go" id="bGo">Start</button><button type="button" id="bAdd">+1 min</button><button type="button" id="bNext">Next</button></div>
+      <button class="tmode" type="button" id="bTm">Table mode: put your phone in the middle ›</button>
+    </div>
+
+    <div class="tips" style="margin-top:16px">
+      <b>How to run a great table</b>
+      <ul>
+        <li><b>Players first.</b> Open with their intros, not your story.</li>
+        <li><b>One question per quarter.</b> The clock shows whose turn it is.</li>
+        <li><b>Keep answers to about 3 minutes</b>, then ask something back.</li>
+        <li><b>Get specific:</b> real numbers, real stories, what you’d do in their shoes.</li>
+        <li><b>Quiet table?</b> Call on someone by name. Silence isn’t yours to fill.</li>
+      </ul>
+    </div>
+
+    <h2>Run of show</h2>
+    <div class="ros" id="ros"></div>
+    <div class="upd"><span id="upd"></span><button type="button" id="refresh">Refresh sign-ups</button></div>
+  </section>
+</div>
 
 <script>
 {
-const P=[
- {n:'Set up',m:5,d:'Seats, phones, end time',b:['Grab a table that fits everyone, away from the speakers.','Check everyone in by name. Phones on silent.','Say the end time out loud so nobody has to check.'],say:'“We’ve got an hour. I’ll keep us on time.”'},
- {n:'Intros and icebreaker',m:10,d:'Everyone talks in the first 10 minutes',b:['Go first and keep it short. They’ll match your length.','Name, what you’re building, one word for how it’s going.'],say:'“What’s one thing you’re building or stuck on right now?”'},
- {n:'Their questions',m:30,d:'Every player gets the floor',b:['Go around the table. Each player asks the question they came for.','Ask one follow-up before moving on.','Watch the clock so nobody gets skipped.'],say:'“Who’s up first? Hit me with the question you came here for.”'},
- {n:'Open floor',m:10,d:'Anything goes',b:['Résumés, salary, burnout, what the job is really like.','Let the quiet ones go first.','Share one real resource: a link, a template, a contact.'],say:'“Anything you’ve been scared to ask someone in this field?”'},
- {n:'Wrap up',m:5,d:'Takeaways and next steps',b:['Each player says one takeaway and one thing they’ll do this week.','Swap LinkedIns if everyone’s down. Ask before a group photo.','Send the feedback form after.'],say:'“One thing you’re taking with you, and one thing you’ll do this week.”'}
-];
-const TOTAL=P.reduce((a,p)=>a+p.m,0)*60000;
-const K='iso-hostguide-v1';let S={start:0,pausedAt:0,paused:0,cur:0,open:0,rung:{},buzzed:false};
-try{const s=JSON.parse(localStorage.getItem(K));if(s)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const at=i=>P.slice(0,i).reduce((a,p)=>a+p.m,0)*60000;
-const el=()=>S.start?Math.max(0,(S.pausedAt||Date.now())-S.start-S.paused):0;
-const clock=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
-$('seg').innerHTML=P.map(p=>`<i style="--w:${p.m}"><b></b></i>`).join('');
-function parts(){
-  $('parts').innerHTML=P.map((p,i)=>{const dn=S.start&&i<S.cur,cur=S.start&&i===S.cur;return `<div class="pt${dn?' dn':''}${cur?' cur':''}"><button class="ph2" type="button" data-i="${i}" aria-expanded="${S.open===i}"><span class="nm">${dn?CK:i+1}</span><span><span class="pn">${esc(p.n)}</span><span class="pd">${p.m} min · ${esc(p.d)}</span></span><span class="st">${dn?'DONE':cur?'NOW':''}</span></button><div class="pb" ${S.open===i?'':'hidden'}><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div><div class="eb">TRY SAYING</div><b>${esc(p.say)}</b></div></div></div></div>`}).join('');
-  document.querySelectorAll('.ph2').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.open=S.open===i?-1:i;save();parts()});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='iso-coach-v2';
+let A={};try{A=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const saveA=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}};
+let T=null,players=[],S=null,off=0,sel=A.slug||'';
+const now=()=>Date.now()+off;
+const MIN=60000;
+
+async function api(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let d={};try{d=await r.json()}catch(e){}
+  if(d&&d.now)off=d.now-Date.now();
+  return [r.status,d];
 }
-let AC=null;function beep(f,d,w){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(w||0);o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
-const buzzV=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-let ring=null;function alarm(){$('buzz').hidden=false;const r=()=>{for(let i=0;i<4;i++)beep(880,.18,i*.25)};r();ring=setInterval(r,1500);buzzV([400,200,400,200,400])}
-$('bzOk').onclick=()=>{clearInterval(ring);ring=null;$('buzz').hidden=true;S.buzzed=true;save()};
-let pt;function ping(m){$('ping').textContent=m;$('ping').hidden=false;beep(660,.25);beep(990,.35,.28);buzzV(300);clearTimeout(pt);pt=setTimeout(()=>$('ping').hidden=true,7000)}
-let wl=null;async function wake(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.start&&!S.pausedAt)wake()});
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,6000)}
+
+/* ---------- sign in ---------- */
+async function tables(){
+  try{
+    const r=await fetch('/claimaseat/coaches.json',{cache:'no-store'});const d=await r.json();
+    const list=Object.values(d.tables||{});
+    $('tables').innerHTML=list.map(t=>`<button class="tb" type="button" data-s="${esc(t.slug)}" aria-pressed="${t.slug===sel}"><b>${esc(t.name)}</b><span>${esc(t.day)} · ${esc(t.time)} · ${esc(t.area)}</span></button>`).join('')||'<div class="empty">No tables yet.</div>';
+    $('tables').querySelectorAll('.tb').forEach(b=>b.onclick=()=>{sel=b.dataset.s;$('tables').querySelectorAll('.tb').forEach(x=>x.setAttribute('aria-pressed',x===b));$('err').textContent='';$('pin').focus()});
+  }catch(e){$('tables').innerHTML='<div class="empty">Couldn’t load tables. Check your connection.</div>'}
+}
+const ERR={wrong_pin:'That’s not the right number for this table.',too_many:'Too many tries. Wait 15 minutes and try again.',pins_not_configured:'Coach sign-in isn’t switched on yet. Text Anis.',no_table:'Pick your ISO above.',tally_unavailable:'Couldn’t reach sign-ups right now. Try again in a minute.'};
+$('pinF').onsubmit=async e=>{
+  e.preventDefault();const pin=$('pin').value.replace(/\D/g,'');
+  if(!sel){$('err').textContent='Pick your ISO first.';return}
+  if(pin.length!==4){$('err').textContent='Enter 4 digits.';return}
+  $('go').disabled=true;$('go').textContent='Opening…';
+  const ok=await open(sel,pin);
+  $('go').disabled=false;$('go').textContent='Open my table';
+  if(ok){A={slug:sel,pin};saveA()}
+};
+$('out').onclick=()=>{A={};saveA();T=null;S=null;$('table').hidden=true;$('signin').hidden=false;$('out').hidden=true;$('pin').value='';tables()};
+
+/* ---------- table ---------- */
+async function open(slug,pin){
+  let s,d;try{[s,d]=await api('/api/table',{coach:slug,pin})}catch(e){$('err').textContent='No connection. Try again.';return false}
+  if(s!==200){$('err').textContent=ERR[d.error]||'Something went wrong. Try again.';return false}
+  T=d.table;players=d.players||[];A={slug,pin};
+  $('signin').hidden=true;$('table').hidden=false;$('out').hidden=false;
+  $('tName').textContent=T.first+'’s table';
+  $('tWhen').textContent=`${T.day} · ${T.time} · ${T.area}`;
+  $('upd').textContent=`${players.length} of 4 seats · updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}`;
+  const fresh=plan();
+  const c=d.clock;
+  // Keep a clock that's already running for this lineup; otherwise start from the plan.
+  if(c&&c.segs&&c.i!==-1&&c.i!==-2&&c.segs.length===fresh.segs.length)S=c;
+  else if(!S||S.i===-1||S.segs.length!==fresh.segs.length)S=fresh;
+  ros();tick();
+  return true;
+}
+function qLen(){const n=players.length||4;return Math.max(8,Math.min(25,Math.floor(50/n)))*MIN}
+function plan(){
+  const q=qLen();
+  return {v:1,i:-1,start:0,paused:0,pausedAt:0,segs:[{k:'tip',label:'Tip-off',dur:5*MIN},...players.map((p,i)=>({k:'q',label:'Q'+(i+1),dur:q,who:p.id})),{k:'post',label:'Postgame',dur:5*MIN}]};
+}
+const nameOf=id=>{const p=players.find(x=>x.id===id);return p?(p.first+(p.initial?' '+p.initial:'')):''};
+function segTitle(g){if(!g)return '';if(g.k==='tip')return 'Intros';if(g.k==='post')return 'Takeaways';return nameOf(g.who)+'’s question'}
+
+function ros(){
+  const q=qLen()/MIN;
+  const cur=S?S.i:-1;
+  const stCls=i=>i===cur?' cur':(cur>i||cur===-2)?' dn':'';
+  const btn=(i,txt)=>`<button class="sb" type="button" data-i="${i}">${i===cur?'Now':txt}</button>`;
+  let h=`<div class="st${stCls(0)}"><div class="sh"><span class="tagq">TIP</span><div><div class="sn">Tip-off · Intros</div><div class="sm">5 min · everyone talks first</div></div>${btn(0,'Start')}</div>
+  <p class="say">Go around the table. <b>60 seconds each:</b> name, school, what you’re going after, and the question you came with.</p>
+  <p class="say"><b>Try saying:</b> “Before I talk, I want to hear from you. Quick intros: who you are and what you came for.”</p></div>`;
+  if(!players.length)h+=`<div class="empty">No one has signed up yet. Tap Refresh sign-ups closer to the day.</div>`;
+  players.forEach((p,i)=>{
+    const si=i+1;
+    h+=`<div class="st${stCls(si)}"><div class="sh"><span class="tagq">Q${si}</span><div><div class="sn">${esc(p.first)} ${esc(p.initial)}</div><div class="sm">${q} min${p.stage?' · '+esc(p.stage):''}</div></div>${btn(si,'Start Q'+si)}</div>
+    ${p.topics&&p.topics.length?`<div class="chips">${p.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    <div class="box"><div class="k">THEIR QUESTION</div><p>${p.question?esc(p.question):'<span class="none">No question written</span>'}</p></div>
+    <div class="box lw"><div class="k">WANTS TO LEAVE WITH</div><p>${p.leaveWith?esc(p.leaveWith):'<span class="none">Not added yet. Ask them during intros.</span>'}</p></div></div>`;
+  });
+  const pi=players.length+1;
+  h+=`<div class="st${stCls(pi)}"><div class="sh"><span class="tagq">END</span><div><div class="sn">Postgame</div><div class="sm">5 min · takeaways</div></div>${btn(pi,'Start')}</div>
+  <p class="say">Each player says <b>one thing they’ll do this week</b> because of today. Swap LinkedIns if everyone’s down.</p></div>`;
+  $('ros').innerHTML=h;
+  $('ros').querySelectorAll('.sb').forEach(b=>b.onclick=()=>startSeg(+b.dataset.i));
+}
+
+/* ---------- clock ---------- */
+const el=()=>S&&S.i>=0?((S.pausedAt||now())-S.start-S.paused):0;
+const left=()=>S&&S.i>=0?S.segs[S.i].dur-el():0;
+const fmt=ms=>{const neg=ms<0;ms=Math.abs(ms);const s=Math.round(ms/1000),m=Math.floor(s/60);return (neg?'+':'')+m+':'+String(s%60).padStart(2,'0')};
+let pushing=null;
+async function push(){
+  if(!T)return;const body={coach:A.slug,pin:A.pin,state:S};
+  try{const [s,d]=await api('/api/clock',body);if(s!==200)toast(d.error==='pins_not_configured'?'Clock sync is off. Your clock still works here.':'Couldn’t sync the clock to players.')}catch(e){toast('Offline. The clock still runs here.')}
+}
+let rung={};
+function startSeg(i){
+  if(!S)return;
+  if(i>=S.segs.length){S.i=-2;S.pausedAt=0;push();ros();tick();toast('That’s the ISO. Send the feedback forms.');return}
+  S.i=i;S.start=now();S.paused=0;S.pausedAt=0;rung[i]=0;
+  beep(523,.12);wake();push();ros();tick();
+  const c=document.querySelector('.st.cur');if(c&&i>0)window.scrollTo({top:c.getBoundingClientRect().top+scrollY-230,behavior:'smooth'});
+}
+function toggle(){
+  if(!S)return;
+  if(S.i<0){startSeg(0);return}
+  if(S.pausedAt){S.paused+=now()-S.pausedAt;S.pausedAt=0;wake()}else S.pausedAt=now();
+  push();tick();
+}
+function addMin(){if(!S||S.i<0)return;S.segs[S.i].dur+=MIN;rung[S.i]=0;push();tick()}
+function next(){if(!S)return;startSeg(S.i<0?0:S.i+1)}
+$('bGo').onclick=toggle;$('bAdd').onclick=addMin;$('bNext').onclick=next;
+$('tmPause').onclick=toggle;$('tmNext').onclick=next;
+$('bTm').onclick=()=>{$('tm').hidden=false;wake();tick()};$('tmX').onclick=()=>{$('tm').hidden=true};
+
 function tick(){
-  const e=el(),left=Math.max(0,TOTAL-e),running=S.start&&!S.pausedAt;
-  $('top').classList.toggle('on',!!running);$('lv').textContent=!S.start?'READY':S.pausedAt?'PAUSED':'LIVE';
-  if(S.start)$('wn').textContent='Your ISO · '+clock(S.start);
-  $('big').innerHTML=(left>=60000?Math.ceil(left/60000)+' MIN':Math.ceil(left/1000)+' SEC')+'<small>'+(S.start?'left of 60':'left')+'</small>';
-  $('ends').textContent=S.start?(S.pausedAt?'Paused':'Ends '+clock(Date.now()+left)):'60 min total';
-  $('clock').classList.toggle('over',S.start&&left===0);
-  document.querySelectorAll('.seg i').forEach((s,i)=>{const a=at(i),len=P[i].m*60000,b=s.firstChild;s.classList.toggle('dn',!!S.start&&i<S.cur);b.style.width=!S.start||i!==S.cur?'0':Math.min(100,Math.max(0,(e-a)/len*100))+'%'});
-  const p=P[S.cur],pend=at(S.cur)+p.m*60000;
-  $('now').innerHTML=!S.start?'<b>Now: Set up</b> · Tap Start ISO when everyone’s seated':`<b>Now: ${esc(p.n)}</b> · `+(e<pend?Math.ceil((pend-e)/60000)+' min left in this part':'Over by '+Math.ceil((e-pend)/60000)+' min');
-  $('nextT').textContent=!S.start?'Start ISO':S.cur<P.length-1?'Next: '+P[S.cur+1].n:'Finish ISO';
-  if(running){P.forEach((q,i)=>{const end=at(i)+q.m*60000;if(!S.rung[i]&&e>=end&&end<TOTAL){S.rung[i]=1;save();ping(i===S.cur?'Time for '+P[i+1].n:P[i].n+' time is up')}});
-    if(left===0&&!S.buzzed&&!ring)alarm()}
+  if(!S||!T)return;
+  const g=S.i>=0?S.segs[S.i]:null,l=left(),running=g&&!S.pausedAt;
+  const total=S.segs.reduce((a,x)=>a+x.dur,0);
+  let lbl,who,t;
+  if(S.i===-2){lbl='FINAL';who='Send the feedback forms';t='0:00'}
+  else if(!g){lbl='READY';who='Tap Start when everyone’s seated';t=fmt(total)}
+  else{lbl=(g.k==='q'?g.label+' · ':'')+(g.k==='tip'?'TIP-OFF':g.k==='post'?'POSTGAME':'QUARTER')+(S.pausedAt?' · PAUSED':'');who=segTitle(g);t=fmt(l)}
+  $('cL').textContent=lbl;$('cW').textContent=who;$('cT').textContent=t;
+  $('cB').style.width=g?Math.min(100,Math.max(0,el()/g.dur*100))+'%':'0';
+  $('clock').classList.toggle('run',!!running&&l>0);$('clock').classList.toggle('over',!!g&&l<=0);
+  $('bGo').textContent=!g?'Start':S.pausedAt?'Resume':'Pause';
+  const nx=S.i<0?'Next':S.i>=S.segs.length-1?'Finish':'Next';$('bNext').textContent=nx;$('tmNext').textContent=nx;$('bNext').disabled=S.i<0||S.i===-2;$('bAdd').disabled=!g;
+  $('tmL').textContent=lbl;$('tmW').textContent=who;$('tmT').textContent=t;$('tmPause').textContent=S.pausedAt?'Resume':'Pause';
+  $('tm').classList.toggle('over',!!g&&l<=0);
+  if(running&&l<=0&&!rung[S.i]){rung[S.i]=1;const n=S.segs[S.i+1];alarm(n?'Time. Next up: '+(n.k==='q'?segTitle(n):n.label):'Time. That’s the hour.')}
 }
-function go(i){S.cur=Math.min(P.length-1,i);S.open=S.cur;save();parts();tick()}
-$('next').onclick=()=>{if(!S.start){beep(523,.12);S.start=Date.now();S.paused=0;S.pausedAt=0;S.rung={};S.buzzed=false;wake();go(0);return}
-  if(S.cur<P.length-1){go(S.cur+1);window.scrollTo({top:document.querySelector('.pt.cur').offsetTop-140,behavior:'smooth'})}else wrap()};
-let armed=false;function wrap(){if(!S.start)return;if(!armed){armed=true;$('wrapBtn').textContent='Tap to end';setTimeout(()=>{armed=false;$('wrapBtn').textContent='Wrap up'},3000);if(S.cur<P.length-1)go(P.length-1);return}
-  armed=false;$('wrapBtn').textContent='Wrap up';clearInterval(ring);ring=null;$('buzz').hidden=true;S={start:0,pausedAt:0,paused:0,cur:0,open:0,rung:{},buzzed:false};save();parts();tick();window.scrollTo({top:0,behavior:'smooth'})}
-$('wrapBtn').onclick=wrap;
-$('big').onclick=()=>{if(!S.start)return;if(S.pausedAt){S.paused+=Date.now()-S.pausedAt;S.pausedAt=0;wake()}else S.pausedAt=Date.now();save();tick()};
-$('big').title='Tap to pause';
-parts();tick();setInterval(tick,1000);
+let AC=null;function beep(f,d,w){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(w||0);o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function alarm(m){toast(m);for(let i=0;i<3;i++)beep(880,.18,i*.25);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+let wl=null;async function wake(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S&&S.i>=0&&!S.pausedAt)wake()});
+$('refresh').onclick=async()=>{if(!A.slug)return;$('refresh').textContent='Refreshing…';await open(A.slug,A.pin);$('refresh').textContent='Refresh sign-ups'};
+setInterval(tick,250);
+
+if(A.slug&&A.pin){$('signin').hidden=true;open(A.slug,A.pin).then(ok=>{if(!ok){$('signin').hidden=false;tables()}})}else tables();
 }
 </script>
 </body>
