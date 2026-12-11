@@ -3,11 +3,12 @@
  *
  * The coach guide's view of a table: who signed up (first name and last initial),
  * where they are, what they want to talk about, their question, what they want to
- * leave with, and the shared clock. Never phone numbers or emails.
+ * leave with, a link to their resume if they attached one, and the shared clock.
+ * Never phone numbers or emails from the sign-up form.
  */
 import {
   json, readBody, tableFor, publicTable, db, tryKey, tooMany, miss, hit, coachPin, pinOk,
-  signups, withPrep, playerId, readClock,
+  signups, withPrep, playerId, readClock, sweepResumes, resumeMeta, resumeToken,
 } from '../../lib/isoTable.js';
 
 export async function onRequest({ request, env }) {
@@ -40,11 +41,20 @@ export async function onRequest({ request, env }) {
   } catch (_) {
     return json({ error: 'tally_unavailable' }, 502);
   }
+  let files = new Map();
+  if (DB) {
+    await sweepResumes(DB);
+    files = await resumeMeta(DB, slug);
+  }
   const out = await Promise.all(
-    players.map(async (p) => ({
-      id: await playerId(slug, p.sid),
-      first: p.first, initial: p.initial, stage: p.stage, topics: p.topics, question: p.question, leaveWith: p.leaveWith,
-    })),
+    players.map(async (p) => {
+      const f = files.get(p.sid);
+      return {
+        id: await playerId(slug, p.sid),
+        first: p.first, initial: p.initial, stage: p.stage, topics: p.topics, question: p.question, leaveWith: p.leaveWith,
+        resume: f ? { name: f.name, size: f.size, url: '/api/resume?t=' + (await resumeToken(DB, slug, p.sid)) } : null,
+      };
+    }),
   );
   return json({ table: publicTable(t), players: out, clock: await readClock(DB, slug), now: Date.now() });
 }
