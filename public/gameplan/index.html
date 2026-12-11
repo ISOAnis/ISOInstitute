@@ -196,6 +196,9 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 .rbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .rbtn svg{width:20px;height:20px;flex:none}
 .rbtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sout{appearance:none;background:none;border:1.5px solid var(--line);border-radius:10px;color:var(--mut);font:800 13px/1 Manrope,sans-serif;padding:8px 12px;min-height:36px;cursor:pointer}
+.sout:hover{color:var(--ink);border-color:var(--mut)}
 .seat .lnk{appearance:none;background:none;border:0;color:var(--dim);font:700 13px Manrope,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
 .pclk{margin:6px 0 6px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
 .pclk.mine{border-color:var(--gold);background:linear-gradient(160deg,#2b2419,#1c1c20 70%)}
@@ -423,7 +426,7 @@ function seat(){
     return;
   }
   const m=d.me;e.className='seat ok';
-  e.innerHTML=`<div class="eb">✓ SEAT CONFIRMED</div><h3>You’re in, ${esc(m.first)}</h3>
+  e.innerHTML=`<div class="shd"><div class="eb">✓ SEAT CONFIRMED</div><button class="sout" type="button" id="sOut">Sign out</button></div><h3>You’re in, ${esc(m.first)}</h3>
   ${m.question?`<div class="mini"><div class="k">YOUR QUESTION</div><p>${esc(m.question)}</p></div>`:''}
   <label class="lbl" for="lw">WHAT DO YOU WANT TO LEAVE WITH TODAY?</label>
   <textarea id="lw" maxlength="500" placeholder="Feedback on my resume, a plan for landing a big tech internship…">${esc(m.leaveWith||'')}</textarea>
@@ -431,14 +434,14 @@ function seat(){
   <button class="btn" type="button" id="lwS">${m.leaveWith?'Update':'Send to '+esc(c.n.split(' ')[0])}</button>
   <div class="err" id="sE" role="alert"></div>
   <div class="rup${wantsR(m)?' hot':''}" id="rup"></div>
-  <button class="lnk" type="button" id="sOut">Not you? Use a different number</button>`;
+`;
   rupRender();
   $('lwS').onclick=async()=>{const v=$('lw').value.trim();$('lwS').disabled=true;$('sE').textContent='';
     let s,r;try{[s,r]=await meApi({coach:all.cur,last4:d.p4,leaveWith:v})}catch(x){s=0}
     $('lwS').disabled=false;
     if(s===200){m.leaveWith=r.me.leaveWith;save();$('lwS').textContent='Sent ✓';setTimeout(()=>{if($('lwS'))$('lwS').textContent='Update'},2500)}
     else $('sE').textContent=(r&&MERR[r.error])||'Couldn’t send. Try again.'};
-  $('sOut').onclick=()=>{delete d.me;delete d.p4;save();render()};
+  $('sOut').onclick=()=>{const me=d.me,p4=d.p4;delete d.me;delete d.p4;save();render();toast('Signed out.',()=>{d.me=me;d.p4=p4;save();render()})};
 }
 
 /* ---- resume: goes straight to the coach guide ---- */
