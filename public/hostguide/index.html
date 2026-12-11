@@ -88,6 +88,19 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
 .box p{font-size:16px;font-weight:600;margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
 .box.lw{background:var(--goldbg);box-shadow:inset 0 0 0 1px var(--goldln)}
 .box.lw .k{color:var(--gold2)}
+.ci{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.cih{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.ci .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.ci .code{font:400 46px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.18em;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:4px}
+.cin{font-size:14px;font-weight:800;color:var(--mut);padding-bottom:6px}
+.cin.all{color:var(--grn)}
+.ci p{font-size:14px;color:var(--mut)}
+.ciw{display:flex;flex-wrap:wrap;gap:6px}
+.ciw span{padding:6px 10px;border-radius:99px;font-size:13px;font-weight:700;color:var(--dim);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ciw span.y{color:#0f2a1b;background:var(--grn);box-shadow:none}
+.hr{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:rgba(92,201,138,.16);color:var(--grn);font:800 12px/1.4 Manrope,sans-serif;letter-spacing:.02em;vertical-align:middle}
+.tmc{font-size:15px;font-weight:800;letter-spacing:.18em;color:var(--mut);margin-top:14px}
+.tmc b{color:var(--ink);font:400 28px/1 'Bebas Neue',sans-serif;letter-spacing:.2em;margin-left:6px;vertical-align:-3px}
 .box .none{color:var(--dim);font-weight:500;font-style:italic}
 .rz{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 1.5px rgba(199,125,219,.55);color:var(--ink);text-decoration:none;min-height:52px}
 .rz svg{width:22px;height:22px;flex:none;color:var(--pur2)}
@@ -120,7 +133,7 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
 <div class="toast" id="toast" role="status" hidden></div>
 
 <div class="tm" id="tm" hidden>
-  <div><div class="l" id="tmL">TIP-OFF</div><div class="w" id="tmW"></div></div>
+  <div><div class="l" id="tmL">TIP-OFF</div><div class="w" id="tmW"></div><div class="tmc" id="tmCi" hidden>CHECK-IN CODE<b id="tmC"></b></div></div>
   <div class="t" id="tmT">5:00</div>
   <div class="row"><button type="button" id="tmPause">Pause</button><button type="button" class="go" id="tmNext">Next</button><button type="button" id="tmX">Exit</button></div>
 </div>
@@ -162,6 +175,12 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
       <div class="crow"><button class="tmode" type="button" id="bTm">Table mode: put your phone in the middle ›</button><button class="rst" type="button" id="bRst" hidden>Reset clock</button></div>
     </div>
 
+    <div class="ci" id="ci" hidden>
+      <div class="cih"><div><div class="k">CHECK-IN CODE</div><div class="code" id="ciC">----</div></div><div class="cin" id="ciN"></div></div>
+      <p>Read it out at Tip-off. Players enter it under <b>At the table</b> in their Game Plan.</p>
+      <div class="ciw" id="ciW"></div>
+    </div>
+
     <div class="tips" style="margin-top:16px">
       <b>How to run a great table</b>
       <ul>
@@ -187,7 +206,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const K='iso-coach-v2';
 let A={};try{A=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const saveA=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}};
-let T=null,players=[],S=null,off=0,sel=A.slug||'';
+let T=null,players=[],S=null,off=0,sel=A.slug||'',CODE=null;
 const now=()=>Date.now()+off;
 const MIN=60000;
 
@@ -224,7 +243,7 @@ $('out').onclick=()=>{A={};saveA();T=null;S=null;$('table').hidden=true;$('signi
 async function open(slug,pin){
   let s,d;try{[s,d]=await api('/api/table',{coach:slug,pin})}catch(e){$('err').textContent='No connection. Try again.';return false}
   if(s!==200){$('err').textContent=ERR[d.error]||'Something went wrong. Try again.';return false}
-  T=d.table;players=d.players||[];A={slug,pin};
+  T=d.table;players=d.players||[];A={slug,pin};CODE=d.checkin||null;ciRender();
   $('signin').hidden=true;$('table').hidden=false;$('out').hidden=false;
   $('tName').textContent=T.first+'’s table';
   $('tWhen').textContent=`${T.day} · ${T.time} · ${T.area}`;
@@ -252,12 +271,13 @@ function ros(){
   const stCls=i=>i===cur?' cur':(cur>i||cur===-2)?' dn':'';
   const btn=(i,txt)=>`<button class="sb" type="button" data-i="${i}">${i===cur?'Now':txt}</button>`;
   let h=`<div class="st${stCls(0)}"><div class="sh"><span class="tagq">TIP</span><div><div class="sn">Tip-off · Intros</div><div class="sm">5 min · everyone talks first</div></div>${btn(0,'Start')}</div>
+  ${CODE?`<p class="say"><b>First, check-in:</b> read out the code <b>${esc(CODE)}</b>. Players enter it under At the table.</p>`:''}
   <p class="say">Go around the table. <b>60 seconds each:</b> name, school, what you’re going after, and the question you came with.</p>
   <p class="say"><b>Try saying:</b> “Before I talk, I want to hear from you. Quick intros: who you are and what you came for.”</p></div>`;
   if(!players.length)h+=`<div class="empty">No one has signed up yet. Tap Refresh sign-ups closer to the day.</div>`;
   players.forEach((p,i)=>{
     const si=i+1;
-    h+=`<div class="st${stCls(si)}"><div class="sh"><span class="tagq">Q${si}</span><div><div class="sn">${esc(p.first)} ${esc(p.initial)}</div><div class="sm">${q} min${p.stage?' · '+esc(p.stage):''}</div></div>${btn(si,'Start Q'+si)}</div>
+    h+=`<div class="st${stCls(si)}"><div class="sh"><span class="tagq">Q${si}</span><div><div class="sn">${esc(p.first)} ${esc(p.initial)}${p.here?'<span class="hr">✓ Here</span>':''}</div><div class="sm">${q} min${p.stage?' · '+esc(p.stage):''}</div></div>${btn(si,'Start Q'+si)}</div>
     ${p.topics&&p.topics.length?`<div class="chips">${p.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
     <div class="box"><div class="k">THEIR QUESTION</div><p>${p.question?esc(p.question):'<span class="none">No question written</span>'}</p></div>
     <div class="box lw"><div class="k">WANTS TO LEAVE WITH</div><p>${p.leaveWith?esc(p.leaveWith):'<span class="none">Not added yet. Ask them during intros.</span>'}</p></div>
@@ -269,6 +289,25 @@ function ros(){
   $('ros').innerHTML=h;
   $('ros').querySelectorAll('.sb').forEach(b=>b.onclick=()=>startSeg(+b.dataset.i));
 }
+
+/* ---------- check-in ---------- */
+function ciRender(){
+  const ok=!!CODE;$('ci').hidden=!ok;$('tmCi').hidden=!ok;if(!ok)return;
+  $('ciC').textContent=CODE;$('tmC').textContent=CODE;
+  const n=players.filter(p=>p.here).length;
+  $('ciN').textContent=players.length?`${n} of ${players.length} here`:'';$('ciN').classList.toggle('all',!!players.length&&n===players.length);
+  $('ciW').innerHTML=players.map(p=>`<span class="${p.here?'y':''}">${p.here?'✓ ':''}${esc(p.first)} ${esc(p.initial)}</span>`).join('');
+}
+async function pullHere(){
+  if(!T||!A.slug||document.visibilityState!=='visible'||$('table').hidden)return;
+  try{const [s,d]=await api('/api/checkin',{coach:A.slug,pin:A.pin});if(s!==200||!d)return;
+    const ids=new Set(d.here||[]);let ch=d.code&&d.code!==CODE;if(d.code)CODE=d.code;
+    players.forEach(p=>{const h=ids.has(p.id);if(!!p.here!==h){p.here=h;ch=true}});
+    if(ch){ciRender();ros()}
+  }catch(e){}
+}
+setInterval(pullHere,8000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullHere()});
 
 /* ---------- clock ---------- */
 const el=()=>S&&S.i>=0?((S.pausedAt||now())-S.start-S.paused):0;

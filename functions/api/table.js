@@ -8,7 +8,7 @@
  */
 import {
   json, readBody, tableFor, publicTable, db, tryKey, tooMany, miss, hit, coachPin, pinOk,
-  signups, withPrep, playerId, readClock, sweepResumes, resumeMeta, resumeToken,
+  signups, withPrep, playerId, readClock, sweepResumes, resumeMeta, resumeToken, checkinCode, hereMap,
 } from '../../lib/isoTable.js';
 
 export async function onRequest({ request, env }) {
@@ -41,10 +41,12 @@ export async function onRequest({ request, env }) {
   } catch (_) {
     return json({ error: 'tally_unavailable' }, 502);
   }
-  let files = new Map();
+  let files = new Map(), here = new Map(), code = null;
   if (DB) {
     await sweepResumes(DB);
     files = await resumeMeta(DB, slug);
+    here = await hereMap(DB, slug);
+    code = await checkinCode(DB, slug, want);
   }
   const out = await Promise.all(
     players.map(async (p) => {
@@ -52,9 +54,10 @@ export async function onRequest({ request, env }) {
       return {
         id: await playerId(slug, p.sid),
         first: p.first, initial: p.initial, stage: p.stage, topics: p.topics, question: p.question, leaveWith: p.leaveWith,
+        here: here.has(p.sid),
         resume: f ? { name: f.name, size: f.size, url: '/api/resume?t=' + (await resumeToken(DB, slug, p.sid)) } : null,
       };
     }),
   );
-  return json({ table: publicTable(t), players: out, clock: await readClock(DB, slug), now: Date.now() });
+  return json({ table: publicTable(t), players: out, checkin: code, clock: await readClock(DB, slug), now: Date.now() });
 }

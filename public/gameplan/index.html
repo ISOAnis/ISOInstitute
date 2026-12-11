@@ -199,6 +199,15 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 .shd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sout{appearance:none;background:none;border:1.5px solid var(--line);border-radius:10px;color:var(--mut);font:800 13px/1 Manrope,sans-serif;padding:8px 12px;min-height:36px;cursor:pointer}
 .sout:hover{color:var(--ink);border-color:var(--mut)}
+.chk{margin:6px 0 10px;background:var(--card);border:1.5px solid rgba(199,125,219,.55);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
+.chk .k{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--pur2)}
+.chk p{font-size:14px;color:var(--mut)}
+.chk .row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.chk input{font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.35em;text-align:center}
+.chk .err{color:#f0a0a3;font-size:13px;font-weight:700}
+.chk.ok{border-color:rgba(92,201,138,.55);background:rgba(92,201,138,.08);gap:4px;padding:12px 16px}
+.chk.ok .k{color:var(--grn)}
+.chk.ok b{font-size:16px}
 .seat .lnk{appearance:none;background:none;border:0;color:var(--dim);font:700 13px Manrope,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
 .pclk{margin:6px 0 6px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
 .pclk.mine{border-color:var(--gold);background:linear-gradient(160deg,#2b2419,#1c1c20 70%)}
@@ -246,6 +255,7 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 
     <section class="view" id="v-live" hidden>
       <h2>At the table</h2>
+      <div class="chk" id="chk"></div>
       <div class="pclk" id="pclk"><div class="r"><div><div class="l" id="pkL">SHOT CLOCK</div><div class="w" id="pkW">Starts when your coach tips off</div></div><div class="t" id="pkT">--:--</div></div><div class="b"><i id="pkB"></i></div></div>
       <div class="prog"><span id="pc">0 of 0 asked</span><i><b id="pb"></b></i></div>
       <div class="live" id="live"></div>
@@ -444,6 +454,21 @@ function seat(){
   $('sOut').onclick=()=>{const me=d.me,p4=d.p4;delete d.me;delete d.p4;save();render();toast('Signed out.',()=>{d.me=me;d.p4=p4;save();render()})};
 }
 
+/* ---- check in at the table with the code the coach reads out ---- */
+const CERR={wrong_code:'That’s not the code. Ask your coach to read it again.',too_many:'Too many tries. Wait 15 minutes.',not_found:'Sign in again in Prep with the phone you signed up with.'};
+function chk(){
+  const d=D(),c=C.find(x=>x.k===all.cur),e=$('chk');if(!e||!c)return;const fn=esc(c.n.split(' ')[0]);
+  if(!d.me){e.className='chk';e.innerHTML=`<div class="k">CHECK IN</div><p>Sign in with the last 4 of your phone in Prep first, then check in here with ${fn}’s code.</p><button class="btn ghost" type="button" id="chkGo">Go to Prep</button>`;$('chkGo').onclick=()=>show('prep');return}
+  if(d.me.here){e.className='chk ok';e.innerHTML=`<div class="k">✓ CHECKED IN · ${new Date(d.me.here).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</div><b>You’re at ${fn}’s table</b>`;return}
+  e.className='chk';
+  e.innerHTML=`<div class="k">CHECK IN</div><p>${fn} reads out a 4-digit code at Tip-off. Enter it to check in.</p><form class="row" id="chkF"><input type="text" id="chkC" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Check-in code"><button class="btn" type="submit">Check in</button></form><div class="err" id="chkE" role="alert"></div>`;
+  $('chkF').onsubmit=async ev=>{ev.preventDefault();const v=$('chkC').value.replace(/\D/g,'');if(v.length!==4){$('chkE').textContent='Enter the 4 digits.';return}
+    $('chkE').textContent='Checking in…';let s=0,r={};
+    try{const res=await fetch('/api/checkin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({coach:all.cur,last4:d.p4,code:v})});s=res.status;try{r=await res.json()}catch(x){}}catch(x){}
+    if(s===200){d.me.here=r.here;save();chk();try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}}
+    else $('chkE').textContent=(r&&CERR[r.error])||'Couldn’t check in. Try again.'};
+}
+
 /* ---- resume: goes straight to the coach guide ---- */
 function wantsR(m){return (m.topics||[]).some(t=>/r[eé]sum/i.test(t))||/r[eé]sum/i.test(m.leaveWith||'')}
 function rupRender(msg){
@@ -499,7 +524,7 @@ setInterval(ptick,250);
 function startPoll(){clearInterval(ckPoll);pullClock();ckPoll=setInterval(pullClock,3000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('v-live').hidden)startPoll()});
 
-function render(){coach();seat();qs();live();fields()}
+function render(){coach();seat();chk();qs();live();fields()}
 $('addF').onsubmit=e=>{e.preventDefault();const v=$('addQ').value.trim();if(!v)return;D().qs.unshift({id:uid(),q:v,asked:false,note:''});$('addQ').value='';save();render();$('addQ').focus()};
 let tt;function toast(m,fn){$('tmsg').textContent=m;$('toast').hidden=false;$('undo').onclick=()=>{fn();$('toast').hidden=true};clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 const views=['prep','live','wrap'];
