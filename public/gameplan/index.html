@@ -165,6 +165,28 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 .tab svg{width:22px;height:22px}
 .tab[aria-selected=true]{color:var(--gold)}
 .note{font-size:13px;color:var(--dim);margin-top:18px;text-align:center}
+.seat{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
+.seat.ok{border-color:rgba(92,201,138,.55)}
+.seat .eb{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--pur2)}
+.seat.ok .eb{color:var(--grn)}
+.seat h3{font:400 26px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em}
+.seat p{font-size:14px;color:var(--mut)}
+.seat .row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.seat input.d4{font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.35em;text-align:center}
+.seat .err{color:#f0a0a3;font-size:13px;font-weight:700;min-height:0}
+.mini{background:var(--card2);border-radius:14px;padding:10px 12px}
+.mini .k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--dim)}
+.mini p{font-size:15px;color:var(--ink);font-weight:600;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.seat .lnk{appearance:none;background:none;border:0;color:var(--dim);font:700 13px Manrope,sans-serif;cursor:pointer;justify-self:start;padding:4px 0}
+.pclk{margin:6px 0 6px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
+.pclk.mine{border-color:var(--gold);background:linear-gradient(160deg,#2b2419,#1c1c20 70%)}
+.pclk .r{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pclk .l{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold2)}
+.pclk .w{font-size:15px;font-weight:800;margin-top:2px}
+.pclk .t{font:400 52px/.85 'Bebas Neue',Impact,sans-serif;font-variant-numeric:tabular-nums}
+.pclk.over .t{color:#f0a0a3}
+.pclk .b{height:6px;border-radius:9px;background:#34343b;margin-top:12px;overflow:hidden}
+.pclk .b i{display:block;height:100%;width:0;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -186,6 +208,7 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
     <div class="coach" id="coach"></div>
 
     <section class="view" id="v-prep">
+      <div class="seat" id="seat"></div>
       <h2>What are you in search of?</h2>
       <p class="hint">One line. You’ll say this in intros.</p>
       <input type="text" id="seek" placeholder="A hardware internship for next summer" autocomplete="off">
@@ -201,6 +224,7 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 
     <section class="view" id="v-live" hidden>
       <h2>At the table</h2>
+      <div class="pclk" id="pclk"><div class="r"><div><div class="l" id="pkL">SHOT CLOCK</div><div class="w" id="pkW">Starts when your coach tips off</div></div><div class="t" id="pkT">--:--</div></div><div class="b"><i id="pkB"></i></div></div>
       <div class="prog"><span id="pc">0 of 0 asked</span><i><b id="pb"></b></i></div>
       <div class="live" id="live"></div>
       <h2>Other notes</h2>
@@ -219,7 +243,7 @@ input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:soli
 
     </div>
     <p class="saved" id="saved" style="text-align:center;margin-top:16px">Saves on this device as you type</p>
-    <p class="note">Your notes stay on this phone and never get sent anywhere. Copy them to your notes app after.</p>
+    <p class="note">Your notes stay on this phone. Only what you add under “Leave with” goes to your coach. Copy your notes to your notes app after.</p>
   </main>
 
   <nav class="tabs" role="tablist" aria-label="Sections">
@@ -361,11 +385,68 @@ function live(){
     t.oninput=()=>{q.note=t.value;soon()};c.onchange=()=>{q.asked=c.checked;row.classList.toggle('asked',c.checked);save();const m=d.qs.filter(x=>x.asked).length;$('pc').textContent=`${m} of ${d.qs.length} asked`;$('pb').style.width=m/d.qs.length*100+'%'}});
 }
 function fields(){const d=D();['seek','other','take','step','follow'].forEach(k=>{const e=$(k);e.value=d[k]||'';e.oninput=()=>{D()[k]=e.value;soon()}})}
-function render(){coach();qs();live();fields()}
+/* ---- your seat: find your sign-up with the last 4 digits of your phone ---- */
+async function meApi(body){const r=await fetch('/api/me',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let d={};try{d=await r.json()}catch(e){}return [r.status,d]}
+const MERR={not_found:'No sign-up with that number for this ISO. Use the phone you signed up with.',too_many:'Too many tries. Wait 15 minutes.',need_4_digits:'Enter 4 digits.',tally_unavailable:'Couldn’t reach sign-ups. Try again in a minute.'};
+function seat(){
+  const d=D(),c=C.find(x=>x.k===all.cur),e=$('seat');
+  if(!d.me){
+    e.className='seat';
+    e.innerHTML=`<div class="eb">YOUR SEAT</div><h3>Signed up for this ISO?</h3><p>Enter the last 4 digits of the phone you signed up with to pull up your sign-up and tell ${esc(c.n.split(' ')[0])} what you want to leave with.</p><form class="row" id="sF"><input type="text" class="d4" id="s4" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Last 4 digits of your phone"><button class="btn" type="submit">Find me</button></form><div class="err" id="sE" role="alert"></div>`;
+    $('sF').onsubmit=async ev=>{ev.preventDefault();const v=$('s4').value.replace(/\D/g,'');if(v.length!==4){$('sE').textContent='Enter 4 digits.';return}
+      $('sE').textContent='Looking…';let s,r;try{[s,r]=await meApi({coach:all.cur,last4:v})}catch(x){$('sE').textContent='No connection. Try again.';return}
+      if(s!==200){$('sE').textContent=MERR[r.error]||'Something went wrong. Try again.';return}
+      d.p4=v;d.me=r.me;
+      if(r.me.question&&!d.qs.some(q=>q.q.trim()===r.me.question.trim()))d.qs.unshift({id:uid(),q:r.me.question,asked:false,note:''});
+      save();render()};
+    return;
+  }
+  const m=d.me;e.className='seat ok';
+  e.innerHTML=`<div class="eb">✓ SEAT CONFIRMED</div><h3>You’re in, ${esc(m.first)}</h3>
+  ${m.question?`<div class="mini"><div class="k">YOUR QUESTION</div><p>${esc(m.question)}</p></div>`:''}
+  <label class="lbl" for="lw">WHAT DO YOU WANT TO LEAVE WITH TODAY?</label>
+  <textarea id="lw" maxlength="500" placeholder="Feedback on my resume (I’ll bring it), a plan for landing a big tech internship…">${esc(m.leaveWith||'')}</textarea>
+  <p>${esc(c.n.split(' ')[0])} sees this before the ISO. If it’s your resume or a project, bring it.</p>
+  <button class="btn" type="button" id="lwS">${m.leaveWith?'Update':'Send to '+esc(c.n.split(' ')[0])}</button>
+  <div class="err" id="sE" role="alert"></div>
+  <button class="lnk" type="button" id="sOut">Not you? Use a different number</button>`;
+  $('lwS').onclick=async()=>{const v=$('lw').value.trim();$('lwS').disabled=true;$('sE').textContent='';
+    let s,r;try{[s,r]=await meApi({coach:all.cur,last4:d.p4,leaveWith:v})}catch(x){s=0}
+    $('lwS').disabled=false;
+    if(s===200){m.leaveWith=r.me.leaveWith;save();$('lwS').textContent='Sent ✓';setTimeout(()=>{if($('lwS'))$('lwS').textContent='Update'},2500)}
+    else $('sE').textContent=(r&&MERR[r.error])||'Couldn’t send. Try again.'};
+  $('sOut').onclick=()=>{delete d.me;delete d.p4;save();render()};
+}
+
+/* ---- shot clock: follows the coach’s clock ---- */
+let CK=null,ckOff=0,ckFor='',ckPoll=null;
+async function pullClock(){
+  if(document.visibilityState!=='visible'||$('v-live').hidden)return;
+  try{const r=await fetch('/api/clock?coach='+encodeURIComponent(all.cur),{cache:'no-store'});const d=await r.json();if(d&&d.now){ckOff=d.now-Date.now();CK=d.state;ckFor=all.cur}}catch(e){}
+  ptick();
+}
+function ptick(){
+  const g=CK&&ckFor===all.cur&&CK.i>=0?CK.segs[CK.i]:null,me=D().me,c=C.find(x=>x.k===all.cur);
+  const box=$('pclk');if(!box)return;
+  if(CK&&ckFor===all.cur&&CK.i===-2){$('pkL').textContent='FINAL';$('pkW').textContent='That’s the ISO. Fill out Last call while it’s fresh.';$('pkT').textContent='0:00';$('pkB').style.width='100%';box.className='pclk';return}
+  if(!g){$('pkL').textContent='SHOT CLOCK';$('pkW').textContent='Starts when '+c.n.split(' ')[0]+' tips off';$('pkT').textContent='--:--';$('pkB').style.width='0';box.className='pclk';return}
+  const t=(CK.pausedAt||Date.now()+ckOff)-CK.start-CK.paused,l=g.dur-t,mine=me&&g.who===me.id;
+  const s=Math.round(Math.abs(l)/1000);
+  $('pkT').textContent=(l<0?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  $('pkL').textContent=(g.k==='tip'?'TIP-OFF':g.k==='post'?'POSTGAME':g.label+' · QUARTER')+(CK.pausedAt?' · PAUSED':'');
+  $('pkW').textContent=g.k==='tip'?'Intros: name, school, what you’re going after':g.k==='post'?'Say one thing you’ll do this week':mine?'Your quarter. Ask your question 🔥':'Listen in and jump in with follow-ups';
+  $('pkB').style.width=Math.min(100,Math.max(0,t/g.dur*100))+'%';
+  box.className='pclk'+(mine?' mine':'')+(l<0?' over':'');
+}
+setInterval(ptick,250);
+function startPoll(){clearInterval(ckPoll);pullClock();ckPoll=setInterval(pullClock,3000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('v-live').hidden)startPoll()});
+
+function render(){coach();seat();qs();live();fields()}
 $('addF').onsubmit=e=>{e.preventDefault();const v=$('addQ').value.trim();if(!v)return;D().qs.unshift({id:uid(),q:v,asked:false,note:''});$('addQ').value='';save();render();$('addQ').focus()};
 let tt;function toast(m,fn){$('tmsg').textContent=m;$('toast').hidden=false;$('undo').onclick=()=>{fn();$('toast').hidden=true};clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 const views=['prep','live','wrap'];
-function show(v){views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));if(v==='live')live();scrollTo(0,0)}
+function show(v){views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));if(v==='live'){live();startPoll()}else clearInterval(ckPoll);scrollTo(0,0)}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 $('copy').onclick=async()=>{const d=D(),c=C.find(x=>x.k===all.cur);
   const txt=[`ISO with ${c.n} (${c.r})`,c.w,'',`In search of: ${d.seek||''}`,'','QUESTIONS & NOTES',...d.qs.map((q,i)=>`${i+1}. ${q.q}${q.asked?' (asked)':''}\n${q.note||''}`),'','OTHER NOTES',d.other||'','','TAKEAWAY',d.take||'','THIS WEEK',d.step||'','FOLLOW UP',d.follow||''].join('\n');
