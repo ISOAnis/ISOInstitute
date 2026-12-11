@@ -474,7 +474,8 @@ html,body{overscroll-behavior-y:none}
 
 <script>
 // Edit this list to add a table. Seats fill in on their own from /api/seats (Tally);
-// full:true still forces a table closed by hand.
+// full:true still forces a table closed by hand. "at" is the start time (New York):
+// a table stops taking seats 3 hours before it and shows Concluded once it starts.
 var TABLES=[
   {id:"anis",name:"Anis Benyoucef",short:"Anis B.",ovr:60,tier:"bronze",path:"Builder",
    sub:"Hardware Developer · IBM",photo:"/claimaseat/anis.webp",avatar:"/claimaseat/anis-avatar.jpg",
@@ -483,7 +484,7 @@ var TABLES=[
    now:["Hardware Developer","IBM · New York"],
    prev:[["Product Design Engineer intern","Apple"],["Test Engineer intern","Zoox"],["Undergraduate Research Fellow","Stanford"]],
    open:["Breaking into hardware","Internships","Resume review"],
-   when:"Sat, Dec 5 · 11:00 AM",where:"Downtown Brooklyn",near:"near NYU Tandon",
+   at:"2026-12-05T11:00:00-05:00",when:"Sat, Dec 5 · 11:00 AM",where:"Downtown Brooklyn",near:"near NYU Tandon",
    form:"https://tally.so/r/RWPpXd",full:false},
   {id:"ahmed",name:"Ahmed Ahmed",short:"Ahmed A.",ovr:60,tier:"bronze",path:"Builder",
    sub:"Product Manager · Datadog",photo:"/claimaseat/ahmed.webp",photoTop:"5.5%",avatar:"/claimaseat/ahmed-avatar.jpg",initials:"AA",
@@ -492,7 +493,7 @@ var TABLES=[
    now:["Associate Product Manager","Datadog · New York"],
    prev:[["Software Engineer intern","Amazon"],["Product Manager intern","Microsoft"],["Product Manager intern","Datadog"]],
    open:["Software","Product","Everything in between"],
-   when:"Thu, Dec 10 · 7:00 PM",where:"SoHo",near:"Manhattan",
+   at:"2026-12-10T19:00:00-05:00",when:"Thu, Dec 10 · 7:00 PM",where:"SoHo",near:"Manhattan",
    form:"https://tally.so/r/4ar5Wk",full:false},
   {id:"dominic",name:"Dominic Parker",short:"Dominic P.",ovr:60,tier:"bronze",path:"Builder",
    sub:"Software Engineer · Meta",photo:"/claimaseat/dominic.webp",avatar:"/claimaseat/dominic-avatar.jpg",initials:"DP",
@@ -501,7 +502,7 @@ var TABLES=[
    now:["Software Engineer","Meta · New York"],
    prev:[["Software Engineer intern","Meta"],["Software Engineer","John Deere"],["Region 6 Collegiate Chair","NSBE"]],
    open:["Big tech internships","Software engineering","Resume review"],
-   when:"Sat, Dec 19 · 11:00 AM",where:"Lower Manhattan",near:"near Washington Sq",
+   at:"2026-12-19T11:00:00-05:00",when:"Sat, Dec 19 · 11:00 AM",where:"Lower Manhattan",near:"near Washington Sq",
    form:"https://tally.so/r/rDA5aR",full:false},
   {id:"mohamed",name:"Mohamed Wagiealla",short:"Mohamed W.",ovr:60,tier:"bronze",path:"Builder",
    sub:"Manufacturing Engineer · Blue Origin",photo:"/claimaseat/mohamed.webp",avatar:"/claimaseat/mohamed-avatar.jpg",initials:"MW",
@@ -510,7 +511,7 @@ var TABLES=[
    now:["Manufacturing Engineer","Blue Origin"],
    prev:[["Manufacturing Design Engineer, 2x","Apple · Brittles team"],["Durability intern","Pratt & Whitney"],["MS Mechanical Engineering","NYU"]],
    open:["Manufacturing","Hardware","Internships"],
-   when:"Sun, Dec 20 · 1:00 PM",where:"Downtown Brooklyn",near:"near NYU Tandon",
+   at:"2026-12-20T13:00:00-05:00",when:"Sun, Dec 20 · 1:00 PM",where:"Downtown Brooklyn",near:"near NYU Tandon",
    form:"https://tally.so/r/Z968oe",full:false}
 ];
 var SOON=[["Stripe","Software Engineer"],["American Express","Product Manager"]];
@@ -596,7 +597,7 @@ function fillPeek(){
   var d=el('div'),b=el('b',null,t.short+' ');b.appendChild(el('small',null,'· '+t.ovr+' OVR'));d.appendChild(b);d.appendChild(el('span',null,t.sub));who.appendChild(d);
   var ch=document.getElementById('pChips');ch.textContent='';
   ch.appendChild(el('span',null,shortWhen(t)));ch.appendChild(el('span',null,t.where));
-  ch.appendChild(el('span',isFull(t)||!t.form?'m':'g',peekSeats(t)));
+  ch.appendChild(el('span',shut(t)||!t.form?'m':'g',peekSeats(t)));
   ctaInto(document.getElementById('pCta'),t);
   pins.forEach(function(p,i){p.classList.toggle('on',i===cur);p.setAttribute('aria-pressed',i===cur?'true':'false')});
 }
@@ -604,11 +605,17 @@ var SEATS=4;
 function formId(t){var m=/tally\.so\/r\/([A-Za-z0-9]+)/.exec(t.form||'');return m?m[1]:null}
 function left(t){return typeof t.taken==='number'?Math.max(0,SEATS-t.taken):SEATS}
 function isFull(t){return !!t.full||(typeof t.taken==='number'&&t.taken>=SEATS)}
-function peekSeats(t){if(isFull(t))return 'Full';if(!t.form)return 'Opening soon';var n=left(t);return n===SEATS?SEATS+' open':n+' left'}
+var CLOSE_BEFORE=3*60*60*1000; // seats close 3 hours before the start
+function startMs(t){var m=t.at?Date.parse(t.at):NaN;return isNaN(m)?Infinity:m}
+function isClosed(t){return Date.now()>=startMs(t)-CLOSE_BEFORE}
+function isOver(t){return Date.now()>=startMs(t)}
+function shut(t){return isFull(t)||isClosed(t)}
+function closedWord(t){return isOver(t)?'Concluded':'Seats closed'}
+function peekSeats(t){if(isClosed(t))return closedWord(t);if(isFull(t))return 'Full';if(!t.form)return 'Opening soon';var n=left(t);return n===SEATS?SEATS+' open':n+' left'}
 function ctaInto(a,t){
-  a.textContent=isFull(t)?'Join the waitlist':!t.form?'Seats open soon':'I got next';
+  a.textContent=shut(t)?'Join the waitlist':!t.form?'Seats open soon':'I got next';
   a.removeAttribute('href');a.removeAttribute('aria-disabled');a.removeAttribute('aria-label');
-  if(isFull(t)){a.href='https://tally.so/r/Y5Ee75';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Table full. Join the waitlist')}
+  if(shut(t)){a.href='https://tally.so/r/Y5Ee75';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',(isClosed(t)?t.name+'’s ISO: '+closedWord(t).toLowerCase():'Table full')+'. Join the waitlist')}
   else if(!t.form){a.setAttribute('aria-disabled','true')}
   else{a.href=t.form;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','I got next: claim a seat with '+t.name+', '+t.when)}
 }
@@ -621,9 +628,11 @@ function fillSheet(){
   function fact(cls,label,big,small){var f=el('div','fact'+(cls?' '+cls:''));f.appendChild(el('em',null,label));f.appendChild(el('b',null,big));if(small)f.appendChild(el('span',null,small));ch.appendChild(f)}
   var w=t.when.split(' · ');
   fact('','When',w[0].replace(/ /g,' '),w[1]);fact('','Where',t.where,t.near);
-  fact(isFull(t)||!t.form?'full':'seats','Seats',isFull(t)?'Full':t.form?left(t)+' of '+SEATS+' open':String(SEATS),isFull(t)?'check the other tables':'first come');pk.appendChild(ch);
+  if(isClosed(t))fact('full','Seats',closedWord(t),'waitlist gets first call next time');
+  else fact(isFull(t)||!t.form?'full':'seats','Seats',isFull(t)?'Full':t.form?left(t)+' of '+SEATS+' open':String(SEATS),isFull(t)?'check the other tables':'first come');
+  pk.appendChild(ch);
   var a=el('a','cta');ctaInto(a,t);pk.appendChild(a);
-  pk.appendChild(el('div','note','Exact coffee shop is texted to everyone who claims, 24 hours before.'));
+  pk.appendChild(el('div','note',isClosed(t)?'Join the waitlist and you’ll hear first when '+t.name.split(' ')[0]+' hosts again.':'Exact coffee shop is texted to everyone who claims, 24 hours before.'));
 }
 function go(i,opts){
   var n=LIST.length;i=(i+n)%n;if(i===cur&&!(opts&&opts.force))return;cur=i;
@@ -676,9 +685,15 @@ var dragged=false;(function(){var on=false,sx,sy,tx,ty;
   window.addEventListener('pointermove',function(e){if(!on)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)dragged=true;view.tx=tx+dx;view.ty=ty+dy;clampView();paint()});
   window.addEventListener('pointerup',function(){if(!on)return;on=false;mv.classList.remove('grabbing');setTimeout(function(){dragged=false},0)});
 })();
-function countOpen(){document.getElementById('openCount').textContent=TABLES.filter(function(t){return !isFull(t)&&t.form}).length}
-function markPins(){LIST.forEach(function(t,i){pins[i].classList.toggle('full',isFull(t))})}
-countOpen();
+function countOpen(){document.getElementById('openCount').textContent=TABLES.filter(function(t){return !shut(t)&&t.form}).length}
+function markPins(){LIST.forEach(function(t,i){pins[i].classList.toggle('full',shut(t))})}
+countOpen();markPins();
+// open on the next table that still takes seats, not one that already happened
+(function(){for(var i=0;i<LIST.length;i++)if(!isClosed(LIST[i])){cur=i;return}})();
+// a page left open across a cutoff updates itself
+(function(){var was=LIST.map(function(t){return isClosed(t)+'/'+isOver(t)}).join();
+  setInterval(function(){var now=LIST.map(function(t){return isClosed(t)+'/'+isOver(t)}).join();if(now===was)return;was=now;
+    countOpen();markPins();fillPeek();if(sheetOpen())fillSheet()},60000)})();
 // live seat counts from Tally (through /api/seats); if it can't be reached the page keeps its defaults
 (function(){
   if(!window.fetch)return;
