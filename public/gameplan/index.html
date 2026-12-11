@@ -108,8 +108,12 @@ main{flex:1;padding:16px max(16px,env(safe-area-inset-left,0px)) 110px max(16px,
 .cm .flip{color:#f2f2f2;font-family:Manrope,system-ui,sans-serif;width:min(86vw,340px,calc((100dvh - 140px)*284/356))}
 .cm .cmx{appearance:none;background:none;border:1.5px solid rgba(199,125,219,.5);color:#e3c4ee;border-radius:99px;padding:10px 22px;font:800 14px/1 Manrope,sans-serif;cursor:pointer;min-height:42px}
 .cm .cmh{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-.cbtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.cbtns .chg{grid-column:auto}
+.cbtns{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:2px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.cact{appearance:none;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--ink);color:#1e1322;font:800 15px/1 Manrope,sans-serif;padding:13px 16px;min-height:46px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cact svg{width:18px;height:18px;flex:none}
+.cact:active{transform:translateY(1px)}
+.clink{appearance:none;background:none;border:0;color:var(--mut);font:700 14px/1 Manrope,sans-serif;padding:12px 4px;min-height:46px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(166,163,171,.45);text-underline-offset:4px;white-space:nowrap}
+.clink:hover{color:var(--ink)}
 
 .pick{scroll-snap-align:start;flex:0 0 auto;appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 14px;font:700 13px/1 Manrope,sans-serif;cursor:pointer;min-height:40px;white-space:nowrap}
 .pick[aria-pressed=true]{border-color:var(--pur2);color:#fff;background:rgba(142,36,170,.3)}
@@ -363,7 +367,7 @@ function coach(){
   const c=C.find(x=>x.k===all.cur);
   const p=picking||!all.chosen;$('chooser').hidden=!p;$('mainArea').hidden=p;document.querySelector('.tabs').hidden=p;
   $('picks').innerHTML=C.map(x=>`<button class="opt" type="button" data-k="${x.k}" aria-pressed="${all.chosen&&x.k===all.cur}"><span class="av" aria-hidden="true">${esc(x.n.split(' ').map(w=>w[0]).join(''))}</span><span><b>${esc(x.n)}</b><span>${esc(x.r)}</span><span>${esc(x.w)}</span></span></button>`).join('');
-  $('coach').innerHTML=`<div class="av" aria-hidden="true">${esc(c.n.split(' ').map(w=>w[0]).join(''))}</div><div><div class="lbl">AT THE TABLE WITH</div><div class="cn">${esc(c.n)}</div><div class="cr">${esc(c.r)}</div></div><div class="cw"><span class="tag">${esc(c.w)}</span>${c.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="cbtns"><button class="chg" type="button" id="vcard">View coach card</button><button class="chg" type="button" id="chg">Change coach</button></div>`;
+  $('coach').innerHTML=`<div class="av" aria-hidden="true">${esc(c.n.split(' ').map(w=>w[0]).join(''))}</div><div><div class="lbl">AT THE TABLE WITH</div><div class="cn">${esc(c.n)}</div><div class="cr">${esc(c.r)}</div></div><div class="cw"><span class="tag">${esc(c.w)}</span>${c.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="cbtns"><button class="cact" type="button" id="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 10h3M15 13.5h3"/></svg>View coach card</button><button class="clink" type="button" id="chg">Change coach</button></div>`;
   $('vcard').onclick=openCard;
   $('chg').onclick=()=>{picking=true;render();scrollTo(0,0)};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{all.cur=b.dataset.k;all.chosen=true;picking=false;save();render();scrollTo(0,0)});
