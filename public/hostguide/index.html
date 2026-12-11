@@ -197,7 +197,7 @@ async function tables(){
     $('tables').querySelectorAll('.tb').forEach(b=>b.onclick=()=>{sel=b.dataset.s;$('tables').querySelectorAll('.tb').forEach(x=>x.setAttribute('aria-pressed',x===b));$('err').textContent='';$('pin').focus()});
   }catch(e){$('tables').innerHTML='<div class="empty">Couldn’t load tables. Check your connection.</div>'}
 }
-const ERR={wrong_pin:'That’s not the right number for this table.',too_many:'Too many tries. Wait 15 minutes and try again.',pins_not_configured:'Coach sign-in isn’t switched on yet. Text Anis.',no_table:'Pick your ISO above.',tally_unavailable:'Couldn’t reach sign-ups right now. Try again in a minute.'};
+const ERR={wrong_pin:'That’s not the right number for this table.',too_many:'Too many tries. Wait 15 minutes and try again.',pins_not_configured:'No coach phone on file for this table. Text Anis.',no_table:'Pick your ISO above.',tally_unavailable:'Couldn’t reach sign-ups right now. Try again in a minute.'};
 $('pinF').onsubmit=async e=>{
   e.preventDefault();const pin=$('pin').value.replace(/\D/g,'');
   if(!sel){$('err').textContent='Pick your ISO first.';return}
