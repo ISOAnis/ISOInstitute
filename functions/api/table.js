@@ -6,7 +6,7 @@
  * leave with, and the shared clock. Never phone numbers or emails.
  */
 import {
-  json, readBody, tableFor, publicTable, db, tryKey, tooMany, miss, hit, pinsReady, pinOk,
+  json, readBody, tableFor, publicTable, db, tryKey, tooMany, miss, hit, coachPin, pinOk,
   signups, withPrep, playerId, readClock,
 } from '../../lib/isoTable.js';
 
@@ -17,12 +17,18 @@ export async function onRequest({ request, env }) {
   const slug = String(b.coach || '').toLowerCase();
   const t = await tableFor(env, request.url, slug);
   if (!t) return json({ error: 'no_table' }, 404);
-  if (!pinsReady(env)) return json({ error: 'pins_not_configured' }, 503);
+  let want;
+  try {
+    want = await coachPin(env, t);
+  } catch (_) {
+    return json({ error: 'tally_unavailable' }, 502);
+  }
+  if (!want) return json({ error: 'pins_not_configured' }, 503);
 
   const DB = await db(env);
   const k = tryKey(request, 'c', slug);
   if (await tooMany(DB, k)) return json({ error: 'too_many' }, 429);
-  if (!pinOk(env, slug, b.pin)) {
+  if (!pinOk(want, b.pin)) {
     await miss(DB, k);
     return json({ error: 'wrong_pin' }, 401);
   }
