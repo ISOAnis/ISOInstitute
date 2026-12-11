@@ -65,7 +65,10 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
 .ctl button{appearance:none;border:0;border-radius:14px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800;font-size:15px;min-height:46px;cursor:pointer}
 .ctl .go{background:var(--gold);color:#161618;box-shadow:none}
 .ctl button:disabled{opacity:.4;cursor:default}
-.tmode{appearance:none;background:none;border:0;color:var(--pur2);font-weight:800;font-size:14px;margin-top:10px;cursor:pointer;padding:4px 0}
+.tmode{appearance:none;background:none;border:0;color:var(--pur2);font-weight:800;font-size:14px;cursor:pointer;padding:4px 0;text-align:left}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.rst{appearance:none;flex:none;background:none;border:1.5px solid var(--line);border-radius:10px;color:var(--mut);font-weight:800;font-size:13px;padding:8px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.rst.arm{border-color:var(--red);color:#fff;background:var(--red)}
 /* run of show */
 .ros{display:grid;gap:10px}
 .st{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
@@ -149,7 +152,7 @@ h2{font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:26
       </div>
       <div class="bar"><b id="cB"></b></div>
       <div class="ctl"><button type="button" class="go" id="bGo">Start</button><button type="button" id="bAdd">+1 min</button><button type="button" id="bNext">Next</button></div>
-      <button class="tmode" type="button" id="bTm">Table mode: put your phone in the middle ›</button>
+      <div class="crow"><button class="tmode" type="button" id="bTm">Table mode: put your phone in the middle ›</button><button class="rst" type="button" id="bRst" hidden>Reset clock</button></div>
     </div>
 
     <div class="tips" style="margin-top:16px">
@@ -282,6 +285,15 @@ function toggle(){
 }
 function addMin(){if(!S||S.i<0)return;S.segs[S.i].dur+=MIN;rung[S.i]=0;push();tick()}
 function next(){if(!S)return;startSeg(S.i<0?0:S.i+1)}
+// Reset takes two taps so a bump in a pocket can't wipe the clock.
+let rstT=null;
+function resetClock(){
+  const b=$('bRst');
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to reset';clearTimeout(rstT);rstT=setTimeout(()=>{b.classList.remove('arm');b.textContent='Reset clock'},3000);return}
+  clearTimeout(rstT);b.classList.remove('arm');b.textContent='Reset clock';
+  S=plan();rung={};push();ros();tick();window.scrollTo({top:0,behavior:'smooth'});toast('Clock reset. Tap Start when everyone’s seated.');
+}
+$('bRst').onclick=resetClock;
 $('bGo').onclick=toggle;$('bAdd').onclick=addMin;$('bNext').onclick=next;
 $('tmPause').onclick=toggle;$('tmNext').onclick=next;
 $('bTm').onclick=()=>{$('tm').hidden=false;wake();tick()};$('tmX').onclick=()=>{$('tm').hidden=true};
@@ -294,7 +306,7 @@ function tick(){
   if(S.i===-2){lbl='FINAL';who='Send the feedback forms';t='0:00'}
   else if(!g){lbl='READY';who='Tap Start when everyone’s seated';t=fmt(total)}
   else{lbl=(g.k==='q'?g.label+' · ':'')+(g.k==='tip'?'TIP-OFF':g.k==='post'?'POSTGAME':'QUARTER')+(S.pausedAt?' · PAUSED':'');who=segTitle(g);t=fmt(l)}
-  $('cL').textContent=lbl;$('cW').textContent=who;$('cT').textContent=t;
+  $('cL').textContent=lbl;$('cW').textContent=who;$('cT').textContent=t;$('bRst').hidden=S.i===-1;
   $('cB').style.width=g?Math.min(100,Math.max(0,el()/g.dur*100))+'%':'0';
   $('clock').classList.toggle('run',!!running&&l>0);$('clock').classList.toggle('over',!!g&&l<=0);
   $('bGo').textContent=!g?'Start':S.pausedAt?'Resume':'Pause';
