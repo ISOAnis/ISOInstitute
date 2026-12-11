@@ -4,7 +4,7 @@
  * leave with (the coach sees it in the coach guide). Only ever returns the
  * player's own answers, whether they attached a resume, and how many seats are taken.
  */
-import { json, readBody, publicTable, findPlayer, savePrep, playerId, resumeMeta } from '../../lib/isoTable.js';
+import { json, readBody, publicTable, findPlayer, savePrep, playerId, resumeMeta, hereMap } from '../../lib/isoTable.js';
 
 export async function onRequest({ request, env }) {
   if (!['GET', 'POST'].includes(request.method)) return json({ error: 'method' }, 405);
@@ -21,9 +21,10 @@ export async function onRequest({ request, env }) {
     await savePrep(DB, slug, p.sid, leaveWith);
   }
   const resume = (await resumeMeta(DB, slug)).get(p.sid) || null;
+  const here = (await hereMap(DB, slug)).get(p.sid) || null;
   return json({
     table: publicTable(t),
-    me: { id: await playerId(slug, p.sid), first: p.first, stage: p.stage, topics: p.topics, question: p.question, leaveWith, resume },
+    me: { id: await playerId(slug, p.sid), first: p.first, stage: p.stage, topics: p.topics, question: p.question, leaveWith, resume, here },
     seats: players.length,
   });
 }
