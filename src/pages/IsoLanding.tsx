@@ -1155,7 +1155,7 @@ export function IsoLanding({ view = 'home' }: { view?: 'home' | 'next' } = {}) {
           <div className="revs-head wrap">
             <div className="eyebrow">In their words</div>
           </div>
-          <div className="marquee" aria-label="Reviews from the first ISOs">
+          <div className="marquee" role="region" tabIndex={0} aria-label="Reviews from the first ISOs">
             <div className="track">
               {[...REVIEWS, ...REVIEWS].map((r, i) => (
                 <figure className="rev" key={i} aria-hidden={i >= REVIEWS.length ? true : undefined}>

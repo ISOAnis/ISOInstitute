@@ -82,7 +82,7 @@
 .iso-lp .sb-name { display: block; margin-top: 4px; font-family: var(--display); font-weight: 400; font-size: clamp(20px,2.6vw,30px); letter-spacing: .02em; line-height: 1; color: var(--fg); white-space: nowrap; }
 .iso-lp .sb-name.away { color: var(--muted); }
 .iso-lp .sb-score { font-family: var(--display); font-size: clamp(64px,11vw,140px); line-height: .9; color: #ff9b2f; text-shadow: 0 0 18px rgba(255,155,47,.55); font-variant-numeric: tabular-nums; }
-.iso-lp .sb-score.away { color: #5d5963; text-shadow: none; }
+.iso-lp .sb-score.away { color: #66626c; text-shadow: none; }
 .iso-lp .sb-score.fl { animation: sbfl .5s; } .iso-lp .sb-score.fl2 { animation: sbfl2 .5s; }
 @keyframes sbfl { 0% { transform: scale(1.22); } } @keyframes sbfl2 { 0% { transform: scale(1.22); } }
 .iso-lp .sb-q { font-family: var(--display); font-size: clamp(22px,3vw,34px); }
@@ -98,7 +98,7 @@
 .iso-lp .bx td { padding: 14px; border-bottom: 1px solid #26232b; font-weight: 700; opacity: .0; transition: opacity .4s; }
 .iso-lp .bx tr.in td { opacity: 1; }
 .iso-lp .bx td.n { max-width: 15ch; font-family: var(--display); font-weight: 400; font-size: clamp(22px,2.8vw,32px); line-height: 1.05; }
-.iso-lp .bx td.iso { color: var(--gold); } .iso-lp .bx td.app { color: #5d5963; }
+.iso-lp .bx td.iso { color: var(--gold); } .iso-lp .bx td.app { color: #66626c; }
 .iso-lp .bx tr.fin td { border-bottom: 0; padding-top: 20px; }
 .iso-lp .bx tr.fin td:first-child { font-family: var(--display); font-weight: 400; font-size: 32px; }
 @media (max-width: 600px) {
