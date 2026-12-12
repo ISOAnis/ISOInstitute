@@ -179,6 +179,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* no scroll spotlight: every step reads at full strength */
+  .iso-lp .cp-steps > li { opacity: 1; transform: none; }
   .iso-lp .cp-steps > li,
   .iso-lp .cp-photo,
   .iso-lp .cp-add { transition: none; }

@@ -131,7 +131,12 @@ export function SplashFooter({ onWaitlistClick }: SplashFooterProps) {
         </div>
 
         <div className="splash-footer-bottom">
-          <p>&copy; {new Date().getFullYear()} ISO App LLC. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} ISO App LLC. All rights reserved. ·{' '}
+            <a className="splash-footer-legal" href="/accessibility">
+              Accessibility
+            </a>
+          </p>
         </div>
       </div>
     </footer>

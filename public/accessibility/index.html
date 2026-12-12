@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accessibility · ISO</title>
+<meta name="description" content="How ISO makes isoapp.co usable for everyone, what we've tested, what we're still working on, and how to reach us.">
+<meta name="theme-color" content="#141416">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32x32.png">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(/claimaseat/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(/claimaseat/fonts/manrope-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:700;src:url(/claimaseat/fonts/manrope-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Manrope;font-weight:800;src:url(/claimaseat/fonts/manrope-latin-800-normal.woff2) format('woff2');font-display:swap}
+:root{color-scheme:dark;--bg:#121214;--card:#1c1c20;--line:#2e2e34;--ink:#f2eee8;--mut:#a6a3ab;--dim:#8e8b94;--gold:#c8873a;--gold2:#e0a35a;--pur2:#c77ddb;--grn:#5cc98a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:#141416;font-weight:800;padding:10px 14px;border-radius:10px;z-index:9}
+.skip:focus{top:12px}
+header{border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 14px) max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px))}
+.top{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:400 28px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em}
+.brand img{width:30px;height:30px}
+.top nav{display:flex;gap:18px;font-size:15px;font-weight:700}
+.top nav a{color:var(--mut);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-right,0px)) 72px max(20px,env(safe-area-inset-left,0px))}
+.eb{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--pur2)}
+h1{font:400 clamp(56px,11vw,96px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:.01em;margin-top:10px;text-wrap:balance}
+.lead{font-size:20px;color:var(--ink);margin-top:18px;max-width:62ch}
+.meta{margin-top:14px;font-size:14px;color:var(--dim);font-weight:700}
+h2{font:400 34px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;margin:48px 0 14px}
+p{max-width:65ch;color:var(--mut)}
+p+p{margin-top:12px}
+p strong,li strong{color:var(--ink)}
+ul{list-style:none;padding:0;display:grid;gap:10px;max-width:65ch}
+ul li{position:relative;padding-left:28px;color:var(--mut)}
+ul.done li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:12px;border:solid var(--grn);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+ul.todo li::before{content:"";position:absolute;left:3px;top:.62em;width:10px;height:10px;border-radius:50%;border:2px solid var(--gold2)}
+.goal{margin-top:28px;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:65ch}
+.goal b{font:400 40px/1 'Bebas Neue',Impact,sans-serif;color:var(--gold2);letter-spacing:.02em;white-space:nowrap}
+.goal p{margin:0;color:var(--ink)}
+.contact{margin-top:6px;background:var(--card);border:1.5px solid rgba(224,163,90,.45);border-radius:20px;padding:22px;max-width:65ch;display:grid;gap:10px}
+.contact p{color:var(--ink)}
+.contact .how{color:var(--mut);font-size:15px}
+.btn{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#141416;text-decoration:none;font:800 16px/1 Manrope,sans-serif;padding:14px 18px;border-radius:14px;min-height:48px}
+.btn:hover{background:var(--gold2);color:#141416}
+footer{border-top:1px solid var(--line);padding:24px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));text-align:center;font-size:13px;color:#888888}
+footer a{color:#a6a3ab}
+@media (max-width:520px){.top nav{gap:14px;font-size:14px}.goal{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="top">
+    <a class="brand" href="/" aria-label="ISO home"><img src="/iso/img/logo.webp" alt="" width="30" height="30">ISO</a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/claimaseat">Claim a seat</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="eb">Accessibility statement</div>
+  <h1>Everyone gets a seat at the table</h1>
+  <p class="lead">ISO is built so students can meet working engineers without a cold DM. That only works if everyone can use the site. We want isoapp.co to work for people who use screen readers, keyboards, zoom, voice control or other assistive technology.</p>
+  <p class="meta">Last reviewed December 12, 2026</p>
+
+  <div class="goal"><b>WCAG 2.2 AA</b><p>Our target is Level AA of the Web Content Accessibility Guidelines 2.2, the standard used for accessible websites.</p></div>
+
+  <h2>What we've done</h2>
+  <ul class="done">
+    <li>Tested every page with automated checks against WCAG 2.2 AA, on phone and laptop screen sizes: the home page, About, The Assist, the Claim a seat map, the Game Plan and the coach guide.</li>
+    <li>Raised text colors so all text meets the AA contrast minimum.</li>
+    <li>Made sure everything works with a keyboard alone, with a visible outline showing where you are.</li>
+    <li>Gave every button, map pin and form field a label that screen readers announce. Each pin on the map reads out the coach, date, area and whether seats are open.</li>
+    <li>Built pages to zoom and reflow on small screens without losing anything.</li>
+    <li>Respected your device's <strong>Reduce motion</strong> setting: animations stop and scroll effects show all text at full strength.</li>
+  </ul>
+
+  <h2>What we're still working on</h2>
+  <ul class="todo">
+    <li><strong>Sign-up and feedback forms are hosted by Tally</strong>, a separate company. We use Tally's standard form fields, but we don't control their code. If a form doesn't work for you, contact us and we'll save your seat directly.</li>
+    <li><strong>Some home and About page sections dim text until you scroll to it.</strong> Every line reaches full strength as you scroll, and turning on Reduce motion shows it all at once.</li>
+    <li><strong>We test with automated tools and keyboards today.</strong> We plan to add testing with screen reader users as ISO grows.</li>
+  </ul>
+
+  <h2>Something not working?</h2>
+  <div class="contact">
+    <p>Tell us what page you were on, what you were trying to do and what got in the way. If you use assistive technology, let us know which one. We'll help you claim a seat or join the waitlist another way while we fix it.</p>
+    <a class="btn" href="https://www.instagram.com/isoapp.co/" target="_blank" rel="noopener noreferrer">Message us on Instagram<span aria-hidden="true">↗</span></a>
+    <p class="how">Instagram: @isoapp.co. We aim to reply within 2 business days.</p>
+  </div>
+</main>
+
+<footer><p>&copy; <span id="yr">2026</span> ISO App LLC. All rights reserved. · <a href="/accessibility">Accessibility</a></p></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

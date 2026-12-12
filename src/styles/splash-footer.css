@@ -107,7 +107,17 @@
   padding-top: 24px;
   text-align: center;
   font-size: 13px;
-  color: #787878;
+  color: #888888;
+}
+
+.splash-footer-legal {
+  color: #a6a3ab;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.splash-footer-legal:hover {
+  color: #f2eee8;
 }
 
 @media (min-width: 640px) {

@@ -23,7 +23,7 @@
 :root{
   color-scheme:dark;
   --bg:#141416; --s1:#1c1c20; --s2:#242429; --s3:#2e2e34;
-  --text:#f2eee8; --muted:#a6a3ab; --dim:#8a8790;
+  --text:#f2eee8; --muted:#a6a3ab; --dim:#8e8b94;
   --gold:#c8873a; --gold-hi:#e0a35a; --on-gold:#141416;
   --green:#5cc98a;
   --builder:#8e24aa; --builder-text:#c77ddb;
@@ -253,7 +253,8 @@ h1{margin:6px 0 0;font:400 clamp(46px,13vw,60px)/.9 var(--display);letter-spacin
 .splash-footer-social{display:flex;flex-wrap:wrap;gap:10px}
 .splash-footer-social-link{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e8e8e8;transition:border-color .2s,background .2s}
 .splash-footer-social-link:hover{border-color:rgba(192,128,56,.45);background:rgba(255,255,255,.08)}
-.splash-footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center;font-size:13px;color:#787878}
+.splash-footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center;font-size:13px;color:#888888}
+.splash-footer-legal{color:#a6a3ab;text-decoration:underline;text-underline-offset:3px}.splash-footer-legal:hover{color:#f2eee8}
 @media (min-width:640px){.splash-footer-grid{grid-template-columns:repeat(3,1fr);gap:24px}.splash-footer-brand{flex-direction:row;justify-content:flex-start;text-align:left;gap:24px}.splash-footer-tagline{max-width:none}}
 @media (max-width:420px){.lp-nav .s-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.drawer,.drawer.on,.scrim{transition:none}}
@@ -468,7 +469,7 @@ html,body{overscroll-behavior-y:none}
         </div>
       </div>
     </div>
-    <div class="splash-footer-bottom"><p>&copy; <span id="yr">2026</span> ISO App LLC. All rights reserved.</p></div>
+    <div class="splash-footer-bottom"><p>&copy; <span id="yr">2026</span> ISO App LLC. All rights reserved. · <a class="splash-footer-legal" href="/accessibility">Accessibility</a></p></div>
   </div>
 </footer>
 
@@ -676,7 +677,7 @@ swipe(document.querySelector('#sheet .shead'),function(){},function(){},closeShe
 // pins
 var pinsEl=document.getElementById('pins');
 LIST.forEach(function(t,i){var b=el('button','pin');b.type='button';b.appendChild(el('i'));b.appendChild(el('span','tag',t.short+' · '+shortWhen(t).split(' · ')[0]));
-  b.setAttribute('aria-label',t.name+', '+t.sub+', '+t.when+', '+t.where);
+  b.dataset.label=t.name+', '+t.sub+', '+t.when+', '+t.where;b.setAttribute('aria-label',b.dataset.label);
   b.addEventListener('click',function(){if(dragged)return;go(i)});pinsEl.appendChild(b);pins.push(b)});
 // drag the map with a mouse on desktop
 var dragged=false;(function(){var on=false,sx,sy,tx,ty;
@@ -686,7 +687,8 @@ var dragged=false;(function(){var on=false,sx,sy,tx,ty;
   window.addEventListener('pointerup',function(){if(!on)return;on=false;mv.classList.remove('grabbing');setTimeout(function(){dragged=false},0)});
 })();
 function countOpen(){document.getElementById('openCount').textContent=TABLES.filter(function(t){return !shut(t)&&t.form}).length}
-function markPins(){LIST.forEach(function(t,i){pins[i].classList.toggle('full',shut(t))})}
+function markPins(){LIST.forEach(function(t,i){var b=pins[i];b.classList.toggle('full',shut(t));
+  if(b.dataset.label)b.setAttribute('aria-label',b.dataset.label+'. '+(isClosed(t)?closedWord(t):isFull(t)?'Full':!t.form?'Seats open soon':left(t)+' of '+SEATS+' seats open'))})}
 countOpen();markPins();
 // open on the next table that still takes seats, not one that already happened
 (function(){for(var i=0;i<LIST.length;i++)if(!isClosed(LIST[i])){cur=i;return}})();
